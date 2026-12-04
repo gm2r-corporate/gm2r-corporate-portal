@@ -824,20 +824,31 @@ function monthlyOverall(){
     success/crTotal>=.9?'🔵 QUOTA ON TRACK':success/crTotal>=.75?'🟡 PARTIALLY ACHIEVED':success/crTotal>=.5?'🟠 QUOTA AT RISK':'🔴 QUOTA NOT MET';
   const wh=ranks('WC'),whHit=count(wh,'HIT QUOTA'),whTrack=count(wh,'QUOTA ON TRACK'),whRisk=count(wh,'QUOTA AT RISK'),whPending=count(wh,'PENDING DATA'),whOff=count(wh,'SCHEDULED OFF'),whCompleted=whHit+whTrack+whRisk;
   const WC=whCompleted===0?(whPending>0?'⚪ PENDING DATA':'⚪ SCHEDULED OFF'):whPending>0?'🟠 IN PROGRESS':whHit===whCompleted?'🟢 HIT QUOTA':(whHit+whTrack)/whCompleted>=.5?'🔵 QUOTA ON TRACK':'🟠 QUOTA AT RISK';
-  // Official monthly status follows the four daily department ratings.
-  // Remarks such as HIGH RTS or LOW ORDERS are separate advisory indicators.
-  const finalRatings=dayRows.flatMap(row=>[row.K,row.U,row.X,row.WC]);
-  const Y=classifyOperationStatus(finalRatings);
-  const incompleteDays=dayRows.filter(row=>[row.K,row.U,row.X,row.WC].some(v=>!v||/PENDING|INCOMPLETE|IN PROGRESS/i.test(v))).length;
-  const criticalDays=dayRows.filter(row=>classifyOperationStatus([row.K,row.U,row.X,row.WC])==='🔴 ACTION REQUIRED').length;
-  const warningDays=dayRows.filter(row=>classifyOperationStatus([row.K,row.U,row.X,row.WC])==='🟡 MONITORING REQUIRED').length;
-  const statusReason=`${dayRows.length} reporting dates · ${incompleteDays} incomplete · ${criticalDays} critical · ${warningDays} warning`;
+  // Exact monthly Y30:Y59 Google Sheets LET formula:
+  // exclude pending/incomplete days from completed; monitoring has 0.75 weight.
+  // Monthly status uses only daily Operation Status (Y), not remark chips or
+  // monthly department ratings. IFS branches must remain in this order.
+  const dailyStatuses=ranks('Y');
+  const operationalDays=count(dailyStatuses,'OPERATIONAL');
+  const monitoringDays=count(dailyStatuses,'MONITORING REQUIRED');
+  const criticalDays=count(dailyStatuses,'ACTION REQUIRED');
+  const completedDays=operationalDays+monitoringDays+criticalDays;
+  const pendingDays=dayRows.length-completedDays;
+  const score=completedDays?(operationalDays+monitoringDays*0.75)/completedDays:0;
+  const criticalRate=completedDays?criticalDays/completedDays:0;
+  const Y=completedDays===0?'⚪ PENDING DATA':
+    score>=0.9&&criticalDays===0?'🟢 OPERATIONAL':
+    score>=0.75&&criticalRate<0.1?'🔵 STABLE OPERATIONS':
+    score>=0.6&&criticalRate<0.2?'🟡 MONITORING REQUIRED':
+    score>=0.4&&criticalRate<0.3?'🟠 NEEDS IMPROVEMENT':
+    '🔴 ACTION REQUIRED';
+  const statusReason=`${completedDays} completed · ${operationalDays} operational · ${monitoringDays} monitoring · ${criticalDays} action · ${pendingDays} pending · weighted score ${(score*100).toFixed(1)}%`;
   return {K,U,X,WC,Y,meta:{WC:`${whCompleted} rated · ${whHit} hit quota · ${whOff} scheduled off · ${whPending} pending`,K:`${mCompleted} rated days · average ${average.toFixed(2)} / 5`,U:`${csr.length-cPending} rated · ${cPending} pending`,X:`${crTotal} rated · ${crOff} scheduled off · ${crPending} pending`,Y:statusReason}};
 }
 // Use the requested indicator color for the monthly operation summary only.
 // All other existing department/daily status coloring stays exactly as before.
 function overallOperationPill(v){
- const colorClass=v.includes('INCOMPLETE')?'gray':v.includes('ACTION REQUIRED')?'red':v.includes('MONITORING REQUIRED')?'yellow':'green';
+ const colorClass=/INCOMPLETE|PENDING/.test(v)?'gray':v.includes('ACTION REQUIRED')?'red':v.includes('NEEDS IMPROVEMENT')?'orange':v.includes('MONITORING REQUIRED')?'yellow':v.includes('STABLE OPERATIONS')?'blue':'green';
  return `<span class="pill ${colorClass}">${v}</span>`;
 }
 function renderOverall(){
@@ -857,7 +868,7 @@ function renderTotals(){
   U:monthlyOverall().U,V:sign(sumVal('V')),W:sign(sumVal('W')),X:monthlyOverall().X,
   WA:sign(sumVal('WA')),WB:sign(sumVal('WB')),WC:monthlyOverall().WC,Y:monthlyOverall().Y
  };
- $('totals').innerHTML=`<tr><td>MONTHLY TOTAL</td>${COLUMN.map(([k])=>{const v=k==='D'?ratio(sumVal('F'),b):k==='E'?ratio(sumVal('C'),sumVal('F')):k==='I'?ratio(sumVal('F'),sumVal('G')):k==='J'?ratio(sumVal('H'),sumVal('F')):null;return `<td class="${metricBand(k,v)}">${k==='Y'?overallOperationPill(values[k]):(values[k]??'—')}</td>`}).join('')}<td>${completed} COMPLETE · ${needs} ACTION DAYS · ${all-completed} PENDING</td></tr>`;
+ $('totals').innerHTML=`<tr><td>MONTHLY TOTAL</td>${COLUMN.map(([k])=>{const v=k==='D'?ratio(sumVal('F'),b):k==='E'?ratio(sumVal('C'),sumVal('F')):k==='I'?ratio(sumVal('F'),sumVal('G')):k==='J'?ratio(sumVal('H'),sumVal('F')):null;return `<td class="${metricBand(k,v)}">${k==='Y'?overallOperationPill(values[k]):(values[k]??'—')}</td>`}).join('')}<td>${completed} COMPLETE · ${needs} ALERT DAYS · ${all-completed} PENDING</td></tr>`;
 }
 function renderKpis(){
   const s=summary(),v=s.sum,n=s.countFilled,sm=k=>n[k]?v[k]:null;
@@ -1522,19 +1533,19 @@ function build(mm){
  const moneyNotes=Number.isFinite(filtRoas)?'Filtered ROAS reached <b>'+fixed(filtRoas)+'×</b> for the month. ':'Filtered ROAS is not yet available. ';
  const serviceNotes=Number.isFinite(ocr)?'Order confirmation rate was <b>'+percent(ocr)+'</b>':'Order confirmation rate is unavailable';
  const returnNotes=Number.isFinite(rts)?' with an RTS rate of <b>'+percent(rts)+'</b>.':'; RTS rate has insufficient data.';
- const attention=(/ACTION REQUIRED|MONITORING REQUIRED|INCOMPLETE DATA/.test(status))?'The operational classification indicates items requiring management attention.':'Final department ratings indicate operational performance for the reporting period.';
+ const attention=(/ACTION REQUIRED|NEEDS IMPROVEMENT|MONITORING REQUIRED|INCOMPLETE DATA|PENDING DATA/.test(status))?'The operational classification indicates items requiring management attention.':'Final department ratings indicate operational performance for the reporting period.';
  const ratingsToReview=deptChart.filter(([,rating])=>/NEEDS IMPROVEMENT|AT RISK|CRITICAL|POOR|QUOTA NOT MET|UNDERPERFORMING/i.test(String(rating||''))).map(([name])=>name);
  const missingRatings=deptChart.filter(([,rating])=>/PENDING|INCOMPLETE/i.test(String(rating||''))||!rating).map(([name])=>name);
- const assessmentOne='<strong>Overall status:</strong> '+escapeHTML(status)+'. The portal evaluates Marketing, Customer Service, Creatives, and Warehouse using daily department classifications and the automatic KPI risk alerts. '+number(dailyCount)+' of the month’s reporting dates contain recorded KPI inputs. '+(missingRatings.length?'Incomplete or pending department results: <strong>'+missingRatings.map(escapeHTML).join(', ')+'</strong>. ':'');
+ const assessmentOne='<strong>Overall status:</strong> '+escapeHTML(status)+'. The monthly operation status is weighted from daily operational classifications, excluding pending days; monitoring days carry 75% weight, while action-required days affect the critical-rate threshold. '+number(dailyCount)+' of the month’s reporting dates contain recorded KPI inputs. '+(missingRatings.length?'Incomplete or pending department results: <strong>'+missingRatings.map(escapeHTML).join(', ')+'</strong>. ':'');
  const assessmentTwo='<strong>Marketing and sales efficiency:</strong> Recorded raw gross was <strong>'+money(gross)+'</strong> and filtered gross was <strong>'+money(filteredGross)+'</strong>, against <strong>'+money(spend)+'</strong> advertising spend. Filtered ROAS is <strong>'+fixed(filtRoas)+'×</strong> (filtered gross divided by ad spend), while filtered CPP is <strong>'+money(filtCpp)+'</strong> (ad spend per filtered order). '+(!Number.isFinite(filtRoas)||!Number.isFinite(filtCpp)?'Missing inputs prevent some efficiency metrics from being calculated. ':'');
  const assessmentThree='<strong>Order processing and priorities:</strong> Customer Service confirmed <strong>'+number(confirmed)+'</strong> orders from <strong>'+number(raw)+'</strong> raw orders (OCR <strong>'+percent(ocr)+'</strong>). <strong>'+number(returned)+'</strong> confirmed orders were recorded RTS (rate <strong>'+percent(rts)+'</strong>), leaving <strong>'+number(delivered)+'</strong> calculated delivered orders. '+(ratingsToReview.length?'Management follow-up is required for <strong>'+ratingsToReview.map(escapeHTML).join(', ')+'</strong> based on their monthly department ratings.':'Review daily automatic remarks for cancellation, RTS, order volume, quotas, and other operational risks; these may require attention even when monthly department ratings are satisfactory.');
- const statusColor=status.includes('ACTION')?'#ba3a3a':status.includes('MONITORING')?'#a56917':status.includes('INCOMPLETE')?'#64748b':'#18734d';
+ const statusColor=status.includes('ACTION')?'#ba3a3a':status.includes('NEEDS IMPROVEMENT')?'#b65d20':status.includes('MONITORING')?'#a56917':status.includes('STABLE OPERATIONS')?'#2d69a8':/PENDING|INCOMPLETE/.test(status)?'#64748b':'#18734d';
  const page='<main class="page" id="reportPage1" aria-label="Executive KPI summary">'
  +'<header class="report-header"><div class="identity"><div class="brand-name">GM2R <span>•</span> DIGITAL SOLUTION CORPORATION</div><h1>MONTHLY MANAGEMENT REPORT</h1><p>Executive performance and workforce overview</p></div><div class="period"><small>REPORTING MONTH</small><b>'+escapeHTML(period)+'</b><span>Operations & Marketing Management</span></div></header>'
  +'<section class="overview"><div class="section-label"><span>01</span><h2>Executive KPI Overview</h2></div><div class="status-line"><span>Overall operation status</span><strong style="color:'+statusColor+'">'+escapeHTML(status)+'</strong><em>'+number(dailyCount)+' reporting date(s) with recorded data</em></div>'
  +'<div class="metrics"><div><small>RAW GROSS</small><b>'+money(gross)+'</b></div><div><small>FILTERED GROSS</small><b>'+money(filteredGross)+'</b></div><div><small>AD SPEND</small><b>'+money(spend)+'</b></div><div><small>FILTERED ROAS</small><b>'+fixed(filtRoas)+'×</b></div></div>'
  +'<div class="kpi-body"><div class="executive-text"><h3>1 · Management Assessment</h3><p>'+assessmentOne+'</p><p>'+assessmentTwo+'</p><p>'+assessmentThree+'</p><p class="assessment-note"><strong>Note:</strong> ROAS and CPP measure advertising efficiency, not net profitability. Product costs, delivery expenses, returns, and other operating expenses are not deducted.</p><div class="fine-metrics"><span>Filtered CPP <b>'+money(filtCpp)+'</b></span><span>Filtered ROAS <b>'+fixed(filtRoas)+'×</b></span><span>OCR <b>'+percent(ocr)+'</b></span><span>RTS <b>'+percent(rts)+'</b></span></div></div><div class="chart"><h3>2 · Department Performance Flow</h3><p class="dept-intro">Monthly final ratings for Marketing, Customer Service, Creatives, and Warehouse. The colored labels identify each department, and ratings use the official KPI Tracker classifications.</p>'+barHTML+'<p class="dept-help">Rating guide: GOOD / OPERATIONAL indicates satisfactory results; NEEDS IMPROVEMENT / AT RISK requires monitoring; POOR / CRITICAL / QUOTA NOT MET requires corrective action; INCOMPLETE means required data is missing.</p></div></div></section>'
- +'<section class="executive-conclusion"><h3>Management Reporting Basis</h3><p>All results above come from saved KPI records for the selected month. Department flow displays official final ratings, while overall operation status also considers the daily automatic KPI alerts. Unrecorded dates and missing inputs are not estimated. The Operations and Marketing Heads use these results to identify follow-up actions and track execution throughout the month.</p></section>'
+ +'<section class="executive-conclusion"><h3>Management Reporting Basis</h3><p>All results above come from saved KPI records for the selected month. Department flow displays official final ratings, while the monthly operation status follows the weighted daily status formula. Automatic remarks are separate advisory indicators. Unrecorded dates and missing inputs are not estimated. The Operations and Marketing Heads use these results to identify follow-up actions and track execution throughout the month.</p></section>'
  +'<div class="page-end">GM2R DIGITAL SOLUTION CORPORATION · MONTHLY EXECUTIVE REPORT <span>PAGE 1 OF 2</span></div></main>'
  +'<main class="page" id="reportPage2" aria-label="Monthly workforce and attendance summary">'
  +'<header class="report-header"><div class="identity"><div class="brand-name">GM2R <span>•</span> DIGITAL SOLUTION CORPORATION</div><h1>WORKFORCE & ATTENDANCE SUMMARY</h1><p>Employee applications, recorded attendance, and management review</p></div><div class="period"><small>REPORTING MONTH</small><b>'+escapeHTML(period)+'</b><span>Operations & Marketing Management</span></div></header>'
