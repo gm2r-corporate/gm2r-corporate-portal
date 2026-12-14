@@ -1182,6 +1182,14 @@ body.gm2r-editor-active #missionPage .home-hero .gm2r-identity-action-row > #hom
 #staffPage .creative-mini-ring{display:flex;justify-content:center;transform:scale(.70);height:79px;align-items:center;min-width:95px}
 #staffPage .staff-attribution-note{font-size:10px;line-height:1.45;color:#687d92;margin:10px auto}
 
+
+/* Marketing: Overall score with two separate supporting performance donuts. */
+#staffPage .marketing-breakdown{max-width:350px;margin:15px auto 13px;gap:12px}
+#staffPage .marketing-breakdown .creative-breakdown-item{padding:12px 8px;gap:6px}
+#staffPage .marketing-breakdown .creative-breakdown-item small:last-child{font-size:9px;line-height:1.6;color:#526f8a;word-break:normal}
+#staffPage .marketing-breakdown .creative-mini-ring{height:79px}
+#staffPage .marketing-breakdown strong{font-size:11px}
+
 </style>
 </head>
 <body class="gm2r-locked"><div id="gm2rCloudGate" hidden role="dialog" aria-modal="true" aria-label="GM2R editor authentication">
@@ -2829,12 +2837,34 @@ function stats(month){const dailyRows=Object.entries(kpi().months?.[month]||{}).
  const marketingRawGoal=rawDays*goal('goalOrders',500);
  const marketingAcquisitionRate=marketingRawGoal>0?Math.min(100,100*sum('B')/marketingRawGoal):null;
  const records=sum('LK'),attempts=sum('L'),confirmed=sum('M'),raw=sum('B'),delivery=sum('Q'),deliveryRecords=sum('DQ'),rts=sum('S'),packed=sum('WA'),target=sum('WB'),videos=sum('V'),pages=sum('W'),filtered=sum('G'),spend=sum('F'),rawGross=sum('C'),filteredGross=sum('H');
+ // Marketing evaluation model approved for department chart: 60% Raw / 40% Filtered.
+ // Within each group, Orders/CPP/ROAS are equally weighted after normalization to 0..100.
+ // Filtered-order benchmark is retention against Raw Orders (shared with Customer Service).
+ // Filtered CPP provisionally uses the existing Max Raw CPP target; it is NOT a separate approved target.
+ const has=k=>rows.some(r=>r[k]!==null&&r[k]!==undefined&&r[k]!=='');
+ const scoreUp=(actual,target)=>Number.isFinite(actual)&&Number.isFinite(target)&&target>0&&actual>=0?Math.min(100,100*actual/target):null;
+ const scoreDown=(actual,ceiling)=>Number.isFinite(actual)&&Number.isFinite(ceiling)&&actual>0&&ceiling>0?Math.min(100,100*ceiling/actual):null;
+ const meanComplete=values=>values.every(v=>v!==null&&Number.isFinite(v))?values.reduce((a,b)=>a+b,0)/values.length:null;
+ const rawCPP=safe(spend,raw),filteredCPP=safe(spend,filtered),rawROAS=safe(rawGross,spend),filteredROAS=safe(filteredGross,spend);
+ const cppLimit=goal('maxRawCPP',99.9),rawRoasTarget=goal('minRawROAS',2),filteredRoasTarget=goal('minFilteredROAS',2);
+ const orderAcquisitionScore=has('B')?marketingAcquisitionRate:null;
+ const rawCppScore=has('F')&&has('B')?scoreDown(rawCPP,cppLimit):null;
+ const rawRoasScore=has('C')&&has('F')?scoreUp(rawROAS,rawRoasTarget):null;
+ const filteredOrderScore=has('G')&&has('B')?scoreUp(filtered,raw):null;
+ const filteredCppScore=has('F')&&has('G')?scoreDown(filteredCPP,cppLimit):null;
+ const filteredRoasScore=has('H')&&has('F')?scoreUp(filteredROAS,filteredRoasTarget):null;
+ const marketingRawScore=meanComplete([orderAcquisitionScore,rawCppScore,rawRoasScore]);
+ const marketingFilteredScore=meanComplete([filteredOrderScore,filteredCppScore,filteredRoasScore]);
+ const marketingOverallScore=marketingRawScore!==null&&marketingFilteredScore!==null?.6*marketingRawScore+.4*marketingFilteredScore:null;
  return {hasKpi:rows.some(r=>['B','L','M','Q'].some(k=>r[k]!==''&&r[k]!=null)),hasConfirmed:rows.some(r=>r.M!==''&&r.M!=null),hasWaybillTarget:rows.some(r=>r.WB!==''&&r.WB!=null),hasDeliveryCalls:rows.some(r=>r.Q!==''&&r.Q!=null),hasOrderCalls:rows.some(r=>r.L!==''&&r.L!=null),hasCallBase:rows.some(r=>r.LK!==''&&r.LK!=null),hasDeliveryCallBase:rows.some(r=>r.DQ!==''&&r.DQ!=null),days:rows.filter(r=>Object.values(r).some(v=>v!==''&&v!==null)).length,records,attempts,confirmed,raw,delivery,deliveryRecords,rts,delivered:confirmed-rts,rtsBase:confirmed,rtsRate:confirmed>0?100*rts/confirmed:null,packed,target,videos,pages,filtered,spend,rawGross,filteredGross,gross:rawGross,
  callRate:rows.some(r=>r.LK!==''&&r.LK!=null)?ratio(attempts,records):null,deliveryCallRate:rows.some(r=>r.DQ!==''&&r.DQ!=null)?ratio(delivery,deliveryRecords):null,confirmationRate:raw?100*confirmed/raw:0,deliverySuccessRate:confirmed>0?ratio(confirmed-rts,confirmed):0,
  warehouseRate:ratio(packed,target),creativeRate:creativeCombinedRate,creativeCombinedRate,creativeVideoRate,creativePageRate,
  creativeDays,creativeVideos,creativePages,videoTarget,pageTarget,
- marketingRate:marketingAcquisitionRate,marketingRawGoal,rawDays,filteredRetention:raw>0&&rows.some(r=>r.G!=null&&r.G!=='')?ratio(filtered,raw):null,
- rawCpp:safe(spend,raw),filteredCpp:safe(spend,filtered),rawRoas:safe(rawGross,spend),filteredRoas:safe(filteredGross,spend),securedGross:(Number.isFinite(filteredGross)?filteredGross:0)-(Number.isFinite(spend)?spend:0)};}
+ marketingRate:marketingOverallScore,marketingRawScore,marketingFilteredScore,
+ marketingRawGoal,rawDays,orderAcquisitionScore,rawCppScore,rawRoasScore,filteredOrderScore,filteredCppScore,filteredRoasScore,
+ marketingCppLimit:cppLimit,marketingRawRoasTarget:rawRoasTarget,marketingFilteredRoasTarget:filteredRoasTarget,
+ filteredRetention:has('G')&&has('B')&&raw>0?ratio(filtered,raw):null,
+ rawCpp:rawCPP,filteredCpp:filteredCPP,rawRoas:rawROAS,filteredRoas:filteredROAS,securedGross:(Number.isFinite(filteredGross)?filteredGross:0)-(Number.isFinite(spend)?spend:0)};}
 function homeMoney(n,has){return has?'₱'+Number(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';}
 function homeChart(mon){
  const monthRows=kpi().months?.[mon]||{};
@@ -2919,7 +2949,7 @@ function renderDashboard(){if(!$('dashHomeSnapshot'))return;
  const tiles=[['Raw orders',hasRaw?fmt(s.raw):'—'],['Filtered orders',hasFiltered?fmt(s.filtered):'—'],['Confirmed orders',s.hasConfirmed?fmt(s.confirmed):'—'],['Filtered ROAS',hasFilteredGross&&hasSpend&&s.spend>0?(total('H')/s.spend).toFixed(2)+'×':'—']];
  $('dashHomeMetrics').innerHTML=tiles.map(([label,value])=>`<div class="exec-mini-metric"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join('');
  $('execDailyChart').innerHTML=homeChart(mon);
- const groups=[['Marketing','Raw orders / acquisition target',s.marketingRate],['Order Processing','Calls attempted / records to call',s.hasCallBase&&s.records>0?s.callRate:null],['Creative','Video and landing-page quotas (equal weight)',s.creativeRate],['Warehouse','Daily packed / waybill target',s.hasWaybillTarget&&s.target>0?s.warehouseRate:null]];
+ const groups=[['Marketing','60% Raw + 40% Filtered (3 KPIs each)',s.marketingRate],['Order Processing','Calls attempted / records to call',s.hasCallBase&&s.records>0?s.callRate:null],['Creative','Video and landing-page quotas (equal weight)',s.creativeRate],['Warehouse','Daily packed / waybill target',s.hasWaybillTarget&&s.target>0?s.warehouseRate:null]];
  $('dashHomeDepartments').innerHTML=groups.map(([name,detail,rate])=>`<div class="exec-dept-row"><div class="exec-dept-copy"><strong>${esc(name)}</strong><small>${esc(detail)}</small></div><div class="exec-dept-progress"><span style="width:${cap(rate)}%"></span></div><b>${rate===null?'—':percent(rate)}</b></div>`).join('');
  $('execRecentActivity').innerHTML=homeRecentRequests(mon);
 }
@@ -2940,7 +2970,7 @@ $('csrActivityAgent').innerHTML=AGENTS.map(id=>`<option value="${esc(id)}">${esc
 renderHistory(month);setActivityLabels();}
 function setActivityLabels(){const p=person($('csrActivityAgent').value);const delivery=p?.team==='delivery';$('csrAssignedWrap').hidden=delivery;$('csrSuccessWrap').firstChild.textContent=delivery?'Successful contacts':'Confirmed orders';}
 function renderHistory(month){const all=AGENTS.flatMap(id=>activities(id,month).map(a=>({...a,id,name:person(id)?.name||id}))).sort((a,b)=>b.date.localeCompare(a.date));$('csrActivityHistory').innerHTML=all.length?'<table><thead><tr><th>Date</th><th>Agent</th><th>Assigned</th><th>Calls</th><th>Confirmed / contacted</th><th>Action</th></tr></thead><tbody>'+all.map(a=>`<tr><td>${esc(a.date)}</td><td>${esc(a.name)}</td><td>${fmt(a.assigned)}</td><td>${fmt(a.attempts)}</td><td>${fmt(a.confirmed)}</td><td><button type="button" data-remove-log="${esc(a.date)}|${esc(a.id)}">Delete</button></td></tr>`).join('')+'</tbody></table>':'<p>No daily agent activity recorded yet for this month.</p>'}
-function deptValue(dept,stat){switch(dept){case 'Marketing':return {title:'Raw order acquisition target',value:stat.marketingRate,detail:`${fmt(stat.raw)} raw orders / ${fmt(stat.marketingRawGoal)} target across ${stat.rawDays} recorded days. Filtered retention is shared with CSR, not solely Marketing.`};case 'Encoding':return {title:'Waybill release coverage',value:stat.confirmed>0&&stat.hasConfirmed&&stat.hasWaybillTarget?ratio(stat.target,stat.confirmed):null,detail:`${fmt(stat.target)} waybill target / ${fmt(stat.confirmed)} confirmed orders`};case 'Customer Service':return {title:'Order processing call rate',value:stat.callRate,detail:'Calls attempted / assigned records'};case 'Creatives':return {title:'Combined Creative quota attainment',value:stat.creativeCombinedRate,detail:`Equal-weight Videos + Landing Pages across ${stat.creativeDays} completed Creative days`};case 'Warehouse':return {title:'Packing target achieved',value:stat.warehouseRate,detail:`${fmt(stat.packed)} packed / ${fmt(stat.target)} target`};case 'Logistics':return {title:'Delivery completion benchmark',value:stat.deliverySuccessRate,detail:'Confirmed orders less RTS / confirmed orders'};default:return {title:'KPI benchmark unavailable',value:null,detail:'No separate department KPI is recorded for this department'};}}
+function deptValue(dept,stat){switch(dept){case 'Marketing':return {title:'Overall Marketing performance · 60% Raw + 40% Filtered',value:stat.marketingRate,detail:'Raw: Orders, CPP, ROAS (equal weight). Filtered: Retention, CPP, ROAS (equal weight). Scores require all six inputs.'};case 'Encoding':return {title:'Waybill release coverage',value:stat.confirmed>0&&stat.hasConfirmed&&stat.hasWaybillTarget?ratio(stat.target,stat.confirmed):null,detail:`${fmt(stat.target)} waybill target / ${fmt(stat.confirmed)} confirmed orders`};case 'Customer Service':return {title:'Order processing call rate',value:stat.callRate,detail:'Calls attempted / assigned records'};case 'Creatives':return {title:'Combined Creative quota attainment',value:stat.creativeCombinedRate,detail:`Equal-weight Videos + Landing Pages across ${stat.creativeDays} completed Creative days`};case 'Warehouse':return {title:'Packing target achieved',value:stat.warehouseRate,detail:`${fmt(stat.packed)} packed / ${fmt(stat.target)} target`};case 'Logistics':return {title:'Delivery completion benchmark',value:stat.deliverySuccessRate,detail:'Confirmed orders less RTS / confirmed orders'};default:return {title:'KPI benchmark unavailable',value:null,detail:'No separate department KPI is recorded for this department'};}}
 function renderStaff(){
  const month=$('staffMonth').value||currentMonth(),filter=$('staffDept').value,stat=stats(month);
  const people=directoryPeople().filter(p=>!filter||p.dept===filter).sort((a,b)=>{
@@ -2958,12 +2988,16 @@ function renderStaff(){
   const members=people.filter(p=>p.dept===d),b=deptValue(d,stat);
   const measured=stat.hasKpi&&b.value!==null&&Number.isFinite(b.value);
   const graphValue=measured?b.value:null;
+  const marketingBreakdown=d==='Marketing'?`<div class="creative-breakdown marketing-breakdown" aria-label="Raw and Filtered Marketing performance charts">
+   <div class="creative-breakdown-item"><div class="creative-mini-ring">${donut(stat.marketingRawScore,'#287bc1')}</div><strong>Raw Performance</strong><b>${stat.marketingRawScore===null?'—':percent(stat.marketingRawScore)}</b><small>60% of overall score</small><small>Orders: ${stat.orderAcquisitionScore===null?'—':percent(stat.orderAcquisitionScore)} · CPP: ${stat.rawCppScore===null?'—':percent(stat.rawCppScore)} · ROAS: ${stat.rawRoasScore===null?'—':percent(stat.rawRoasScore)}</small></div>
+   <div class="creative-breakdown-item"><div class="creative-mini-ring">${donut(stat.marketingFilteredScore,'#15977e')}</div><strong>Filtered Performance</strong><b>${stat.marketingFilteredScore===null?'—':percent(stat.marketingFilteredScore)}</b><small>40% of overall score</small><small>Retention: ${stat.filteredOrderScore===null?'—':percent(stat.filteredOrderScore)} · CPP: ${stat.filteredCppScore===null?'—':percent(stat.filteredCppScore)} · ROAS: ${stat.filteredRoasScore===null?'—':percent(stat.filteredRoasScore)}</small></div>
+  </div>`:'';
   const creativeBreakdown=d==='Creatives'?`<div class="creative-breakdown" aria-label="Video and landing page quota charts">
    <div class="creative-breakdown-item"><div class="creative-mini-ring">${donut(stat.creativeVideoRate,'#8457c4')}</div><strong>Videos</strong><b>${stat.creativeVideoRate===null?'—':percent(stat.creativeVideoRate)}</b><small>${fmt(stat.creativeVideos)} / ${fmt(stat.videoTarget)} target</small></div>
    <div class="creative-breakdown-item"><div class="creative-mini-ring">${donut(stat.creativePageRate,'#db9342')}</div><strong>Landing Pages (LDP)</strong><b>${stat.creativePageRate===null?'—':percent(stat.creativePageRate)}</b><small>${fmt(stat.creativePages)} / ${fmt(stat.pageTarget)} target</small></div>
   </div>`:'';
-  const marketingNote=d==='Marketing'?'<p class="staff-attribution-note">Raw Orders are an acquisition benchmark. Filtered retention is influenced by Customer Service, lead quality, customer intent and order validation.</p>':'';
-  const graph=`<div class="staff-dept-chart" aria-label="${esc(d)} department KPI chart"><div class="staff-graph-caption">DEPARTMENT KPI OVERVIEW</div><div class="staff-ring-container">${donut(graphValue,d==='Customer Service'?'#13927c':'#2868c9')}</div><div class="staff-measure">${esc(b.title)}</div><div class="staff-result">${graphValue===null?'Not measured':percent(b.value)}</div><p>${esc(b.detail)}</p>${creativeBreakdown}${marketingNote}<small>Team-wide performance, not individual employee scores.</small></div>`;
+  const marketingNote=d==='Marketing'?'<p class="staff-attribution-note">Proposed department score: Raw 60%, Filtered 40%, with equal weights within each group. Filtered Orders are measured as retention against Raw Orders. Filtered CPP uses the current Max Raw CPP limit provisionally; ROAS uses its corresponding Raw/Filtered target. Filtered outcomes are shared with CSR and should not be used alone to grade individual advertisers.</p>':'';
+  const graph=`<div class="staff-dept-chart" aria-label="${esc(d)} department KPI chart"><div class="staff-graph-caption">DEPARTMENT KPI OVERVIEW</div><div class="staff-ring-container">${donut(graphValue,d==='Customer Service'?'#13927c':'#2868c9')}</div><div class="staff-measure">${esc(b.title)}</div><div class="staff-result">${graphValue===null?'Not measured':percent(b.value)}</div><p>${esc(b.detail)}</p>${creativeBreakdown}${marketingBreakdown}${marketingNote}<small>Team-wide performance, not individual employee scores.</small></div>`;
   const profiles=members.length?members.map(p=>`<article class="dash-agent staff-person-card"><div class="dash-agent-top">${avatar(p)}<div><h4>${esc(p.name)}</h4><small>${esc(p.position||'Employee')}</small></div></div><div class="dash-agent-performance"><small>${esc(d)} · ${esc(p.position||'Employee')}</small></div><button type="button" data-edit-profile="${esc(p.id)}">Edit photo & name</button></article>`).join(''):'<div class="staff-no-people">No employees in this department yet. Use Add employee to create a profile.</div>';
   return `<section class="dash-staff-dept staff-combined-dept"><div class="staff-dept-header"><h3>${esc(d)}</h3><span>${members.length} ${members.length===1?'employee':'employees'}</span></div><div class="staff-dept-body">${graph}<div class="staff-people-area"><h4>TEAM MEMBERS</h4><div class="dash-staff-members">${profiles}</div></div></div></section>`;
  }).join('');
