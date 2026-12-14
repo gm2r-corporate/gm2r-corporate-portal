@@ -1152,6 +1152,21 @@ body:not(.gm2r-editor-active) #profilePage #profileEditToggle,
 #profilePage #profileEditToggle[hidden] { display:none!important; }
 body.gm2r-editor-active #missionPage .home-hero .gm2r-identity-action-row > #homeEditToggle:not([hidden]) { display:inline-flex!important; }
 
+
+/* Calling Rate: spreadsheet color bands on both daily values and monthly total. */
+#tracker thead th.csr-order{ text-align:center!important }
+#tracker tfoot td.calling-rate-overall{
+  min-width:128px; vertical-align:middle!important; text-align:center!important;
+  padding:7px 10px!important; font-variant-numeric:tabular-nums;
+}
+#tracker tfoot td.calling-rate-overall .calling-total-label{
+  display:block; font-size:9px; font-weight:750; letter-spacing:.3px;
+  margin-bottom:3px; opacity:.86; text-transform:uppercase; line-height:1.2;
+}
+#tracker tfoot td.calling-rate-overall .calling-total-percent{
+  display:block; font-size:15px; font-weight:900; white-space:nowrap; line-height:1.2;
+}
+
 </style>
 </head>
 <body class="gm2r-locked"><div id="gm2rCloudGate" hidden role="dialog" aria-modal="true" aria-label="GM2R editor authentication">
@@ -1280,7 +1295,7 @@ body.gm2r-editor-active #missionPage .home-hero .gm2r-identity-action-row > #hom
 <div class="chartcard"><h3>Warehouse · Packing vs Waybill Target</h3><div class="desc">Daily packed vs daily release target</div><canvas id="warehouseChart"></canvas><div class="legend"><span><i style="background:#66717e"></i>Daily packed</span><span><i style="background:#e1a331"></i>Target release</span></div></div>
 </section>
 <div class="sectiontitle">Department daily input tracker</div><div class="deptlegend"><span><span class="dot" style="background:#257cc0"></span> Marketing</span><span><span class="dot" style="background:#159478"></span> Customer service</span><span><span class="dot" style="background:#805bc5"></span> Creatives</span><span><span class="dot" style="background:#66717e"></span> Warehouse</span><span>· Warehouse: Packed ≥ Target = HIT QUOTA; ≥ 50% = ON TRACK; below 50% = AT RISK. Enter 0 only for actual zero.</span></div>
-<section class="panel"><div class="paneltop"><div><strong id="tableTitle">Daily Operations</strong> <span id="count"></span></div><div><span id="saveMsg">● Firebase real-time sync (online)</span></div></div><div class="scroll"><table id="tracker"><thead><tr class="groups"><th class="datehead" rowspan="3" style="min-width:105px">DATE</th><th class="marketing" colspan="10">MARKETING DEPARTMENT</th><th class="service" colspan="12">CUSTOMER SERVICE DEPARTMENT</th><th class="creative" colspan="3">CREATIVE DEPARTMENT</th><th class="warehouse" colspan="3">WAREHOUSE DEPARTMENT</th><th class="operations">OPERATION</th><th class="remarkshead" rowspan="3" style="min-width:315px">AUTOMATIC OPERATION REMARKS</th></tr><tr class="csr-groups"><th class="marketing subgroup-spacer" colspan="10" aria-hidden="true"></th><th class="csr-order" colspan="7">ORDER PROCESSING</th><th class="csr-delivery" colspan="4">DELIVERY PROCESSING</th><th class="csr-rating">CSR RATING</th><th class="creative subgroup-spacer" colspan="3" aria-hidden="true"></th><th class="warehouse subgroup-spacer" colspan="3" aria-hidden="true"></th><th class="operations subgroup-spacer" aria-hidden="true"></th></tr><tr class="fields" id="fieldheaders"></tr></thead><tbody id="body"></tbody><tfoot id="totals"></tfoot></table></div><div class="foot">Confirmation, Cancellation and RTS ratings update automatically from the entered percentages and the monthly thresholds. Red flags appear in Automatic Operation Remarks immediately, even when other departments have pending data. Changes synchronize through Firebase when online. Export a JSON backup regularly. CSV imports replace populated fields for matching dates, and exports include calculated rankings and remarks.</div></section>
+<section class="panel"><div class="paneltop"><div><strong id="tableTitle">Daily Operations</strong> <span id="count"></span></div><div><span id="saveMsg">● Firebase real-time sync (online)</span></div></div><div class="scroll"><table id="tracker"><thead><tr class="groups"><th class="datehead" rowspan="3" style="min-width:105px">DATE</th><th class="marketing" colspan="10">MARKETING DEPARTMENT</th><th class="service" colspan="12">CUSTOMER SERVICE DEPARTMENT</th><th class="creative" colspan="3">CREATIVE DEPARTMENT</th><th class="warehouse" colspan="3">WAREHOUSE DEPARTMENT</th><th class="operations">OPERATION</th><th class="remarkshead" rowspan="3" style="min-width:315px">AUTOMATIC OPERATION REMARKS</th></tr><tr class="csr-groups"><th class="marketing subgroup-spacer" colspan="10" aria-hidden="true"></th><th class="csr-order" colspan="7">ORDER PROCESSING</th><th class="csr-delivery" colspan="4">DELIVERY PROCESSING</th><th class="csr-rating">CSR RATING</th><th class="creative subgroup-spacer" colspan="3" aria-hidden="true"></th><th class="warehouse subgroup-spacer" colspan="3" aria-hidden="true"></th><th class="operations subgroup-spacer" aria-hidden="true"></th></tr><tr class="fields" id="fieldheaders"></tr></thead><tbody id="body"></tbody><tfoot id="totals"></tfoot></table></div><div class="foot"><strong>Overall Calling Rate:</strong> The monthly percentage at the bottom of the Calling Rate column is MIN(total Calls Attempted ÷ total Records to Call, 100%). It uses the same five Excel color bands as daily Calling Rate (cyan ≥95%, green 85–&lt;95%, yellow 70–&lt;85%, orange 50–&lt;70%, red &lt;50%). Missing inputs show —. <br><strong>RTS conditional colors (Excel):</strong> cyan 0–&lt;11%, green 11–&lt;16%, yellow 16–&lt;21%, orange 21–&lt;31%, red ≥31%. The same color bands apply to daily RTS and the weighted monthly overall RTS percentage (RTS Count ÷ (Delivered Count + RTS Count) × 100). <br><strong>Cancellation conditional colors (Excel):</strong> cyan 0–&lt;6%, green 6–&lt;9%, yellow 9–&lt;13%, orange 13–&lt;16%, red ≥16%. Applied to daily and weighted monthly overall cancellation rates (Cancelled Orders ÷ Raw Orders × 100). <br>Confirmation, Cancellation and RTS ratings update automatically from the entered percentages and the monthly thresholds. Red flags appear in Automatic Operation Remarks immediately, even when other departments have pending data. Changes synchronize through Firebase when online. Export a JSON backup regularly. CSV imports replace populated fields for matching dates, and exports include calculated rankings and remarks.</div></section>
 <div class="note"><strong>Formula fidelity:</strong> Marketing / CSR / Creative rankings and automatic remarks follow your supplied formulas, including the Sunday/November 2, 2026 creative scheduled-off rule. CSR percentages use Confirmed/Raw Orders, Cancelled/Raw Orders and RTS/(RTS+Delivered). A warehouse day with 0 packed and 0 target is Scheduled Off. The <strong>Daily Status</strong> column evaluates both department classifications and automatic KPI remarks: critical alerts require action, moderate warnings require monitoring, missing data is incomplete, and only alert-free completed days are operational. Warehouse rating uses Daily Packed ÷ Target Release: 100%+ = HIT QUOTA, 50%–99.99% = QUOTA ON TRACK, below 50% = QUOTA AT RISK; a zero or missing target is pending. Warehouse status affects daily operations and automatic remarks. Warehouse monthly overall rating is based on completed warehouse days. Other monthly overall department ratings retain your supplied formulas. Monthly thresholds above are reference targets; your exact department ranking formulas retain their fixed thresholds.</div>
 </main></section>
 <section id="csrPage" class="site-page dash-new-page" hidden>
@@ -1522,8 +1537,12 @@ function metricBand(k,value){
  // Confirmation Rate screenshot: 90-100 cyan, 80-<90 green, 70-<80 orange, <70 red.
  // Screenshot's 60-79.9 orange and 1-69.9 red overlap; <70 is assigned red consistently.
  else if(k==='N')band=value>=90?'cyan':value>=80?'green':value>=70?'orange':'red';
- // RTS Rate screenshot: lower is better; 0-<6 cyan, 6-<9 green, 9-<13 yellow, 13-<16 orange, >=16 red.
- else if(k==='T')band=value<6?'cyan':value<9?'green':value<13?'yellow':value<16?'orange':'red';
+ // RTS Rate (Excel V31:V61): 1-10.99 cyan, 11-15.99 green, 16-20 yellow, 21-30.99 orange, 31-100 red.
+ // Include 0% with cyan as the lowest-RTS (best) result; use exact unrounded values.
+ else if(k==='T')band=value<11?'cyan':value<16?'green':value<21?'yellow':value<31?'orange':'red';
+ // Cancellation Rate (Excel R31:R61): cyan 1–5%, green 6–8%, yellow 9–12.99%, orange 13–15%, red 16–100%.
+ // Continuous boundaries account for decimal values and 0% is cyan (best).
+ else if(k==='P')band=value<6?'cyan':value<9?'green':value<13?'yellow':value<16?'orange':'red';
  return band?'metric-'+band:'';
 }
 
@@ -1602,15 +1621,23 @@ function renderTotals(){
  let {sum,countFilled,completed,needs,all}=summary(),sumVal=k=>countFilled[k]?sum[k]:null;
  const ratio=(a,b)=>a===null||b===null||b===0?null:a/b;
  const b=sumVal('B'),m=sumVal('M'),o=sumVal('O'),r=sumVal('R'),t=sumVal('S');
+ const callRecords=sumVal('LK'),callAttempts=sumVal('L');
+ // Identical to Excel IFERROR(MIN(SUM(Calls Attempted)/SUM(Records to Call),1),0).
+ // Pending when either input column has no recorded values.
+ const overallCallingRate=callRecords===null||callAttempts===null?null:callRecords<=0?0:Math.min(100,100*callAttempts/callRecords);
  let values={
   B:sign(b),C:peso(sumVal('C')),D:peso(ratio(sumVal('F'),b)),E:dec(ratio(sumVal('C'),sumVal('F'))),F:peso(sumVal('F')),
   G:sign(sumVal('G')),H:peso(sumVal('H')),I:peso(ratio(sumVal('F'),sumVal('G'))),J:dec(ratio(sumVal('H'),sumVal('F'))),K:monthlyOverall().K,
-  LK:sign(sumVal('LK')),L:sign(sumVal('L')),M:sign(m),LC:pct(sumVal('LK')===null||sumVal('L')===null?null:sumVal('LK')<=0?0:Math.min(100,100*sumVal('L')/sumVal('LK'))),N:pct(ratio(m,b)===null?null:100*ratio(m,b)),O:sign(o),P:pct(ratio(o??0,b)===null?null:100*ratio(o??0,b)),
+  LK:sign(sumVal('LK')),L:sign(sumVal('L')),M:sign(m),LC:pct(overallCallingRate),N:pct(ratio(m,b)===null?null:100*ratio(m,b)),O:sign(o),P:pct(ratio(o??0,b)===null?null:100*ratio(o??0,b)),
   DQ:sign(sumVal('DQ')),Q:sign(sumVal('Q')),DC:pct(sumVal('DQ')===null||sumVal('Q')===null?null:sumVal('DQ')<=0?0:Math.min(100,100*sumVal('Q')/sumVal('DQ'))),R:sign(r),S:sign(t),T:pct(ratio((t??0),r===null?null:r+(t??0))===null?null:100*ratio((t??0),r+(t??0))),
   U:monthlyOverall().U,V:sign(sumVal('V')),W:sign(sumVal('W')),X:monthlyOverall().X,
   WA:sign(sumVal('WA')),WB:sign(sumVal('WB')),WC:monthlyOverall().WC,Y:monthlyOverall().Y
  };
- $('totals').innerHTML=`<tr><td>MONTHLY TOTAL</td>${COLUMN.map(([k])=>{const v=k==='D'?ratio(sumVal('F'),b):k==='E'?ratio(sumVal('C'),sumVal('F')):k==='I'?ratio(sumVal('F'),sumVal('G')):k==='J'?ratio(sumVal('H'),sumVal('F')):k==='LC'?sumVal('LK')===null||sumVal('L')===null?null:sumVal('LK')<=0?0:Math.min(100,100*sumVal('L')/sumVal('LK')):k==='N'?ratio(m,b)===null?null:100*ratio(m,b):k==='T'?ratio(t,r===null?null:r+(t??0))===null?null:100*ratio(t,r+(t??0)):null;return `<td class="${metricBand(k,v)}">${k==='Y'?overallOperationPill(values[k]):(values[k]??'—')}</td>`}).join('')}<td>${completed} COMPLETE · ${needs} ALERT DAYS · ${all-completed} PENDING</td></tr>`;
+ $('totals').innerHTML=`<tr><td>MONTHLY TOTAL</td>${COLUMN.map(([k])=>{const v=k==='D'?ratio(sumVal('F'),b):k==='E'?ratio(sumVal('C'),sumVal('F')):k==='I'?ratio(sumVal('F'),sumVal('G')):k==='J'?ratio(sumVal('H'),sumVal('F')):k==='LC'?overallCallingRate:k==='N'?ratio(m,b)===null?null:100*ratio(m,b):k==='P'?ratio(o,b)===null?null:100*ratio(o,b):k==='T'?ratio(t,r===null?null:r+(t??0))===null?null:100*ratio(t,r+(t??0)):null;if(k==='LC'){
+  const help=callRecords===null||callAttempts===null?'No monthly Calling Rate: Records to Call or Calls Attempted is missing.':`Monthly Calling Rate = MIN(${callAttempts.toLocaleString('en-PH')} calls attempted / ${callRecords.toLocaleString('en-PH')} records to call, 100%). Based on monthly totals, not the average daily percent.`;
+  return `<td class="calling-rate-overall ${metricBand(k,overallCallingRate)}" title="${help}"><span class="calling-total-label">Overall Calling Rate</span><strong class="calling-total-percent">${values.LC}</strong></td>`;
+ }
+ return `<td class="${metricBand(k,v)}">${k==='Y'?overallOperationPill(values[k]):(values[k]??'—')}</td>`}).join('')}<td>${completed} COMPLETE · ${needs} ALERT DAYS · ${all-completed} PENDING</td></tr>`;
 }
 function renderKpis(){
   const s=summary(),v=s.sum,n=s.countFilled,sm=k=>n[k]?v[k]:null;
