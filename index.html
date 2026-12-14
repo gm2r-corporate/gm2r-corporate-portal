@@ -136,14 +136,16 @@ body.gm2r-locked #homeProfileForm input,body.gm2r-locked #homeProfileForm textar
 /* Only authorized unlocked editors can see the company profile edit button. */
 body.gm2r-locked #homeEditToggle,
 body.gm2r-locked #homeEditor { display:none!important; }
-/* When locked, employee applications is a calendar-only public view. */
-body.gm2r-locked #applicationsPage .subtabs,
-body.gm2r-locked #applicationsPage #formPanel,
+/* The public can view and complete staff request forms. Only admins can access
+   existing employee records or approve/modify them. */
 body.gm2r-locked #applicationsPage #recordsPanel,
-body.gm2r-locked #applicationsPage .apps-stats {display:none!important;}
-body.gm2r-locked #applicationsPage #calendarPanel {display:block!important;}
+body.gm2r-locked #applicationsPage .apps-stats,
+body.gm2r-locked #applicationsPage [data-subtab="records"],
+body.gm2r-locked #applicationsPage #appStatusField {display:none!important;}
 body.gm2r-locked #applicationsPage .apps-intro {justify-content:center;}
 body.gm2r-locked #applicationsPage .apps-intro > div:first-child {text-align:center;}
+.public-request-notice{margin:12px 0 17px;padding:13px 15px;background:#eff6fb;border:1px solid #c8dce9;border-radius:9px;color:#2c506b;font-size:12px;line-height:1.65}
+body.gm2r-editor-active .public-request-notice{display:none!important;}
 
 
 /* GM2R performance leaderboard: podium dashboard and single-click roll call */
@@ -344,6 +346,205 @@ body.gm2r-locked #applicationsPage .apps-intro > div:first-child {text-align:cen
 
 /* Canvas drawing is controlled by viewport visibility, not an automatic CSS reveal. */
 #kpiPage .chartcard canvas { animation: none !important; clip-path: none !important; opacity: 1 !important; }
+
+/* GM2R dashboard redesign — restrained product-design styling, no external fonts */
+:root{--dash-sidebar:236px;--dash-blue:#2563eb;--dash-ink:#17263b;--dash-muted:#68798b;--dash-border:#e4eaf1;--dash-canvas:#f5f7fb}
+html,body{font-family:Arial,Helvetica,sans-serif!important;background:var(--dash-canvas)!important;color:var(--dash-ink)}
+body{padding-left:var(--dash-sidebar);min-width:0}body > .mainnav{position:fixed!important;top:0;left:0;bottom:0;width:var(--dash-sidebar)!important;max-width:none!important;margin:0!important;z-index:80;display:flex!important;flex-direction:column;flex-wrap:nowrap!important;gap:3px!important;align-items:stretch!important;background:#fff!important;border:0!important;border-right:1px solid var(--dash-border)!important;border-radius:0!important;padding:22px 13px 14px!important;box-shadow:none!important;overflow-y:auto;overflow-x:hidden}
+.mainnav .dash-side-brand{display:flex;align-items:center;gap:11px;margin:0 8px 32px;text-align:left}.dash-logo{width:38px;height:38px;border-radius:10px;background:#2563eb;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700;letter-spacing:-1px}.dash-side-brand strong{display:block;font-size:17px;letter-spacing:-.4px;color:#17263b}.dash-side-brand small{display:block;font-size:10px;color:#8191a1;margin-top:3px}
+.mainnav .dash-side-label{font-size:9px;letter-spacing:1.05px;color:#93a0b1;text-align:left;font-weight:700;padding:15px 12px 9px;white-space:nowrap}.mainnav .mainnav-btn{min-height:39px!important;width:100%!important;max-width:none!important;display:flex!important;align-items:center;gap:12px;text-align:left!important;justify-content:flex-start!important;border-radius:8px!important;background:transparent!important;color:#526276!important;border:0!important;padding:9px 12px!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important;box-shadow:none!important;white-space:normal!important}.mainnav .mainnav-btn[hidden],.mainnav .dash-side-label[hidden]{display:none!important}.mainnav .mainnav-btn:hover{background:#f1f5fa!important;color:#1d3e66!important;transform:none!important}.mainnav .mainnav-btn.active{background:#eef4ff!important;color:#2259c0!important}.dash-nav-icon{font-size:18px;font-weight:500;width:22px;text-align:center;color:inherit}.mainnav .dash-side-footer{margin-top:auto;padding-top:24px}.dash-side-footer .mainnav-btn{background:#edf3fa!important;color:#1e3c5d!important}.dash-side-footer small{display:block;font-size:9px;color:#9aa7b4;line-height:1.5;text-align:left;padding:12px 9px}
+body>.top{margin:0!important;max-width:none!important;min-height:76px;padding:18px 30px!important;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--dash-border)!important;background:#fff!important;border-radius:0!important;display:flex;align-items:center}.top .brandmark{display:none!important}.top .brand h1{font-size:15px!important;letter-spacing:-.2px!important;font-weight:700!important;color:#223954!important}.top .brand .company-name{font-size:10px!important;letter-spacing:.3px!important}.top .brand .department-name{display:none!important}.top .actions{gap:5px!important}.top .actions .btn{font-size:10px!important;padding:8px!important}#editorStateInfo{padding:7px 30px!important;font-size:10px!important;background:#f4f7fb!important;color:#718296!important}#gm2rCloudBar{position:relative;padding-left:20px;padding-right:20px}body .site-page{margin:0!important;max-width:none!important;background:var(--dash-canvas)!important}body .site-page>.wrap,body .site-page>.home-wrap{max-width:1600px!important;margin:0 auto!important;padding:25px 29px 55px!important}#kpiPage .toolbar{background:#fff!important;border:1px solid var(--dash-border);border-radius:11px;padding:20px!important}#kpiPage .sectiontitle{margin-top:25px!important;letter-spacing:.05px!important}#kpiPage .panel,#kpiPage .chartcard,#kpiPage .setting{box-shadow:none!important;border:1px solid var(--dash-border)!important;border-radius:10px!important}#homePage .home-hero{background:#fff!important;color:#17263b!important;border:1px solid var(--dash-border)!important;box-shadow:none!important;border-radius:12px!important;text-align:left;padding:27px 29px!important}#homePage .home-hero:after{display:none!important}#homePage .home-hero h2{font-size:30px!important;color:#17263b!important;margin:10px 0!important;text-align:left!important}#homePage .home-hero .home-eyebrow{color:#2563eb!important;letter-spacing:1px!important}#homePage .home-hero .home-tagline{color:#607589!important;text-align:left!important;margin:10px 0!important;font-size:13px!important;max-width:860px!important;font-style:normal!important}#homePage .home-hero-buttons{justify-content:flex-start!important;margin-top:22px!important}#homePage .home-proposed{color:#7b8b9c!important;background:#f1f5fa!important;border:0!important}.home-copy-card,.home-value,.home-tile{border-radius:10px!important;box-shadow:none!important}
+.dash-new-page{padding:25px 30px 65px!important;max-width:1600px!important;margin:0 auto!important}.dash-page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}.dash-page-heading h2{margin:7px 0 5px;font-size:25px;letter-spacing:-.6px;font-weight:700;color:var(--dash-ink)}.dash-page-heading p{margin:0;max-width:680px;font-size:12px;color:var(--dash-muted);line-height:1.6}.dash-eyebrow{font-weight:700;letter-spacing:1px;font-size:10px;color:#41659a}.dash-page-heading label,.dash-activity-grid label,.dash-modal-card label{display:flex;flex-direction:column;gap:6px;text-align:left;font-size:10px;font-weight:700;color:#66788c}.dash-page-heading input,.dash-activity-grid input,.dash-activity-grid select,.dash-modal-card input,.dash-modal-card select,.dash-directory-controls select{background:#fff;color:#17344e;font-size:12px;padding:10px 11px;min-height:38px;border:1px solid #dbe4ee;border-radius:7px;width:100%;text-align:left}.dash-page-heading-actions{display:flex;gap:12px;align-items:flex-end}.dash-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.dash-metric{background:#fff;border:1px solid var(--dash-border);border-radius:11px;padding:18px 18px 15px;min-width:0}.dash-metric small{display:block;font-size:11px;color:#687d91;font-weight:600}.dash-metric b{display:block;font-size:26px;letter-spacing:-1px;color:#1b354f;margin-top:13px}.dash-metric p{font-size:10px;color:#8593a1;margin:7px 0 0;line-height:1.5}.dash-section-head{display:flex;gap:15px;justify-content:space-between;align-items:baseline;margin:28px 0 14px;flex-wrap:wrap}.dash-section-head h3{font-size:15px;margin:0;color:#253a53}.dash-section-head p{font-size:11px;margin:0;color:#8190a0}.dash-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.dash-team-card{background:#fff;border:1px solid var(--dash-border);padding:20px;border-radius:11px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}.dash-team-card h3{font-size:14px;margin:0 0 7px}.dash-team-card p{font-size:11px;color:#77889a;margin:0;line-height:1.5}.dash-team-card .dash-team-stat{font-size:18px;font-weight:700;margin:14px 0 3px}.dash-donut{--percent:0;--donut-color:#2563eb;width:106px;height:106px;border-radius:50%;background:conic-gradient(var(--donut-color) calc(var(--percent)*1%),#e7eef5 0);position:relative;display:grid;place-items:center;flex:none}.dash-donut:before{content:'';position:absolute;inset:15px;border-radius:50%;background:#fff}.dash-donut strong{z-index:1;font-size:18px;color:#18364f}.dash-agent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.dash-agent{background:#fff;border:1px solid var(--dash-border);border-radius:11px;padding:16px;text-align:left;min-width:0}.dash-avatar{height:50px;width:50px;border-radius:13px;background:#e7f0fa;color:#32619b;display:grid;place-items:center;font-size:17px;font-weight:700;overflow:hidden}.dash-avatar img{width:100%;height:100%;object-fit:cover}.dash-agent-top{display:flex;align-items:center;gap:10px;min-height:50px}.dash-agent h4{margin:0;font-size:12px;color:#203a55;overflow-wrap:anywhere}.dash-agent small{font-size:10px;color:#7b8c9b}.dash-agent .dash-agent-performance{border-top:1px solid #edf1f5;margin-top:15px;padding-top:13px}.dash-agent .dash-agent-performance strong{font-size:23px;color:#153e65}.dash-agent .dash-agent-performance p{color:#71869a;font-size:10px;line-height:1.4;margin:6px 0}.dash-agent button{background:#f1f6fb;color:#2560a4;border:1px solid #dfe9f3;border-radius:6px;padding:7px 10px;cursor:pointer;font-size:10px;margin-top:12px}.dash-primary{border:0!important;background:#2563eb!important;color:#fff!important;border-radius:7px;padding:11px 16px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}.dash-sheet{margin-top:28px;background:#fff;border:1px solid var(--dash-border);border-radius:11px;padding:20px}.dash-sheet-header h3{font-size:15px;margin:0 0 6px}.dash-sheet-header p{font-size:11px;margin:0 0 17px;color:#70859a;line-height:1.6}.dash-activity-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:10px}.dash-activity-history{max-height:240px;overflow:auto;margin-top:14px;font-size:11px;color:#6f8297}.dash-activity-history table{width:100%;border-collapse:collapse}.dash-activity-history th,.dash-activity-history td{padding:10px 8px;border-bottom:1px solid #edf1f5;text-align:left}.dash-directory-controls{display:flex;align-items:center;gap:12px;margin-bottom:20px}.dash-directory-controls label{font-size:11px;font-weight:700;color:#66788c}.dash-directory-controls select{width:210px}.dash-directory-controls span{font-size:11px;color:#7f8e9b}.dash-directory{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.dash-directory .dash-agent{min-height:180px}.dash-modal{position:fixed;inset:0;background:#10243d80;z-index:9998;display:grid;place-items:center;padding:18px}.dash-modal[hidden]{display:none!important}.dash-modal-card{background:#fff;width:min(450px,100%);border-radius:12px;box-shadow:0 20px 60px #10243d44;padding:24px;display:grid;gap:13px}.dash-modal-heading{display:flex;justify-content:space-between;align-items:center}.dash-modal-heading h3{margin:0;font-size:17px}.dash-modal-heading button{background:transparent;border:0;font-size:24px;cursor:pointer}.dash-help{font-size:10px;color:#7a8c9c;line-height:1.5;margin:0}
+.dash-agent-gauge{display:flex;align-items:center;gap:11px}.dash-agent-gauge .dash-donut{width:66px;height:66px}.dash-agent-gauge .dash-donut:before{inset:10px}.dash-agent-gauge .dash-donut strong{font-size:12px}.dash-agent-gauge>div:last-child strong{font-size:21px}.dash-agent-gauge>div:last-child small{display:block;color:#7e90a0;font-size:10px;margin-bottom:5px}
+@media(max-width:1120px){.dash-agent-grid,.dash-directory{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-activity-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dash-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){:root{--dash-sidebar:0px}body{padding-left:0!important;padding-top:66px!important}body>.mainnav{width:100%!important;height:66px!important;bottom:auto!important;flex-direction:row!important;align-items:center!important;overflow-x:auto!important;overflow-y:hidden!important;gap:5px!important;padding:8px!important}.mainnav .dash-side-brand{margin:0 6px 0 0!important;min-width:48px}.dash-side-brand strong,.dash-side-brand small,.mainnav .dash-side-label,.mainnav .dash-side-footer small{display:none!important}.dash-logo{width:32px;height:32px;font-size:18px}.mainnav .mainnav-btn{flex:0 0 auto!important;width:auto!important;min-width:max-content!important;padding:9px 11px!important;font-size:10px!important}.mainnav .dash-side-footer{margin:0!important;padding:0!important}.mainnav .dash-side-footer .mainnav-btn{font-size:10px!important}body>.top{padding:15px!important}.dash-new-page{padding:19px 14px 40px!important}.dash-team-grid,.dash-agent-grid,.dash-directory{grid-template-columns:1fr}.dash-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-activity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body .site-page>.wrap,body .site-page>.home-wrap{padding:15px!important}}
+
+.dash-home-snapshot{padding-bottom:26px}.dash-home-snapshot[hidden]{display:none!important}.dash-home-snapshot .dash-page-heading{margin-bottom:17px}.dash-home-snapshot .dash-page-heading h2{font-size:24px}.dash-home-snapshot .dash-team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:1120px){.dash-home-snapshot .dash-team-grid{grid-template-columns:1fr}}
+
+.dash-kpi-helper{font-size:11px;line-height:1.6;color:#567089;background:#fff;border:1px solid #e1e9f0;padding:10px 13px;border-radius:8px;margin:2px 0 16px}
+/* Dedicated, full-width month calendar: completely separate from staff request forms. */
+.dash-calendar-page .apps-wrap{max-width:1550px;margin:0 auto;padding:27px 26px 54px}
+.dash-calendar-page .calendar-panel{display:block!important;margin:4px 0 0;overflow:hidden}
+.dash-calendar-page .calendar-top{background:#fff}
+.dash-calendar-page .cal-day{min-height:115px}
+.dash-calendar-page .cal-person{white-space:normal;overflow-wrap:anywhere}
+.dash-calendar-page .dash-cal-wfh{border-left:3px solid #2179c1;background:#eef5fc;color:#1e5485}
+.dash-calendar-page .dash-cal-half{border-left:3px solid #8660b4;background:#f5f0fa;color:#704895}
+.dash-calendar-page .dash-cal-undertime{border-left:3px solid #b58a37;background:#fff8e9;color:#896018}
+.dash-calendar-page .dash-page-heading{margin-bottom:16px}
+@media(max-width:750px){.dash-calendar-page .apps-wrap{padding:14px 10px 35px}.dash-calendar-page .cal-day{min-height:88px}.dash-calendar-page .calendar-grid{min-width:680px}.dash-calendar-page .calendar-panel{overflow-x:auto}.dash-calendar-page .calendar-weekdays{min-width:680px}}
+
+/* GM2R CSR Excel-style hierarchy and readable analytical chart layout */
+#kpiPage .charts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;align-items:stretch}
+#kpiPage .chartcard{min-width:0!important;min-height:325px;display:flex;flex-direction:column;padding:21px 21px 16px!important;overflow:hidden}
+#kpiPage .chartcard h3{text-align:center!important;font-size:14px!important;line-height:1.4;min-height:20px}
+#kpiPage .chartcard .desc{text-align:center;line-height:1.5;min-height:28px;margin:5px auto 8px;max-width:95%}
+#kpiPage .chartcard canvas{width:100%!important;height:230px!important;min-height:230px!important;margin-top:auto!important}
+#kpiPage .chartcard .legend{justify-content:center!important;margin-top:11px!important;gap:16px}
+#kpiPage .sectiontitle,#kpiPage .paneltop,#kpiPage .toolbar h2{text-align:center!important}
+#kpiPage #tracker{border-collapse:separate;min-width:max-content;width:max-content}
+#kpiPage #tracker thead th{white-space:normal!important;text-align:center!important;line-height:1.25}
+#kpiPage #tracker thead tr.groups th{top:0;height:35px!important}
+#kpiPage #tracker thead tr.csr-groups th{position:sticky;top:35px;z-index:4;height:31px!important;padding:6px 9px;font-size:10px;color:#fff;text-align:center!important;border-right:1px solid #ffffff44}
+#kpiPage #tracker thead tr.fields th{top:66px!important;height:58px!important;padding:8px 9px!important;vertical-align:middle}
+#kpiPage #tracker thead tr.csr-groups th.csr-order,#kpiPage #tracker th.csr-order{background:#178b68!important;color:#fff!important}
+#kpiPage #tracker thead tr.csr-groups th.csr-delivery,#kpiPage #tracker th.csr-delivery{background:#1e806f!important;color:#fff!important}
+#kpiPage #tracker thead tr.csr-groups th.csr-rating,#kpiPage #tracker th.csr-rating{background:#127356!important;color:#fff!important}
+#kpiPage #tracker td:not(.remarks){min-width:95px}
+#kpiPage #tracker td:nth-child(n+12):nth-child(-n+18){background:#eef8f3}
+#kpiPage #tracker td:nth-child(n+19):nth-child(-n+24){background:#f0faf8}
+#kpiPage #tracker td:nth-child(25){background:#e6f5e9}
+#kpiPage .scroll{max-height:72vh;overscroll-behavior:contain}
+#csrPage .dash-page-heading,#csrPage .dash-section-head,#csrPage .dash-sheet-header{text-align:center!important;justify-content:center!important}
+#csrPage .dash-page-heading>div:first-child{flex:1;min-width:300px}
+#csrPage .dash-page-heading p{max-width:none}
+#csrPage .dash-section-head{display:block!important}
+#csrPage .dash-section-head h3{font-size:17px}
+#csrPage .dash-section-head p{margin-top:6px}
+#csrPage .dash-metric{text-align:center}
+#csrPage .dash-team-grid{gap:20px}
+#csrPage .dash-team-card{display:flex!important;flex-direction:column!important;justify-content:center;text-align:center!important;gap:12px;min-height:390px;padding:24px 20px!important}
+#csrPage .dash-team-card>div{width:100%}
+#csrPage .dash-team-card h3{font-size:18px;margin:0 0 8px!important;text-align:center}
+#csrPage .dash-team-card .dash-donut{width:138px;height:138px;flex:none}
+#csrPage .dash-team-card .dash-donut:before{inset:18px}
+#csrPage .dash-team-card .dash-donut strong{font-size:24px}
+#csrPage .dash-team-card .dash-team-stat{font-size:16px;margin:7px 0}
+#csrPage .dash-team-card p{text-align:center!important;line-height:1.5}
+#csrPage .csr-team-photo{width:116px;height:88px;border-radius:10px;object-fit:cover;border:1px solid #e3eaf1;display:block;margin:0 auto 8px}
+#csrPage .csr-team-photo-placeholder{width:116px;height:88px;border-radius:10px;background:#edf3f9;border:1px dashed #bdd0de;color:#7d90a4;display:grid;place-items:center;font-size:11px;margin:0 auto 8px}
+#csrPage .csr-photo-edit{border:1px solid #d6e1eb;border-radius:6px;background:#f8fafc;color:#28567b;padding:7px 10px;font:600 11px Arial,Helvetica,sans-serif;cursor:pointer}
+#csrPage .csr-team-kpis{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:8px}
+#csrPage .csr-team-kpis span{background:#f3f7fa;border:1px solid #e5edf4;border-radius:6px;padding:8px 10px;font-size:11px;color:#334e66;min-width:120px}
+#csrPage .csr-team-kpis b{display:block;margin-top:4px;font-size:13px;color:#183f59}
+#csrPage .csr-gauge-caption{font-size:11px!important;font-weight:700!important;color:#476780!important;margin-bottom:1px!important}
+#csrPage .csr-team-donut-row{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+#csrPage .csr-performance-note{color:#8294a2;font-size:10px!important;max-width:330px}
+@media(max-width:1120px){#kpiPage .charts{grid-template-columns:1fr!important}#kpiPage .chartcard canvas{height:220px!important;min-height:220px!important}}
+@media(max-width:750px){#csrPage .dash-team-card{min-height:auto}#kpiPage .chartcard{padding:15px!important;min-height:285px}#kpiPage .chartcard canvas{height:190px!important;min-height:190px!important}}
+
+/* KPI table: fixed 3-row department grid; aligned columns when scrolling horizontally. */
+#kpiPage #tracker{border-spacing:0;border-collapse:separate;table-layout:auto}
+#kpiPage #tracker thead tr.groups th{
+  height:38px!important;top:0!important;vertical-align:middle!important;
+  padding:7px 12px!important;line-height:1.35!important;
+  text-align:center!important;white-space:nowrap!important;
+  position:sticky;z-index:5;
+}
+#kpiPage #tracker thead tr.csr-groups th{
+  height:34px!important;top:38px!important;vertical-align:middle!important;
+  padding:7px 10px!important;text-align:center!important;
+  position:sticky;z-index:5;
+}
+#kpiPage #tracker thead tr.csr-groups th.subgroup-spacer{
+  font-size:0!important;padding:0!important;
+  border-top:1px solid #ffffff24;
+}
+#kpiPage #tracker thead tr.fields th{
+  height:60px!important;top:72px!important;
+  vertical-align:middle!important;padding:8px 10px!important;
+  line-height:1.35!important;z-index:4;
+}
+#kpiPage #tracker thead tr.groups th.datehead,
+#kpiPage #tracker thead tr.groups th.remarkshead{
+  top:0!important;z-index:7!important;vertical-align:middle!important;
+}
+#kpiPage #tracker thead tr.fields th{min-width:118px}
+#kpiPage #tracker thead tr.fields th:nth-child(10),
+#kpiPage #tracker thead tr.fields th:nth-child(24),
+#kpiPage #tracker thead tr.fields th:nth-child(27),
+#kpiPage #tracker thead tr.fields th:nth-child(30){min-width:160px}
+
+
+/* GM2R professional compact chart dashboard: laptop-first, readable with balanced spacing */
+#kpiPage .charts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important;align-items:stretch}
+#kpiPage .chartcard{min-height:242px!important;padding:14px 13px 12px!important;border-radius:10px!important}
+#kpiPage .chartcard h3{font:700 12px/1.35 Arial,Helvetica,sans-serif!important;margin:0 0 3px!important;min-height:0!important;text-align:center!important}
+#kpiPage .chartcard .desc{font-size:10px!important;min-height:27px!important;line-height:1.35!important;margin:2px auto 3px!important}
+#kpiPage .chartcard canvas{height:145px!important;min-height:145px!important;margin-top:3px!important;max-width:100%!important}
+#kpiPage .chartcard .legend{margin-top:6px!important;gap:10px!important;font-size:10px!important;justify-content:center!important}
+@media(min-width:1600px){#kpiPage .charts{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:1250px){#kpiPage .charts{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:680px){#kpiPage .charts{grid-template-columns:1fr!important}#kpiPage .chartcard canvas{height:175px!important;min-height:175px!important}}
+#csrPage .dash-legacy-agent-form[hidden]{display:none!important}
+#staffPage .dash-directory{display:block!important}
+#staffPage .dash-staff-dept{margin:20px 0 26px}
+#staffPage .dash-staff-dept>h3{font:700 15px/1.4 Arial,Helvetica,sans-serif;color:#173451;margin:0 0 12px;padding:11px 14px;background:#f0f4fa;border:1px solid #dae5f0;border-left:4px solid #2c68b5;border-radius:6px}
+#staffPage .dash-staff-dept>h3 small{float:right;color:#758699;font-size:11px;font-weight:500}
+#staffPage .dash-staff-members{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#staffPage .dash-staff-members .dash-agent{min-height:170px}
+@media(max-width:1180px){#staffPage .dash-staff-members{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:670px){#staffPage .dash-staff-members{grid-template-columns:1fr}}
+#attendancePage .att-banner{background:#fff!important;border:1px solid #dce5ef!important;color:#193954!important;border-radius:12px!important;box-shadow:none!important;padding:25px 24px!important}
+#attendancePage .att-banner h2{font:700 24px/1.3 Arial,Helvetica,sans-serif!important;letter-spacing:-.3px!important;color:#1b3654!important}
+#attendancePage .att-banner p{color:#6d8094!important}
+#attendancePage .att-subnav{background:#eaf0f7!important;border:1px solid #dce5ef!important;border-radius:11px!important;box-shadow:none!important}
+#attendancePage .att-tab-btn{border-radius:8px!important;font:700 11px Arial,Helvetica,sans-serif!important}
+#attendancePage .att-panel{border-radius:12px!important;box-shadow:none!important;border-color:#e2e8f0!important}
+#attendancePage .att-panel h3,#attendancePage .att-department-rankings h3{text-align:center!important}
+#companyChartPage .cc-hero{background:#fff!important;color:#1b3654!important;border:1px solid #dce5ef!important;box-shadow:none!important;border-radius:12px!important;text-align:center!important;padding:24px!important}
+#companyChartPage .cc-hero h2{color:#1b3654!important;font:700 25px Arial,Helvetica,sans-serif!important}
+#companyChartPage .cc-hero p{color:#71869a!important}
+#companyChartPage .cc-groups{gap:16px!important}
+#companyChartPage .cc-editor{border-radius:12px!important;box-shadow:none!important}
+
+/* Employee directory — integrated department analytics + employee roster */
+#staffPage .dash-page-heading{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;text-align:center!important}
+#staffPage .dash-page-heading>div:first-child{min-width:0;text-align:center!important;padding-left:135px}
+#staffPage .dash-page-heading h2,#staffPage .dash-page-heading .dash-eyebrow,#staffPage .dash-page-heading p{text-align:center!important}
+#staffPage .dash-page-heading p{max-width:800px!important;margin:0 auto!important}
+#staffPage .dash-directory-controls{justify-content:center!important;gap:12px!important;margin:20px 0 23px!important}
+#staffPage #staffDepartmentSummary{display:none!important}
+#staffPage #staffDirectory{display:block!important;margin:0!important}
+#staffPage .staff-combined-dept{background:#fff;border:1px solid #dce5ef;border-radius:11px;padding:0!important;margin:0 0 19px!important;overflow:hidden;box-shadow:0 2px 8px #12314b08}
+#staffPage .staff-dept-header{background:#f3f6fb;border-bottom:1px solid #e1e8f0;display:flex;align-items:center;justify-content:center;position:relative;min-height:48px;padding:10px 16px;text-align:center}
+#staffPage .staff-dept-header h3{color:#1d3c5b;font:700 16px/1.35 Arial,Helvetica,sans-serif!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;letter-spacing:0!important;text-align:center!important}
+#staffPage .staff-dept-header span{position:absolute;right:18px;color:#667e94;font-size:11px}
+#staffPage .staff-dept-body{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:0;align-items:stretch;min-height:250px}
+#staffPage .staff-dept-chart{padding:22px 18px;border-right:1px solid #e4eaf1;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0}
+#staffPage .staff-graph-caption,#staffPage .staff-people-area>h4{font:700 10px/1.3 Arial,Helvetica,sans-serif;letter-spacing:1px;color:#6e8198;margin:0 0 8px;text-align:center}
+#staffPage .staff-ring-container{display:grid;place-items:center;margin:2px auto 7px}
+#staffPage .staff-ring-container .dash-donut{width:112px;height:112px}
+#staffPage .staff-measure{font-size:12px;color:#56718b;text-align:center}
+#staffPage .staff-result{font-size:17px;font-weight:700;color:#1b3a59;text-align:center}
+#staffPage .staff-dept-chart p,#staffPage .staff-dept-chart small{font-size:10px;color:#7c8b99;line-height:1.45;margin:0;text-align:center;max-width:260px}
+#staffPage .staff-people-area{padding:20px 18px;min-width:0}
+#staffPage .dash-staff-members{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important}
+#staffPage .staff-person-card{padding:16px 10px!important;min-height:175px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center!important;background:#fcfdff!important}
+#staffPage .staff-person-card .dash-agent-top{display:flex;flex-direction:column!important;align-items:center;gap:9px;justify-content:center;text-align:center!important}
+#staffPage .staff-person-card .dash-avatar{height:64px;width:64px;border-radius:50%}
+#staffPage .staff-person-card .dash-agent-top>div:last-child{text-align:center!important;min-width:0}
+#staffPage .staff-person-card h4,#staffPage .staff-person-card small,#staffPage .staff-person-card .dash-agent-performance{text-align:center!important}
+#staffPage .staff-person-card h4{font-size:11px;line-height:1.4}
+#staffPage .staff-person-card .dash-agent-performance{width:100%;margin-top:9px;padding-top:8px}
+#staffPage .staff-person-card button{margin-top:auto}
+#staffPage .staff-no-people{grid-column:1/-1;padding:24px;text-align:center;color:#71849b;font-size:12px}
+@media(max-width:1250px){#staffPage .staff-dept-body{grid-template-columns:230px minmax(0,1fr)}#staffPage .dash-staff-members{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){#staffPage .dash-page-heading{display:flex!important;flex-direction:column}#staffPage .dash-page-heading>div:first-child{padding-left:0}#staffPage .staff-dept-body{grid-template-columns:1fr}#staffPage .staff-dept-chart{border-right:0;border-bottom:1px solid #e4eaf1}#staffPage .dash-staff-members{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#staffPage .dash-staff-members{grid-template-columns:1fr!important}#staffPage .staff-dept-header{justify-content:flex-start}#staffPage .staff-dept-header span{position:static;margin-left:auto}}
+
+
+/* Executive home dashboard: clean financial-product editorial layout. */
+#homePage .gm2r-exec-home{max-width:1250px;margin:0 auto 22px;padding-bottom:18px}
+.exec-welcome{display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap;margin-bottom:22px}
+.exec-welcome h2{margin:7px 0 6px;font-size:clamp(24px,2.4vw,35px);letter-spacing:-1.05px;color:#172536;font-weight:750}
+.exec-welcome p{margin:0;font-size:12px;color:#8a95a2;line-height:1.55}
+.exec-welcome label{display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:700;color:#677b8f}
+.exec-welcome input{min-height:40px;border:1px solid #e3e8ef;border-radius:9px;background:#fff;padding:7px 10px;color:#24384f;font-family:inherit;font-size:12px}
+.exec-overline,.exec-card-label{color:#748397;letter-spacing:1.1px;font-size:9px;font-weight:800}
+.exec-top-grid{display:grid;grid-template-columns:1.1fr .82fr 1.27fr;gap:14px;align-items:stretch}
+.exec-panel{background:#fff;border:1px solid #e5eaf0;border-radius:13px;padding:22px;min-width:0;box-shadow:0 2px 7px #142b4205}
+.exec-panel h3{font-size:15px;color:#1b2b3c;margin:11px 0 14px;letter-spacing:-.2px;font-weight:750}
+.exec-financial{background:#fff}.exec-revenue{font-size:clamp(25px,2.1vw,33px);font-weight:800;letter-spacing:-1.15px;color:#172536;line-height:1.2;margin-top:15px;font-variant-numeric:tabular-nums}.exec-revenue-label{color:#8494a5;font-size:10px;margin:8px 0 20px}
+.exec-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:14px;border-top:1px solid #e9edf2}.exec-pair span{color:#8190a0;font-size:10px;display:block}.exec-pair strong{font-size:14px;display:block;margin-top:7px;color:#25384b;font-variant-numeric:tabular-nums}.exec-note{font-size:9px;line-height:1.5;color:#91a0ae;margin-top:19px}
+.exec-metric-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.exec-mini-metric{padding:12px 10px;background:#f6f8fb;border:1px solid #edf0f4;border-radius:9px;text-align:center}.exec-mini-metric span{font-size:10px;color:#78899a;display:block}.exec-mini-metric strong{display:block;margin-top:8px;font-size:19px;color:#1e344b;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.exec-chart-panel{display:flex;flex-direction:column}.exec-chart-legend{display:flex;gap:15px;font-size:10px;color:#76889c;justify-content:flex-end;margin-top:-4px;margin-bottom:7px}.exec-chart-legend span{display:flex;align-items:center;gap:6px}.exec-chart-legend i{width:9px;height:9px;display:inline-block;border-radius:3px}.legend-raw{background:#1b2736}.legend-filter{background:#f17a52}.exec-chart-canvas{width:100%;margin-top:auto;min-height:165px}.exec-line-chart{display:block;width:100%;height:auto;max-height:220px}.exec-empty{border:1px dashed #e7ecf1;background:#fafbfc;color:#95a1af;border-radius:8px;padding:42px 12px;text-align:center;font-size:11px;line-height:1.6}
+.exec-lower-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}.exec-section-top{display:flex;justify-content:space-between;align-items:center;gap:9px}.exec-section-top h3{margin:8px 0 16px}.exec-caption{font-size:10px;color:#9ba8b5}.exec-dept-row{display:grid;grid-template-columns:170px 1fr 56px;align-items:center;gap:13px;padding:11px 0;border-top:1px solid #f0f2f6}.exec-dept-copy strong{font-size:11px;color:#243a50;display:block}.exec-dept-copy small{font-size:9px;color:#8a99a7;display:block;margin-top:4px}.exec-dept-progress{background:#edf1f5;border-radius:6px;height:8px;overflow:hidden}.exec-dept-progress span{background:#2563eb;height:100%;border-radius:6px;display:block}.exec-dept-row b{text-align:right;font-size:12px;color:#263e55;font-variant-numeric:tabular-nums}.exec-activity-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #f0f2f6}.exec-activity-avatar{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;background:#f0f4fa;color:#4670a0;font-size:10px;font-weight:800}.exec-activity-body{min-width:0;flex:1}.exec-activity-body strong{display:block;font-size:11px;color:#263d52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.exec-activity-body span{font-size:10px;color:#8b9aab;display:block;margin-top:3px}.exec-activity-status{font-size:9px;color:#28745b;background:#eaf6f0;padding:5px 7px;border-radius:5px;white-space:nowrap}
+.exec-quick-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.exec-quick-links button{border:1px solid #e0e8f1;background:#fff;color:#3c5774;border-radius:8px;padding:10px 15px;font-size:11px;font-weight:700;cursor:pointer}.exec-quick-links button:hover{background:#eef4fd;color:#1f59ad}
+@media(max-width:1250px){.exec-top-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exec-chart-panel{grid-column:1/-1}.exec-chart-canvas{max-width:750px;margin:0 auto;min-height:0;width:100%}.exec-lower-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.exec-top-grid,.exec-lower-grid{grid-template-columns:1fr}.exec-chart-panel{grid-column:auto}.exec-dept-row{grid-template-columns:138px 1fr 44px}}
+@media(max-width:520px){.exec-panel{padding:16px}.exec-welcome h2{font-size:25px}.exec-pair strong{font-size:12px}.exec-quick-links button{flex:1}}
+
 </style>
 
 <style>
@@ -507,6 +708,233 @@ body.gm2r-editor-active #recoveryOpen:not([hidden]) { display:inline-block !impo
 #attendancePage .att-tab-btn:focus-visible{outline:2px solid #86c9ff;outline-offset:2px}
 body.gm2r-locked #attendancePage .att-subnav{grid-template-columns:minmax(0,300px);width:100%}
 @media(max-width:560px){#attendancePage .att-subnav{width:100%;gap:6px;padding:8px}#attendancePage .att-tab-btn{font-size:10px;padding:9px 6px;min-height:43px}}
+
+/* GM2R GLOBAL ALIGNMENT SYSTEM — center presentation, preserve functional controls. */
+body .site-page > .wrap,
+body .site-page > .home-wrap {text-align:center}
+body .site-page h1, body .site-page h2, body .site-page h3,
+body .site-page h4, body .site-page h5,
+body .site-page .sectiontitle, body .site-page .section-label,
+body .site-page .sub, body .site-page .desc,
+body .site-page .card-kicker, body .site-page .home-eyebrow,
+body .site-page .exec-card-label {text-align:center!important}
+body .site-page .home-hero,
+body #homePage .home-hero,
+body #homePage .home-hero h2,
+body #homePage .home-hero .home-tagline,
+body #homePage .home-hero .home-eyebrow,
+body #homePage .home-proposed {text-align:center!important}
+body #homePage .home-hero h2,
+body #homePage .home-hero .home-tagline {margin-left:auto!important;margin-right:auto!important}
+body #homePage .home-hero-buttons {justify-content:center!important}
+body #homePage .home-section-hd,
+body #homePage .home-edit-head {justify-content:center!important;text-align:center!important}
+body #homePage .home-section-hd > div {width:100%;text-align:center!important}
+body #homePage .home-copy-card,
+body #homePage .home-copy-card p,
+body #homePage .home-value,
+body #homePage .home-value p,
+body #homePage .home-tiles {text-align:center!important}
+body #homePage .home-status {text-align:center!important}
+body .site-page .toolbar > div:first-child,
+body .site-page .exec-welcome > div:first-child {text-align:center!important}
+body .site-page .exec-welcome {justify-content:center!important;text-align:center!important;flex-wrap:wrap}
+body .site-page .exec-welcome > div:first-child {flex:1 1 100%}
+body .site-page .exec-welcome label {margin:0 auto}
+body .site-page .exec-section-top {justify-content:center!important;gap:12px}
+body .site-page .exec-section-top > div {text-align:center!important}
+body .site-page .exec-panel,
+body .site-page .exec-panel p,
+body .site-page .exec-note,
+body .site-page .exec-caption,
+body .site-page .exec-revenue-label,
+body .site-page .exec-metric-stack {text-align:center!important}
+body .site-page .exec-chart-legend,
+body .site-page .exec-quick-links {justify-content:center!important}
+body .site-page .chartcard,
+body .site-page .chartcard h3,
+body .site-page .chartcard .desc,
+body .site-page .chartcard .legend {text-align:center!important}
+body .site-page .chartcard .legend {justify-content:center!important}
+body .site-page .metrics,body .site-page .monthly-overview,
+body .site-page .staff-dept-block,body .site-page .staff-department {text-align:center}
+body .site-page .att-banner,body .site-page .att-winner,body .site-page .att-panel,
+body .site-page .cc-heading,body .site-page .cc-person,
+body .site-page .csr-team-card,body .site-page .csr-agents {text-align:center!important}
+body .site-page .cc-heading {justify-content:center!important;gap:14px}
+body .site-page .cc-group h3 {text-align:center!important}
+body .site-page .staff-section-heading,
+body .site-page .staff-dept-title {justify-content:center!important}
+body .site-page .staff-page-heading,
+body .site-page .staff-page-heading > div {text-align:center!important}
+/* Users should still see recognizable navigation, numeric entry cells, and easily editable forms. */
+body .mainnav,body .mainnav-btn,body .dash-side-brand,
+body .top .brand,body .top .actions {text-align:left}
+body .site-page input:not([type=checkbox]):not([type=radio]):not([type=file]),
+body .site-page textarea,body .site-page select {text-align:left}
+body .site-page #tracker input {text-align:center}
+body .site-page #tracker thead th,body .site-page #tracker tfoot td {text-align:center!important}
+body .site-page .home-edit-field,
+body .site-page .form-field,body .site-page .cc-form label {text-align:left}
+@media(max-width:760px) {
+ body .site-page .exec-section-top {flex-wrap:wrap}
+ body .site-page .exec-section-top > * {flex-basis:100%;text-align:center!important}
+}
+
+
+/* Corporate portal: dedicated profile and public main dashboard. */
+#homePage .home-wrap {min-height:calc(100vh - 140px)}
+#dashHomeSnapshot {display:block!important;max-width:1240px;margin:0 auto;padding:12px 0 34px}
+#dashHomeSnapshot[hidden] {display:none!important}
+#dashHomeSnapshot.dash-is-public > :not(#dashPublicOverview){display:none!important}
+#dashHomeSnapshot:not(.dash-is-public) #dashPublicOverview {display:none!important}
+.dash-public-overview {display:grid;gap:19px;text-align:center}
+.dash-public-overview[hidden] {display:none!important}
+.dash-public-welcome {padding:26px 20px 16px;max-width:850px;margin:0 auto;text-align:center}
+.dash-public-welcome h2 {font-size:clamp(27px,3vw,36px);font-weight:740;letter-spacing:-.9px;color:#192e45;margin:11px 0}
+.dash-public-welcome p {color:#738397;font-size:13px;line-height:1.65;margin:0 auto;max-width:700px}
+.dash-public-summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dash-public-summary .exec-panel {min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:27px 23px;border-color:#e2e8f0!important}
+.dash-public-summary h3 {font-size:17px;line-height:1.25;margin:0!important}
+.dash-public-summary p {font-size:12px;color:#718197;line-height:1.65;margin:0;max-width:245px;flex:1}
+.dash-public-symbol {width:46px;height:46px;display:grid;place-items:center;border-radius:12px;color:#2360bc;background:#eef4ff;font-size:23px}
+.dash-public-summary button,.dash-public-actions button {border:1px solid #d4e0ec;border-radius:8px;background:#fff;color:#23548d;font-size:12px;font-weight:700;padding:11px 17px;cursor:pointer}
+.dash-public-summary button:hover,.dash-public-actions button:hover {background:#f0f5ff}
+.dash-public-secondary {border:1px solid #e2e8f0;border-radius:13px;background:#fff;padding:25px;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:center}
+.dash-public-secondary > div:first-child {flex:1;text-align:center}
+.dash-public-secondary h3 {font-size:18px;color:#19324c;margin:8px 0}
+.dash-public-secondary p {font-size:12px;color:#738397;margin:0;line-height:1.6}
+.dash-public-actions {display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.dash-public-note {text-align:center;font-size:11px;color:#798b9e;padding:12px 15px}
+#missionPage .home-wrap {max-width:1250px!important}
+#missionPage .mission-intro {padding:14px 12px 24px;text-align:center}
+#missionPage .mission-intro span {font-size:10px;letter-spacing:1.4px;color:#2865b9;font-weight:800}
+#missionPage .mission-intro h1 {font-size:clamp(24px,2.8vw,33px);letter-spacing:-.6px;color:#182d44;margin:9px 0}
+#missionPage .mission-intro p {font-size:12px;color:#73869c;margin:0}
+#missionPage .home-hero {background:#fff!important;border:1px solid #e1e7ee;border-radius:14px;padding:32px 24px!important;text-align:center!important;box-shadow:none!important}
+#missionPage .home-hero:after {display:none!important}
+#missionPage .home-hero h2 {color:#192e45!important;text-align:center!important;font-size:clamp(23px,2.8vw,33px)!important;margin:12px auto!important}
+#missionPage .home-hero .home-eyebrow {color:#2563eb!important;text-align:center!important}
+#missionPage .home-hero .home-tagline {color:#6d8298!important;text-align:center!important;margin:14px auto!important;font-size:14px!important;font-style:normal!important}
+#missionPage .home-proposed {background:#f0f4fa!important;color:#6d8095!important;border:0!important;margin:12px auto!important}
+#missionPage .home-hero-buttons {justify-content:center!important}
+#missionPage .home-section-hd,#missionPage .home-section-hd>div,#missionPage .home-copy-card,#missionPage .home-copy-card p,#missionPage .home-value,#missionPage .home-value p {text-align:center!important}
+#missionPage .home-section-hd {justify-content:center!important;margin-top:30px}
+#missionPage .home-mv {grid-template-columns:repeat(2,minmax(0,1fr))}
+#missionPage .home-values {grid-template-columns:repeat(4,minmax(0,1fr))}
+#missionPage .home-edit-head {justify-content:center}
+@media(max-width:900px){.dash-public-summary{grid-template-columns:1fr 1fr}.dash-public-secondary{display:grid;justify-content:center}.dash-public-secondary>div{width:100%}#missionPage .home-values{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dash-public-summary{grid-template-columns:1fr}.dash-public-summary .exec-panel{min-height:200px}.dash-public-secondary{padding:21px 14px}#missionPage .home-mv,#missionPage .home-values{grid-template-columns:1fr}}
+
+
+/* Public dashboard matching the reference's panel hierarchy; no confidential figures. */
+#dashPublicOverview.dash-modern {max-width:1260px;margin:0 auto;gap:18px}
+#dashPublicOverview .dash-public-welcome {padding:12px 12px 18px}
+#dashPublicOverview .dash-modern-top {display:grid;grid-template-columns:1.1fr .84fr 1fr;gap:16px;align-items:stretch}
+#dashPublicOverview .dash-modern-top > *,#dashPublicOverview .dash-modern-bottom > * {min-width:0}
+#dashPublicOverview .dash-modern-top .exec-panel,#dashPublicOverview .dash-modern-bottom .exec-panel {border:1px solid #e2e8f0;border-radius:15px;padding:22px;background:#fff;text-align:center}
+#dashPublicOverview .exec-card-label {font-size:10px;font-weight:800;color:#75849a;letter-spacing:1px}
+#dashPublicOverview .dash-modern-top h3,#dashPublicOverview .dash-modern-bottom h3 {font-size:18px;color:#172d45;margin:10px auto}
+#dashPublicOverview .dash-modern-top p,#dashPublicOverview .dash-modern-bottom p {font-size:12px;line-height:1.7;color:#718296;margin:0 auto}
+#dashPublicOverview .dash-modern-feature {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}
+#dashPublicOverview .dash-modern-feature h3 {font-size:24px}
+#dashPublicOverview .dash-modern-feature p {max-width:320px}
+#dashPublicOverview .dash-modern-request-types {display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:5px 0}
+#dashPublicOverview .dash-modern-request-types span {padding:6px 9px;background:#eff4fa;border:1px solid #e1e9f4;border-radius:6px;font-size:10px;font-weight:750;color:#4a657e}
+#dashPublicOverview .dash-modern-cta {border:0;border-radius:9px;background:#2367d8;color:white;font-size:12px;font-weight:800;padding:13px 18px;cursor:pointer}
+#dashPublicOverview .dash-modern-feature small {color:#8594a5;font-size:10px;max-width:285px;line-height:1.5}
+#dashPublicOverview .dash-modern-stack {display:grid;grid-template-rows:1fr 1fr;gap:16px}
+#dashPublicOverview .dash-modern-stack .exec-panel {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+#dashPublicOverview .dash-modern-stack h3 {margin:2px auto}
+#dashPublicOverview .dash-modern-accent.exec-panel {background:linear-gradient(140deg,#f08d71,#f36b52);border:0}
+#dashPublicOverview .dash-modern-accent .exec-card-label,#dashPublicOverview .dash-modern-accent h3,#dashPublicOverview .dash-modern-accent p {color:white}
+#dashPublicOverview .dash-modern-accent button {background:white;color:#ac4b2f;border:0;border-radius:8px;padding:9px 15px;font-weight:750;cursor:pointer}
+#dashPublicOverview .dash-modern-small button,#dashPublicOverview .dash-modern-resources button,#dashPublicOverview .dash-modern-access button {border:1px solid #dbe5ee;background:#f6f9fe;color:#22538b;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:750;cursor:pointer}
+#dashPublicOverview .dash-modern-resources {display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:12px}
+#dashPublicOverview .dash-modern-resource {display:flex;align-items:center;gap:10px;text-align:left;border-top:1px solid #edf1f5;padding-top:13px}
+#dashPublicOverview .dash-modern-resource > span {display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:7px;background:#eef3f9;color:#5b7390;font-size:10px;font-weight:800}
+#dashPublicOverview .dash-modern-resource > div {flex:1;min-width:0}
+#dashPublicOverview .dash-modern-resource strong {display:block;color:#213b55;font-size:12px}
+#dashPublicOverview .dash-modern-resource small {display:block;margin-top:4px;color:#8191a4;font-size:10px}
+#dashPublicOverview .dash-modern-bottom {display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+#dashPublicOverview .dash-modern-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+#dashPublicOverview .dash-modern-steps > div {display:flex;flex-direction:column;align-items:center;gap:7px;border-radius:11px;padding:12px;background:#f2f6fb}
+#dashPublicOverview .dash-modern-steps b {color:#2567cc;font-size:17px}
+#dashPublicOverview .dash-modern-steps span {color:#577089;font-size:11px;line-height:1.5}
+#dashPublicOverview .dash-modern-access button {margin-top:13px}
+.mainnav-btn.dash-leave-nav {background:#edf4ff!important;border-color:#d8e6fb!important;color:#17549b!important;font-weight:750}
+body.gm2r-locked #applicationsPage #requestForm input,body.gm2r-locked #applicationsPage #requestForm select,body.gm2r-locked #applicationsPage #requestForm textarea {background-image:none!important;opacity:1!important}
+/* Public CSR and workforce performance are permitted; editing remains restricted. */
+@media(max-width:1100px) {
+#dashPublicOverview .dash-modern-top {grid-template-columns:1fr 1fr}
+#dashPublicOverview .dash-modern-top .dash-modern-resources {grid-column:1/-1}
+}
+@media(max-width:700px) {
+#dashPublicOverview .dash-modern-top,#dashPublicOverview .dash-modern-bottom {grid-template-columns:1fr}
+#dashPublicOverview .dash-modern-top .dash-modern-resources {grid-column:auto}
+#dashPublicOverview .dash-modern-steps {grid-template-columns:1fr}
+}
+
+
+/* GM2R public access policy — public analytics, private staff requests/KPI editing. */
+body:not(.gm2r-editor-active) [data-main-tab="applications"],
+body:not(.gm2r-editor-active) #applicationsPage,
+body:not(.gm2r-editor-active) [data-open-app],
+body:not(.gm2r-editor-active) #kpiPage,
+body:not(.gm2r-editor-active) [data-main-tab="kpi"]{display:none!important}
+body:not(.gm2r-editor-active) #staffAdd,
+body:not(.gm2r-editor-active) #staffPage [data-edit-profile],
+body:not(.gm2r-editor-active) #csrPage .csr-photo-edit,
+body:not(.gm2r-editor-active) #csrPage [data-edit-profile],
+body:not(.gm2r-editor-active) #csrPage .dash-legacy-agent-form,
+body:not(.gm2r-editor-active) #csrPage [data-csr-team-photo] {display:none!important}
+/* Compact, reference-inspired executive view, without finance details in public mode. */
+#dashHomeSnapshot.dash-is-public {max-width:1320px;padding:8px 12px 28px}
+#dashPublicOverview.dash-reference {display:grid;gap:16px;text-align:center}
+#dashPublicOverview.dash-reference[hidden] {display:none!important}
+#dashPublicOverview .pub-welcome {display:flex;align-items:center;justify-content:space-between;text-align:left;gap:24px;padding:15px 12px 9px}
+#dashPublicOverview .pub-welcome h2 {font-size:clamp(22px,2.5vw,31px);line-height:1.2;font-weight:750;margin:8px 0 8px;letter-spacing:-.6px;color:#1b3048}
+#dashPublicOverview .pub-welcome p {font-size:12px;line-height:1.5;color:#728298;margin:0}
+#dashPublicOverview .pub-month-label {font-size:10px;color:#687b93;display:grid;gap:7px;white-space:nowrap;font-weight:700}
+#dashPublicOverview .pub-month-label input {min-width:150px;border:1px solid #e0e7ef;border-radius:9px;padding:10px 12px;background:white;font:600 12px Arial,Helvetica,sans-serif;color:#1c3650}
+#dashPublicOverview .pub-top-grid {display:grid;grid-template-columns:1.07fr .86fr 1.11fr;gap:16px;align-items:stretch}
+#dashPublicOverview .pub-bottom-grid {display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+#dashPublicOverview .pub-top-grid>*,#dashPublicOverview .pub-bottom-grid>* {min-width:0}
+#dashPublicOverview .exec-panel {border:1px solid #e2e9f1;border-radius:13px;background:white;box-shadow:0 4px 18px rgba(22,44,71,.035);padding:20px 20px 19px;text-align:center;min-height:0}
+#dashPublicOverview .exec-panel h3 {font:750 16px/1.35 Arial,Helvetica,sans-serif;color:#1c3048;margin:8px auto 12px}
+#dashPublicOverview .exec-card-label {font:800 10px/1.5 Arial,Helvetica,sans-serif;letter-spacing:.9px;color:#7e8c9e}
+#dashPublicOverview .pub-major {font:750 42px/1.05 Arial,Helvetica,sans-serif;color:#1a324e;margin:19px auto 5px}
+#dashPublicOverview .pub-minor,#dashPublicOverview .pub-chart-label,#dashPublicOverview .pub-chart-foot {font-size:10px;line-height:1.45;color:#8795a4}
+#dashPublicOverview .pub-quad {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px auto}
+#dashPublicOverview .pub-mini-item {padding:10px 7px;background:#f6f9fc;border-radius:8px}
+#dashPublicOverview .pub-mini-item strong {display:block;font-size:14px;color:#25405d}
+#dashPublicOverview .pub-mini-item small {display:block;font-size:10px;color:#72879b;margin-top:4px}
+#dashPublicOverview .pub-strong-btn {background:#192d42;border:1px solid #192d42;color:white;border-radius:8px;padding:11px 17px;font:750 11px Arial,Helvetica,sans-serif;cursor:pointer}
+#dashPublicOverview .pub-outline-btn {border:1px solid #dbe5ef;border-radius:8px;background:#f7fafc;color:#285276;padding:10px 14px;font:750 11px Arial,Helvetica,sans-serif;cursor:pointer}
+#dashPublicOverview .pub-csr-donut {display:flex;justify-content:center;margin:14px auto 12px}
+#dashPublicOverview .pub-csr-donut .dash-donut {width:114px;height:114px;font-size:18px}
+#dashPublicOverview .pub-submetric {color:#657b8f;font-size:11px;margin-bottom:8px}
+#dashPublicOverview .pub-csr-confirm {font-size:12px;color:#1b475f;font-weight:700;margin-bottom:17px}
+#dashPublicOverview .pub-bar-chart {display:flex;justify-content:space-around;gap:11px;align-items:flex-end;min-height:172px;padding:18px 5px 1px;border-bottom:1px solid #dce6f1;margin-bottom:9px}
+#dashPublicOverview .pub-bar-item {display:grid;align-content:end;justify-items:center;gap:6px;flex:1;min-width:0;height:165px}
+#dashPublicOverview .pub-bar-track {height:113px;width:100%;max-width:46px;border-radius:5px 5px 0 0;background:#eef2f7;display:flex;align-items:flex-end;overflow:hidden}
+#dashPublicOverview .pub-bar-fill {display:block;width:100%;min-height:0;background:#2368cf;border-radius:5px 5px 0 0}
+#dashPublicOverview .pub-bar-value {font-size:10px;font-weight:750;color:#2e4a66}
+#dashPublicOverview .pub-bar-label {font-size:9px;color:#738598;white-space:normal;line-height:1.25;min-height:22px}
+#dashPublicOverview .pub-links {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px}
+#dashPublicOverview .pub-links button {background:#f6f9fd;border:1px solid #e4eaf3;border-radius:10px;padding:16px 8px;display:grid;gap:7px;justify-items:center;cursor:pointer;min-width:0}
+#dashPublicOverview .pub-links button span {font-size:22px;color:#376995}
+#dashPublicOverview .pub-links button strong {font-size:11px;color:#253e57}
+#dashPublicOverview .pub-links button small {font-size:9px;color:#8091a3}
+#dashPublicOverview .pub-summary-rows {margin:14px 0 17px;display:grid;gap:11px}
+#dashPublicOverview .pub-summary-row {display:grid;grid-template-columns:108px 1fr 48px;gap:9px;align-items:center;font-size:11px;color:#506b81;text-align:left}
+#dashPublicOverview .pub-summary-row .pub-progress {height:9px;background:#eef2f6;border-radius:8px;overflow:hidden}
+#dashPublicOverview .pub-summary-row .pub-progress>span {display:block;height:100%;border-radius:8px;background:#2972bc}
+#dashPublicOverview .pub-summary-row strong {text-align:right;color:#1f455f;font-size:11px}
+#dashPublicOverview .pub-caption {text-align:center;font-size:10px;color:#8594a4;margin:0 7px 6px}
+@media(max-width:1050px){#dashPublicOverview .pub-top-grid{grid-template-columns:1fr 1fr}#dashPublicOverview .pub-graph-card{grid-column:1/-1}#dashPublicOverview .pub-bottom-grid{grid-template-columns:1fr}}
+@media(max-width:680px){#dashPublicOverview .pub-top-grid{grid-template-columns:1fr}#dashPublicOverview .pub-graph-card{grid-column:auto}#dashPublicOverview .pub-welcome{flex-direction:column;text-align:center}#dashPublicOverview .pub-links{grid-template-columns:repeat(2,minmax(0,1fr))}#dashPublicOverview .pub-summary-row{grid-template-columns:80px 1fr 42px}}
+
 </style>
 </head>
 <body class="gm2r-locked"><div id="gm2rCloudGate" hidden role="dialog" aria-modal="true" aria-label="GM2R editor authentication">
@@ -532,26 +960,67 @@ body.gm2r-locked #attendancePage .att-subnav{grid-template-columns:minmax(0,300p
 </div>
 <header class="top"><div class="brand"><div class="brandmark">GM2R</div><div><h1>GM2R CORPORATE COMMAND CENTER</h1><p class="company-name">GM2R DIGITAL SOLUTION CORPORATION</p><p class="department-name">Marketing · Customer Service · Creatives · Warehouse · Operations</p></div></div><div class="actions" hidden><button class="btn dark" type="button" id="gm2rCeoReportBtn" title="Open CEO report and select the reporting month inside the report preview">📄 MONTHLY CEO REPORT</button><button class="btn dark" id="csvExport">↧ Export CSV</button><button class="btn dark" id="csvImport">↥ Import CSV</button><button class="btn dark" id="backupExport">↧ Backup JSON</button><button class="btn dark" id="backupImport">↥ Restore JSON</button><input type="file" id="fileInput" accept=".csv,.json" class="hide"/><button class="btn danger" id="clearMonth" title="Resets KPI data for the month selected in the KPI Tracker, regardless of the current tab">Reset KPI Month</button></div></header>
 
-<nav class="mainnav" aria-label="Website sections">
- <button type="button" class="mainnav-btn active" data-main-tab="home">🏠 HOME</button>
- <button type="button" class="mainnav-btn" data-main-tab="kpi" hidden>📊 KEY PERFORMANCE INDICATOR</button>
- <button type="button" class="mainnav-btn" data-main-tab="applications">📅 EMPLOYEE LEAVE APPLICATION</button>
- <button type="button" class="mainnav-btn" data-main-tab="attendance">🏆 GM2R ATTENDANCE LEADERBOARD</button>
- <button type="button" class="mainnav-btn" data-main-tab="companychart">🏢 GM2R COMPANY CHART</button>
- <button type="button" class="mainnav-btn" id="recoveryOpen" hidden title="Back up or restore all GM2R records">💾 BACKUP & RECOVERY</button>
- <button type="button" class="mainnav-btn editor-access" id="editorAccessBtn" aria-label="Unlock editing with password">🔒 UNLOCK EDITING</button>
+<nav class="mainnav" aria-label="Corporate workspace navigation">
+ <div class="dash-side-brand"><div class="dash-logo">G</div><div><strong>GM2R</strong><small>Corporate workspace</small></div></div>
+ <div class="dash-side-label">WORKSPACE</div>
+ <button type="button" class="mainnav-btn active" data-main-tab="home"><span class="dash-nav-icon">⌂</span> Dashboard</button>
+ <button type="button" class="mainnav-btn dash-leave-nav dash-editor-only" data-main-tab="applications" data-open-app="leave"><span class="dash-nav-icon">▤</span> Employee Leave Application</button>
+ <button type="button" class="mainnav-btn" data-main-tab="mission"><span class="dash-nav-icon">◈</span> Mission, Vision & Values</button>
+ <button type="button" class="mainnav-btn" data-main-tab="kpi" hidden><span class="dash-nav-icon">▥</span> KPI Overview</button>
+ <div class="dash-side-label">DEPARTMENT PERFORMANCE</div>
+ <button type="button" class="mainnav-btn" data-main-tab="csr"><span class="dash-nav-icon">◉</span> Customer Service</button>
+ <button type="button" class="mainnav-btn" data-main-tab="staff"><span class="dash-nav-icon">♙</span> Department Performance</button>
+ <div class="dash-side-label">PEOPLE & ATTENDANCE</div>
+ <button type="button" class="mainnav-btn" data-main-tab="calendar"><span class="dash-nav-icon">▦</span> Monthly Calendar</button>
+ <button type="button" class="mainnav-btn" data-main-tab="attendance"><span class="dash-nav-icon">◷</span> Attendance Leaderboard</button>
+ <button type="button" class="mainnav-btn" data-main-tab="companychart"><span class="dash-nav-icon">◇</span> Company Chart</button>
+ <div class="dash-side-label dash-side-admin">MANAGEMENT</div>
+ <button type="button" class="mainnav-btn" id="recoveryOpen" hidden><span class="dash-nav-icon">▣</span> Backup & Recovery</button>
+ <div class="dash-side-footer"><button type="button" class="mainnav-btn editor-access" id="editorAccessBtn" aria-label="Unlock editing with password">Unlock editing</button><small>GM2R Digital Solution Corporation</small></div>
 </nav>
-<div id="editorStateInfo" class="gm2r-edit-note" role="status">🔒 Viewer mode · KPI Tracker is restricted to authorized editors.</div>
+<div id="editorStateInfo" class="gm2r-edit-note" role="status">🔒 Viewer mode · Department performance, CSR, Monthly Calendar, Attendance, Company Chart, and Mission & Vision are public. Leave requests and KPI editing require editor access.</div>
 
 <section id="homePage" class="site-page"><main class="home-wrap">
+<section id="dashHomeSnapshot" class="dash-home-snapshot gm2r-exec-home">
+ 
+<section id="dashPublicOverview" class="dash-public-overview dash-reference" hidden aria-label="Public GM2R performance dashboard">
+  <header class="pub-welcome">
+    <div><div class="exec-overline">GM2R / CORPORATE OVERVIEW</div><h2 id="dashPublicGreeting">Good morning, welcome to GM2R</h2><p>Company performance, team progress, and employee resources at a glance.</p></div>
+    <label class="pub-month-label">Reporting month<input type="month" id="dashPublicMonth"></label>
+  </header>
+  <div class="pub-top-grid">
+    <article class="exec-panel pub-main-card"><div class="exec-card-label">CORPORATE PERFORMANCE</div><h3>Department Overview</h3><div class="pub-major" id="pubMeasured">—</div><div class="pub-minor">Departments with measurable results</div><div id="pubMiniMetrics" class="pub-quad"></div><button type="button" class="pub-strong-btn" data-main-tab="staff">View Department Performance</button></article>
+    <article class="exec-panel pub-csr-card"><div class="exec-card-label">CUSTOMER SERVICE</div><h3>Order Processing</h3><div id="pubCallDonut" class="pub-csr-donut"></div><div class="pub-submetric" id="pubCallText">Call rate · Not measured</div><div id="pubConfirmation" class="pub-csr-confirm">Confirmation rate —</div><button type="button" class="pub-outline-btn" data-main-tab="csr">View Team Performance</button></article>
+    <article class="exec-panel pub-graph-card"><div class="exec-card-label">MONTHLY ANALYTICS</div><h3>Department Progress</h3><div class="pub-chart-label">Percentage towards each KPI benchmark</div><div id="pubDeptGraph" class="pub-bar-chart"></div><div class="pub-chart-foot">Values reflect the selected month's saved KPI records.</div></article>
+  </div>
+  <div class="pub-bottom-grid">
+    <article class="exec-panel pub-links-card"><div class="exec-card-label">EMPLOYEE RESOURCES</div><h3>Workspace Shortcuts</h3><div class="pub-links"><button type="button" data-main-tab="calendar"><span>▦</span><strong>Monthly Calendar</strong><small>Staff schedules</small></button><button type="button" data-main-tab="attendance"><span>◷</span><strong>Attendance Leaderboard</strong><small>Attendance recognition</small></button><button type="button" data-main-tab="companychart"><span>◇</span><strong>Company Chart</strong><small>Teams & leadership</small></button><button type="button" data-main-tab="mission"><span>◈</span><strong>Mission & Vision</strong><small>Company direction</small></button></div></article>
+    <article class="exec-panel pub-trends-card"><div class="exec-card-label">DEPARTMENT PERFORMANCE</div><h3>Performance Summary</h3><div id="pubDepartmentRows" class="pub-summary-rows"></div><button type="button" class="pub-outline-btn" data-main-tab="staff">Explore All Departments</button></article>
+  </div>
+  <p class="pub-caption">Public performance overview. Individual employee profiles are not individual KPI scores. Financial reports, KPI editing, and staff request forms require an authorized editor login.</p>
+</section>
+ <div class="exec-welcome"><div><div class="exec-overline">GM2R / EXECUTIVE OVERVIEW</div><h2 id="dashHomeGreeting">Good morning, management</h2><p>Business performance, department progress, and staff activity at a glance.</p></div><label>Reporting month<input type="month" id="dashHomeMonth"></label></div>
+ <div class="exec-top-grid">
+  <article class="exec-panel exec-financial"><div class="exec-card-label">MONTHLY SALES OVERVIEW</div><h3>Revenue performance</h3><div class="exec-revenue" id="execGrossMain">—</div><div class="exec-revenue-label">Raw gross sales · PHP</div><div class="exec-pair"><div><span>Filtered Gross</span><strong id="execFilteredGross">—</strong></div><div><span>Ad Spend</span><strong id="execAdSpend">—</strong></div></div><div class="exec-note">Gross sales are not net profit. Values reflect saved KPI data.</div></article>
+  <article class="exec-panel exec-orders"><div class="exec-card-label">ORDER VOLUME</div><h3>Monthly operations</h3><div id="dashHomeMetrics" class="exec-metric-stack"></div></article>
+  <article class="exec-panel exec-chart-panel"><div class="exec-card-label">DAILY PERFORMANCE</div><h3>Raw vs filtered orders</h3><div id="execChartLegend" class="exec-chart-legend"><span><i class="legend-raw"></i> Raw orders</span><span><i class="legend-filter"></i> Filtered orders</span></div><div id="execDailyChart" class="exec-chart-canvas" role="img" aria-label="Daily order trend for selected month"></div></article>
+ </div>
+ <div class="exec-lower-grid"><article class="exec-panel exec-department-panel"><div class="exec-section-top"><div><div class="exec-card-label">OPERATIONAL HEALTH</div><h3>Department performance</h3></div><span class="exec-caption">Monthly KPI benchmarks</span></div><div id="dashHomeDepartments" class="exec-dept-list"></div></article>
+ <article class="exec-panel exec-activity-panel"><div class="exec-section-top"><div><div class="exec-card-label">STAFF OPERATIONS</div><h3>Recent requests</h3></div><span class="exec-caption">From saved applications</span></div><div id="execRecentActivity"></div></article></div>
+ <div class="exec-quick-links"><button type="button" data-main-tab="kpi">Open KPI Overview</button><button type="button" data-main-tab="csr">Customer Service</button><button type="button" data-main-tab="calendar">Monthly Calendar</button><button type="button" data-main-tab="staff">All Employees</button></div>
+</section>
+
+ </main></section>
+
+<section id="missionPage" class="site-page" hidden><main class="home-wrap"><div class="mission-intro"><span>ABOUT GM2R</span><h1>Mission, Vision & Core Values</h1><p>Our corporate purpose, long-term direction, and shared values.</p></div>
  <div class="home-hero">
-  <div class="home-eyebrow">COMPANY PROFILE · MISSION · VISION · CORE VALUES</div>
+  <div class="home-eyebrow">GM2R / COMPANY IDENTITY</div>
   <h2>GM2R DIGITAL SOLUTION CORPORATION</h2>
   <div class="home-proposed">PROPOSED MISSION, VISION & CORE VALUES · EDITABLE</div>
   <p id="homeTagline" class="home-tagline"></p>
   <div class="home-hero-buttons"><button type="button" class="home-cta" id="homeEditToggle">✎ Edit Company Profile</button><button type="button" class="home-cta secondary" data-main-tab="kpi" hidden>View KPI Tracker</button><button type="button" class="home-cta secondary" data-main-tab="applications">Employee Applications</button></div>
  </div>
- <div class="home-section-hd"><div><h3>Explore GM2R Command Center</h3><p>Select a tab to access its tools and records.</p></div></div>
+ 
  <div class="home-section-hd"><div><h3>Our Mission & Vision</h3><p>Current proposed statements, customizable by authorized administrators.</p></div></div>
  <div class="home-mv"><article class="home-copy-card"><div class="card-kicker">OUR PURPOSE</div><h3>Our Mission</h3><p id="homeMission"></p></article><article class="home-copy-card"><div class="card-kicker">OUR AMBITION</div><h3>Our Vision</h3><p id="homeVision"></p></article></div>
  <div class="home-section-hd"><div><h3>Our Core Values · GM2R</h3><p>Growth · Marketing Excellence · Two-Way Success · Results</p></div></div>
@@ -559,7 +1028,8 @@ body.gm2r-locked #attendancePage .att-subnav{grid-template-columns:minmax(0,300p
  <section class="home-edit-area" id="homeEditor" hidden><div class="home-edit-head"><h3>Edit Mission, Vision & Core Values</h3><button type="button" class="btn" id="homeCancel">Close Editor</button></div><p class="sub">Your updates are sent to Firebase. Download a full backup regularly for safekeeping.</p><form id="homeProfileForm"><div class="home-edit-grid"><label class="home-edit-field full">Company Tagline<input name="tagline" maxlength="500" required></label><label class="home-edit-field">Our Mission<textarea name="mission" required></textarea></label><label class="home-edit-field">Our Vision<textarea name="vision" required></textarea></label><label class="home-edit-field">G — Core Value Title<input name="titleG" required></label><label class="home-edit-field">G — Description<textarea name="bodyG" required></textarea></label><label class="home-edit-field">M — Core Value Title<input name="titleM" required></label><label class="home-edit-field">M — Description<textarea name="bodyM" required></textarea></label><label class="home-edit-field">2 — Core Value Title<input name="title2" required></label><label class="home-edit-field">2 — Description<textarea name="body2" required></textarea></label><label class="home-edit-field">R — Core Value Title<input name="titleR" required></label><label class="home-edit-field">R — Description<textarea name="bodyR" required></textarea></label></div><div class="home-edit-actions"><button type="submit" class="btn primary">Save Company Profile</button><button type="button" class="btn" id="homeBackup">Export Profile JSON</button><button type="button" class="btn" id="homeImport" style="display:none">Import Profile JSON</button><button type="button" class="btn danger" id="homeReset" style="display:none">Restore Sample Text</button></div><input id="homeProfileFile" type="file" accept=".json" hidden></form><div class="home-status" id="homeStatus">This is proposed sample wording until your company finalizes it.</div></section>
  </main></section>
 
-<section id="kpiPage" class="site-page" hidden><main class="wrap"><div class="toolbar"><div><h2>Daily Performance Overview</h2><div class="sub">Automatically opens the current month. Select another month to review past records. Confirmation %, Cancellation %, RTS %, CPP, ROAS, rankings, totals, and charts calculate automatically.</div></div><div class="barcontrols"><label for="month">Report month</label><input id="month" type="month" value="2026-11"/><select id="filter"><option value="all">All days</option><option value="complete">Complete data</option><option value="pending">Pending data</option><option value="alerts">Needs attention</option><option value="off">Scheduled off</option></select><input class="search" id="search" placeholder="Find date…"/></div></div>
+<section id="kpiPage" class="site-page" hidden><main class="wrap"><div class="toolbar"><div><h2>Daily Performance Overview</h2><div class="sub">Automatically opens the current month. Select another month to review past records. Call Rate (MIN(Calls Attempted / Records to Call, 100%)), Confirmation % (Confirmed / Raw Orders), Cancellation %, RTS %, CPP, ROAS and rankings calculate automatically.</div></div><div class="barcontrols"><label for="month">Report month</label><input id="month" type="month" value="2026-11"/><select id="filter"><option value="all">All days</option><option value="complete">Complete data</option><option value="pending">Pending data</option><option value="alerts">Needs attention</option><option value="off">Scheduled off</option></select><input class="search" id="search" placeholder="Find date…"/></div></div>
+<p class="dash-kpi-helper"><strong>Customer Service KPI · Excel structure:</strong> Order Processing (Records to Call, Calls Attempted, Calling Rate, Confirmed Orders, Confirmation Rate, Cancelled Orders, Cancellation Rate) and Delivery Processing (Records to Call, Calls Attempted, Call Rate, Delivered Count, RTS Count, RTS %). Both call rates automatically calculate from the saved counts. The new delivery denominator needs to be entered once per day; previously entered order and delivery calls are reused.</p>
 <div class="sectiontitle">Monthly decision thresholds <span style="font-weight:500;text-transform:none;letter-spacing:0"> · editable</span></div>
 <section class="settings" id="settings"></section>
 <div class="sectiontitle">Monthly performance</div>
@@ -572,25 +1042,58 @@ body.gm2r-locked #attendancePage .att-subnav{grid-template-columns:minmax(0,300p
 <div class="chartcard"><h3>Marketing · ROAS Trend</h3><div class="desc">Raw and filtered ROAS</div><canvas id="roasChart"></canvas><div class="legend"><span><i style="background:#287eb9"></i>Raw</span><span><i style="background:#eda33b"></i>Filtered</span></div></div>
 <div class="chartcard"><h3>Customer Service · Key Rates</h3><div class="desc">Confirmation, cancellation, RTS</div><canvas id="serviceChart"></canvas><div class="legend"><span><i style="background:#287eb9"></i>Confirmation</span><span><i style="background:#e1a331"></i>Cancellation</span><span><i style="background:#209c77"></i>RTS</span></div></div>
 <div class="chartcard"><h3>Creatives · Quota Output</h3><div class="desc">Video and landing page counts</div><canvas id="creativeChart"></canvas><div class="legend"><span><i style="background:#287eb9"></i>Videos</span><span><i style="background:#e1a331"></i>Landing pages</span></div></div>
-<div class="chartcard"><h3>Warehouse · Packing vs Target</h3><div class="desc">Daily packed vs daily release target</div><canvas id="warehouseChart"></canvas><div class="legend"><span><i style="background:#66717e"></i>Daily packed</span><span><i style="background:#e1a331"></i>Target release</span></div></div>
+<div class="chartcard"><h3>Order Processing · Calling & Confirmation Rates</h3><div class="desc">Call Rate = MIN(Calls Attempted / Records to Call, 100%) · Confirmation = Confirmed / Raw Orders</div><canvas id="callRateChart"></canvas><div class="legend"><span><i style="background:#287eb9"></i>Call rate</span><span><i style="background:#159478"></i>Confirmation rate</span></div></div>
+<div class="chartcard"><h3>Delivery Processing · RTS Rate</h3><div class="desc">RTS Count ÷ (Delivered Count + RTS Count), based on recorded delivery outcomes</div><canvas id="deliveryCallRateChart"></canvas><div class="legend"><span><i style="background:#129577"></i>RTS rate</span></div></div>
+<div class="chartcard"><h3>Warehouse · Packing vs Waybill Target</h3><div class="desc">Daily packed vs daily release target</div><canvas id="warehouseChart"></canvas><div class="legend"><span><i style="background:#66717e"></i>Daily packed</span><span><i style="background:#e1a331"></i>Target release</span></div></div>
 </section>
 <div class="sectiontitle">Department daily input tracker</div><div class="deptlegend"><span><span class="dot" style="background:#257cc0"></span> Marketing</span><span><span class="dot" style="background:#159478"></span> Customer service</span><span><span class="dot" style="background:#805bc5"></span> Creatives</span><span><span class="dot" style="background:#66717e"></span> Warehouse</span><span>· Warehouse: Packed ≥ Target = HIT QUOTA; ≥ 50% = ON TRACK; below 50% = AT RISK. Enter 0 only for actual zero.</span></div>
-<section class="panel"><div class="paneltop"><div><strong id="tableTitle">Daily Operations</strong> <span id="count"></span></div><div><span id="saveMsg">● Firebase real-time sync (online)</span></div></div><div class="scroll"><table id="tracker"><thead><tr class="groups"><th class="datehead" rowspan="2" style="min-width:105px">DATE</th><th class="marketing" colspan="10">MARKETING DEPARTMENT</th><th class="service" colspan="10">CUSTOMER SERVICE DEPARTMENT</th><th class="creative" colspan="3">CREATIVE DEPARTMENT</th><th class="warehouse" colspan="3">WAREHOUSE DEPARTMENT</th><th class="operations" colspan="1">OPERATION</th><th class="remarkshead" rowspan="2" style="min-width:315px">AUTOMATIC OPERATION REMARKS</th></tr><tr class="fields" id="fieldheaders"></tr></thead><tbody id="body"></tbody><tfoot id="totals"></tfoot></table></div><div class="foot">Confirmation, Cancellation and RTS ratings update automatically from the entered percentages and the monthly thresholds. Red flags appear in Automatic Operation Remarks immediately, even when other departments have pending data. Changes synchronize through Firebase when online. Export a JSON backup regularly. CSV imports replace populated fields for matching dates, and exports include calculated rankings and remarks.</div></section>
+<section class="panel"><div class="paneltop"><div><strong id="tableTitle">Daily Operations</strong> <span id="count"></span></div><div><span id="saveMsg">● Firebase real-time sync (online)</span></div></div><div class="scroll"><table id="tracker"><thead><tr class="groups"><th class="datehead" rowspan="3" style="min-width:105px">DATE</th><th class="marketing" colspan="10">MARKETING DEPARTMENT</th><th class="service" colspan="12">CUSTOMER SERVICE DEPARTMENT</th><th class="creative" colspan="3">CREATIVE DEPARTMENT</th><th class="warehouse" colspan="3">WAREHOUSE DEPARTMENT</th><th class="operations">OPERATION</th><th class="remarkshead" rowspan="3" style="min-width:315px">AUTOMATIC OPERATION REMARKS</th></tr><tr class="csr-groups"><th class="marketing subgroup-spacer" colspan="10" aria-hidden="true"></th><th class="csr-order" colspan="7">ORDER PROCESSING</th><th class="csr-delivery" colspan="4">DELIVERY PROCESSING</th><th class="csr-rating">CSR RATING</th><th class="creative subgroup-spacer" colspan="3" aria-hidden="true"></th><th class="warehouse subgroup-spacer" colspan="3" aria-hidden="true"></th><th class="operations subgroup-spacer" aria-hidden="true"></th></tr><tr class="fields" id="fieldheaders"></tr></thead><tbody id="body"></tbody><tfoot id="totals"></tfoot></table></div><div class="foot">Confirmation, Cancellation and RTS ratings update automatically from the entered percentages and the monthly thresholds. Red flags appear in Automatic Operation Remarks immediately, even when other departments have pending data. Changes synchronize through Firebase when online. Export a JSON backup regularly. CSV imports replace populated fields for matching dates, and exports include calculated rankings and remarks.</div></section>
 <div class="note"><strong>Formula fidelity:</strong> Marketing / CSR / Creative rankings and automatic remarks follow your supplied formulas, including the Sunday/November 2, 2026 creative scheduled-off rule. CSR percentages use Confirmed/Raw Orders, Cancelled/Raw Orders and RTS/(RTS+Delivered). A warehouse day with 0 packed and 0 target is Scheduled Off. The <strong>Daily Status</strong> column evaluates both department classifications and automatic KPI remarks: critical alerts require action, moderate warnings require monitoring, missing data is incomplete, and only alert-free completed days are operational. Warehouse rating uses Daily Packed ÷ Target Release: 100%+ = HIT QUOTA, 50%–99.99% = QUOTA ON TRACK, below 50% = QUOTA AT RISK; a zero or missing target is pending. Warehouse status affects daily operations and automatic remarks. Warehouse monthly overall rating is based on completed warehouse days. Other monthly overall department ratings retain your supplied formulas. Monthly thresholds above are reference targets; your exact department ranking formulas retain their fixed thresholds.</div>
 </main></section>
+<section id="csrPage" class="site-page dash-new-page" hidden>
+ <div class="dash-page-heading"><div><span class="dash-eyebrow">CUSTOMER SERVICE / AGENT PERFORMANCE</span><h2>Customer Service Department</h2><p>Two teams with editable photos. Call-rate pie charts are calculated from the KPI Tracker, not from manual agent inputs.</p></div><label>Reporting month <input id="csrMonth" type="month" aria-label="Customer service reporting month"></label></div>
+ <div class="dash-metric-grid" id="csrTeamMetrics"></div>
+ <div class="dash-section-head"><h3>Team performance</h3><p>Call-rate pie charts update automatically from the selected month's KPI Tracker counts.</p></div>
+ <div class="dash-team-grid" id="csrTeamCards"></div>
+ <input type="file" id="csrTeamPhotoFile" accept="image/*" hidden>
+ <div class="dash-section-head"><h3>Team members</h3><p>Names and photos are editable. Team rates are linked to the KPI Overview; department totals are not assigned as individual performance.</p></div>
+ <div id="csrAgentCards" class="dash-agent-grid"></div>
+ <div class="dash-sheet dash-legacy-agent-form" hidden><div class="dash-sheet-header"><h3>Agent activity entry</h3><p>Order agents: assigned orders, attempted calls, confirmed orders. Delivery agent: attempted delivery calls and successful contacts. Enter a date and save.</p></div>
+ <form id="csrActivityForm" class="dash-activity-grid"><label>Date<input id="csrActivityDate" type="date" required></label><label>Agent<select id="csrActivityAgent" required></select></label><label id="csrAssignedWrap">Assigned orders<input id="csrAssigned" type="number" min="0" step="1" value="0"></label><label>Calls attempted<input id="csrAttempts" type="number" min="0" step="1" required></label><label id="csrSuccessWrap">Confirmed / contacted<input id="csrConfirmed" type="number" min="0" step="1" required></label><button class="dash-primary" type="submit">Save activity</button></form>
+ <div class="dash-activity-history" id="csrActivityHistory"></div></div>
+</section>
+<section id="staffPage" class="site-page dash-new-page" hidden>
+ <div class="dash-page-heading"><div><span class="dash-eyebrow">PEOPLE / DEPARTMENT DIRECTORY</span><h2>All Employees</h2><p>Employee profiles grouped by department and position, with each team’s KPI chart beside its members.</p></div><div class="dash-page-heading-actions"><label>Reporting month<input id="staffMonth" type="month"></label><button type="button" class="dash-primary" id="staffAdd">Add employee</button></div></div>
+ <div class="dash-directory-controls"><label for="staffDept">Department</label><select id="staffDept"><option value="">All departments</option><option>Marketing</option><option>Encoding</option><option>Customer Service</option><option>Creatives</option><option>Warehouse</option><option>Operations</option><option>Logistics</option></select><span id="staffCount"></span></div>
+ <div id="staffDepartmentSummary" class="dash-team-grid"></div>
+ <div id="staffDirectory" class="dash-directory"></div>
+</section>
+<div id="dashProfileModal" class="dash-modal" hidden><form id="dashProfileForm" class="dash-modal-card"><div class="dash-modal-heading"><h3 id="dashProfileTitle">Employee profile</h3><button type="button" id="dashProfileCancel" aria-label="Close">×</button></div><input id="dashProfileId" type="hidden"><label>Employee name<input id="dashProfileName" required maxlength="90"></label><label>Department<select id="dashProfileDept" required><option>Marketing</option><option>Encoding</option><option>Customer Service</option><option>Creatives</option><option>Warehouse</option><option>Operations</option><option>Logistics</option></select></label><label>Position<input id="dashProfilePosition" maxlength="90" placeholder="Position or role"></label><label>Profile photo (optional)<input type="file" id="dashProfilePhoto" accept="image/*"></label><p class="dash-help">Images are resized for safe Firebase synchronization. A profile may represent an agent slot or another employee.</p><button type="submit" class="dash-primary">Save profile</button></form></div>
+<section id="calendarPage" class="site-page dash-calendar-page" hidden>
+ <main class="wrap apps-wrap">
+  <div class="dash-page-heading"><div><span class="dash-eyebrow">PEOPLE / MONTHLY CALENDAR</span><h2>Monthly Staff Calendar</h2><p>View approved and pending leave, WFH, half-day and undertime requests by date. Leave availability is calculated from leave requests only.</p></div><button class="dash-primary" type="button" data-main-tab="applications" data-open-app="leave">File a staff request</button></div>
+ <div class="calendar-panel" id="calendarPanel">
+  <div class="calendar-top"><div><h3>Staff Requests Calendar</h3><p>Scheduled entries are shown on their actual dates. Pending requests are marked. Filing dates remain separate.</p></div><div class="calendar-controls"><button type="button" class="btn" id="prevLeaveMonth" aria-label="Previous month">‹</button><input type="month" id="leaveMonth" aria-label="Leave calendar month"><button type="button" class="btn" id="nextLeaveMonth" aria-label="Next month">›</button></div></div>
+  <div class="calendar-legend"><span><i class="legend-dot leave-dot"></i>Approved</span><span><i class="legend-dot pending-dot"></i>Pending</span><span><i class="legend-dot full-dot"></i>Leave slots full</span><span>Leave · WFH · Half Day · Undertime</span></div>
+  <div class="calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+  <div class="calendar-grid" id="leaveCalendar"></div>
+ </div>
+
+ </main>
+</section>
 <section id="applicationsPage" class="site-page" hidden>
  <main class="wrap apps-wrap">
- <div class="apps-intro"><div><div class="eyebrow">GM2R DIGITAL SOLUTION CORPORATION</div><h2>Employee Leave Application & Staff Requests</h2><p>Manage requests, enforce department leave limits, review approvals, and view a live monthly leave calendar.</p></div><div class="apps-stats"><div><span id="appTotal">0</span><small>Total requests</small></div><div><span id="leaveActive">0</span><small>Active leaves</small></div><div><span id="appPending">0</span><small>Pending approval</small></div></div></div>
+ <div class="apps-intro"><div><div class="eyebrow">GM2R DIGITAL SOLUTION CORPORATION</div><h2>Employee Leave Application & Staff Requests</h2><p>File and manage leave, work-from-home, undertime, and half-day requests. View schedules separately in Monthly Calendar.</p></div><div class="apps-stats"><div><span id="appTotal">0</span><small>Total requests</small></div><div><span id="leaveActive">0</span><small>Active leaves</small></div><div><span id="appPending">0</span><small>Pending approval</small></div></div></div>
  <div class="subtabs" role="tablist" aria-label="Application type">
   <button type="button" class="subtab active" data-subtab="leave">Leave Application</button>
   <button type="button" class="subtab" data-subtab="wfh">Work From Home</button>
   <button type="button" class="subtab" data-subtab="half">Half Day</button>
   <button type="button" class="subtab" data-subtab="undertime">Undertime</button>
-  <button type="button" class="subtab" data-subtab="calendar">Monthly Leave Calendar</button>
   <button type="button" class="subtab" data-subtab="records">All Applications</button>
  </div>
  <div id="formPanel" class="form-card">
   <div class="form-header"><div><h3 id="formTitle">Leave Application</h3><p id="formInfo">Maximum two people absent on the same day, from different departments.</p></div><span class="form-tag" id="formBadge">LEAVE</span></div>
+  <div class="public-request-notice" id="publicRequestNotice">Staff request forms are available without an editor login. For now, public submissions download a request file that must be sent to your GM2R administrator. The file is <strong>not automatically submitted to Firebase</strong> or added to the management calendar. Editors can save requests directly to the shared system.</div>
   <form id="requestForm" novalidate>
    <div class="form-grid">
     <label class="form-field">Employee Full Name <span>*</span><input id="appName" placeholder="e.g. Juan Dela Cruz" required maxlength="100" autocomplete="name"></label>
@@ -600,7 +1103,7 @@ body.gm2r-locked #attendancePage .att-subnav{grid-template-columns:minmax(0,300p
     <label class="form-field">Start Date <span>*</span><input id="appStart" type="date" required></label>
     <label class="form-field">End Date <span>*</span><input id="appEnd" type="date" required></label>
     <label class="form-field">Approved By <span>*</span><select id="appApprover" required><option value="">Select approver</option><option>CEO - MA'AM REIGN</option><option>CEO - SIR GAB</option><option>OM - ERIN</option><option>OM - ROSE</option></select></label>
-    <label class="form-field">Approval Status <span>*</span><select id="appStatus"><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select></label>
+    <label class="form-field" id="appStatusField">Approval Status <span>*</span><select id="appStatus"><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select></label>
     <label class="form-field app-extra" id="sessionField" hidden>Half-day Schedule <span>*</span><select id="appSession"><option value="AM">AM (Morning)</option><option value="PM">PM (Afternoon)</option></select></label>
     <label class="form-field app-extra" id="timeField" hidden>Undertime Departure Time <span>*</span><input id="appTime" type="time"></label>
    </div>
@@ -609,12 +1112,6 @@ body.gm2r-locked #attendancePage .att-subnav{grid-template-columns:minmax(0,300p
    <div class="form-footer"><div class="form-hint" id="formHint">Leave dates are shown on the calendar; file date is kept in the application record.</div><div class="form-buttons"><button type="button" id="cancelEdit" class="btn" hidden>Cancel edit</button><button type="submit" id="submitRequest" class="btn primary">Save Application</button></div></div>
    <div id="formError" class="form-error" role="alert" hidden></div>
   </form>
- </div>
- <div class="calendar-panel" id="calendarPanel" hidden>
-  <div class="calendar-top"><div><h3>Monthly Leave Calendar</h3><p>Names appear automatically on each leave date, from Leave Start through Leave End. File Date is recorded separately.</p></div><div class="calendar-controls"><button type="button" class="btn" id="prevLeaveMonth" aria-label="Previous month">‹</button><input type="month" id="leaveMonth" aria-label="Leave calendar month"><button type="button" class="btn" id="nextLeaveMonth" aria-label="Next month">›</button></div></div>
-  <div class="calendar-legend"><span><i class="legend-dot leave-dot"></i>Approved</span><span><i class="legend-dot pending-dot"></i>Pending</span><span><i class="legend-dot full-dot"></i>2 / 2 slots filled</span><span>Maximum 2 employees per date · different departments only</span></div>
-  <div class="calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-  <div class="calendar-grid" id="leaveCalendar"></div>
  </div>
  <div class="records-panel" id="recordsPanel"><div class="records-top"><div><h3 id="recordsTitle">Leave Application Records</h3><p>Review, edit, or delete saved applications. Approval changes are checked against leave limits.</p></div><div class="records-actions"><select id="recordFilter" aria-label="Filter status"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select><button type="button" class="btn" id="exportApps">↧ Export Applications CSV</button><button type="button" class="btn" id="backupApps">↧ Backup Applications JSON</button><button type="button" class="btn" id="restoreApps" style="display:none">↥ Restore Applications JSON</button><input type="file" id="appFileImport" accept=".json" hidden></div></div><div class="records-scroll"><table class="records-table"><thead><tr><th>Name</th><th>Department / Position</th><th>Application</th><th>Reason</th><th>File Date</th><th>Start</th><th>End</th><th>Approved By</th><th>Status</th><th>Actions</th></tr></thead><tbody id="recordsBody"></tbody></table></div></div>
  <div class="apps-disclaimer">Authorized administrators update shared Firestore records. Public viewers can access the permitted sections; the KPI Tracker tab is visible only to approved unlocked editors. Approver fields are administrative records, not electronic signatures.</div>
@@ -625,7 +1122,7 @@ body.gm2r-locked #attendancePage .att-subnav{grid-template-columns:minmax(0,300p
 (()=>{'use strict';
 const SEED_NOV={};
 const KEY='gm2r-kpi-v2', DEFAULT={goalOrders:500,maxRawCPP:99.9,minRawROAS:2,minFilteredROAS:2,videoGoal:30,lpGoal:4,maxRTS:30,minConfirmation:60,maxCancel:15,maxSpendGross:35};
-const COLUMN=[['B','Raw Orders','int'],['C','Raw Gross','money'],['D','Raw CPP','calc'],['E','Raw ROAS','calc'],['F','Ad Spend','money'],['G','Filtered Orders','int'],['H','Filtered Gross','money'],['I','Filtered CPP','calc'],['J','Filtered ROAS','calc'],['K','Marketing Rating','rank'],['L','Calls Attempted','int'],['M','Confirmed Orders','int'],['N','Confirmation %','pctcalc'],['O','Cancelled Orders','calcint'],['P','Cancellation %','pctcalc'],['Q','Delivery Calls Attempted','int'],['R','Delivered Count','calcint'],['S','RTS Count','int'],['T','RTS %','pctcalc'],['U','CSR Rating','rank'],['V','Creative Videos','int'],['W','Landing Pages','int'],['X','Creative Rating','rank'],['WA','Daily Packed','int'],['WB','Target Release','int'],['WC','Warehouse Rating','rank'],['Y','Daily Status','status']];
+const COLUMN=[['B','Raw Orders','int'],['C','Raw Gross','money'],['D','Raw CPP','calc'],['E','Raw ROAS','calc'],['F','Ad Spend','money'],['G','Filtered Orders','int'],['H','Filtered Gross','money'],['I','Filtered CPP','calc'],['J','Filtered ROAS','calc'],['K','Marketing Rating','rank'],['LK','Records to Call','int'],['L','Calls Attempted','int'],['LC','Calling Rate %','pctcalc'],['M','Confirmed Orders','int'],['N','Confirmation %','pctcalc'],['O','Cancelled Orders','calcint'],['P','Cancellation %','pctcalc'],['Q','Delivery Calls Attempted','int'],['R','Delivered Count','calcint'],['S','RTS Count','int'],['T','RTS %','pctcalc'],['U','CSR Rating','rank'],['V','Creative Videos','int'],['W','Landing Pages','int'],['X','Creative Rating','rank'],['WA','Daily Packed','int'],['WB','Waybill Target Release','int'],['WC','Warehouse Rating','rank'],['Y','Daily Status','status']];
 const FIELDS=COLUMN.filter(c=>!['rank','status','calc','pctcalc','calcint'].includes(c[2])).map(c=>c[0]);
 const SETS=[['goalOrders','Orders / Day','orders'],['maxRawCPP','Max Raw CPP','₱'],['minRawROAS','Min Raw ROAS','x'],['minFilteredROAS','Min Filtered ROAS','x'],['videoGoal','Videos / Day','videos'],['lpGoal','Landing Pages / Day','pages'],['maxRTS','Max RTS Rate','%'],['minConfirmation','Min Confirm Rate','%'],['maxCancel','Max Cancel Rate','%'],['maxSpendGross','Max Ad Spend / Gross','%']];
 let db;try{db=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{db={}}if(!db||typeof db!=='object')db={};db.months??={};db.settings??={};
@@ -644,6 +1141,8 @@ const num=(row,k)=>{
  // Delivered Count is computed per date from confirmed orders less RTS count.
  if(k==='O'){let b=raw('B'),m=raw('M');return b===null||m===null?null:b-m}
  if(k==='R'){let m=raw('M'),t=raw('S');return m===null||t===null?null:m-t}
+ if(k==='LC'){let records=raw('LK'),attempts=raw('L');return records===null||attempts===null?null:records<=0?0:100*Math.min(attempts/records,1)}
+ if(k==='DC'){let records=raw('DQ'),attempts=raw('Q');return records===null||attempts===null?null:records<=0?0:100*Math.min(attempts/records,1)}
  if(k==='N'){let b=raw('B'),m=raw('M');return b===null||m===null||b===0?null:100*m/b}
  if(k==='P'){let b=raw('B'),o=num(row,'O');return b===null||b===0||o===null?null:100*o/b}
  if(k==='T'){let r=num(row,'R'),t=raw('S');return r===null||t===null||r+t===0?null:100*t/(r+t)}
@@ -786,7 +1285,7 @@ function metricBand(k,value){
 }
 
 function dateLabel(d){return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',weekday:'short'})}
-function makeHead(){$('fieldheaders').innerHTML=COLUMN.map(([k,title])=>`<th class="${['WA','WB','WC'].includes(k)?'warehouse':k==='Y'?'operations':k<='K'?'marketing':k<='U'?'service':'creative'}" style="min-width:${['K','U','X','WC','Y','CN','CP','CT'].includes(k)?148: ['C','F','H'].includes(k)?102:85}px">${title}</th>`).join('')}
+function makeHead(){$('fieldheaders').innerHTML=COLUMN.map(([k,title])=>`<th class="${['WA','WB','WC'].includes(k)?'warehouse':k==='Y'?'operations':['LK','L','LC','M','N','O','P'].includes(k)?'csr-order':['DQ','Q','DC','R','S','T'].includes(k)?'csr-delivery':k==='U'?'csr-rating':['B','C','D','E','F','G','H','I','J','K'].includes(k)?'marketing':'creative'}" style="min-width:${['K','U','X','WC','Y'].includes(k)?155:['C','F','H'].includes(k)?118:112}px">${title}</th>`).join('')}
 function renderSettings(){$('settings').innerHTML=SETS.map(([k,n,u])=>`<div class="setting"><label for="set-${k}">${n}</label><input id="set-${k}" type="number" step="any" value="${settings[k]}" data-setting="${k}"/><small>${u}</small></div>`).join('')}
 function datePass(d){let f=$('filter').value,q=$('search').value.trim().toLowerCase(),dv=getDerived(d);if(q&&!dateLabel(d).toLowerCase().includes(q)&&!d.includes(q))return false;return f==='all'||(f==='pending'&&dv.Z.includes('PENDING'))||(f==='complete'&&!dv.Z.includes('PENDING'))||(f==='alerts'&&dv.Y.includes('ACTION REQUIRED')||f==='alerts'&&dv.Y.includes('MONITORING'))||(f==='off'&&dv.X.includes('SCHEDULED OFF'))}
 // Display-only money formatting: use raw numbers for every calculation and Firestore save.
@@ -797,7 +1296,7 @@ function formatGrossAmount(value){
 function renderRows(){let all=dates(),visible=all.filter(datePass);$('count').textContent=`${visible.length} / ${all.length} days`;
 $('body').innerHTML=visible.map(d=>{let r=getR(d),o=getDerived(d),off=o.X.includes('SCHEDULED OFF');return `<tr data-date="${d}" class="${off?'offday':''}"><td>${dateLabel(d)}</td>${COLUMN.map(([k,n,t])=>{if(t==='rank'||t==='status')return `<td class="out" data-output="${k}">${k==='Y'?overallOperationPill(o[k]):pill(o[k])}</td>`;if(t==='calc'){let v=num(r,k);return `<td class="out computed ${metricBand(k,v)}" data-output="${k}" title="Automatically calculated">${v===null?'—':(k==='D'||k==='I'?peso(v):dec(v))}</td>`}if(t==='pctcalc'){let v=num(r,k);return `<td class="out computed" data-output="${k}" title="Automatically calculated from counts">${v===null?'—':pct(v)}</td>`}if(t==='calcint'){let v=num(r,k),formula=k==='O'?'Raw Orders minus Confirmed Orders':'Confirmed Orders minus RTS Count';return `<td class="out computed" data-output="${k}" title="Automatically calculated: ${formula}">${v===null?'—':sign(v)}</td>`}let v=r[k]??'',isPct=t==='pct',isMoney=t==='money';
  const displayedMoney=v===''?'':formatGrossAmount(v);
- return `<td class="${isMoney?'currency-cell':''}">${isMoney?'<span class="currency-symbol">₱</span>':''}<input data-field="${k}" aria-label="${n} ${d}" ${isMoney?'class="money" inputmode="decimal" data-money="true"':'step="any"'} type="${isMoney?'text':'number'}" ${isMoney?'':'min="0"'} placeholder="—" value="${isMoney?displayedMoney:v}" title="${n} · ${d}${isPct?' · enter 85.8 for 85.8%':''}"/></td>`}).join('')}<td class="remarks" data-output="Z">${remarkHTML(o.Z)}</td></tr>`}).join('')||'<tr><td class="empty" colspan="29">No dates match this filter.</td></tr>';renderTotals();requestAnimationFrame(()=>gm2rUpdateRemarkArrows($('body')))}
+ return `<td class="${isMoney?'currency-cell':''}">${isMoney?'<span class="currency-symbol">₱</span>':''}<input data-field="${k}" aria-label="${n} ${d}" ${isMoney?'class="money" inputmode="decimal" data-money="true"':'step="any"'} type="${isMoney?'text':'number'}" ${isMoney?'':'min="0"'} placeholder="—" value="${isMoney?displayedMoney:v}" title="${n} · ${d}${isPct?' · enter 85.8 for 85.8%':''}"/></td>`}).join('')}<td class="remarks" data-output="Z">${remarkHTML(o.Z)}</td></tr>`}).join('')||'<tr><td class="empty" colspan="30">No dates match this filter.</td></tr>';renderTotals();requestAnimationFrame(()=>gm2rUpdateRemarkArrows($('body')))}
 function summary(){let datesAll=dates(),sum={};for(let k of FIELDS)sum[k]=0;let countFilled={},active=0,completed=0,needs=0;for(let d of datesAll){let r=getR(d);if(FIELDS.some(k=>num(r,k)!==null))active++;let o=getDerived(d);if(!o.Z.includes('PENDING'))completed++;if(o.Y.includes('MONITORING')||o.Y.includes('ACTION REQUIRED'))needs++;for(let k of [...FIELDS,'O','R']){let v=num(r,k);if(v!==null){sum[k]=(sum[k]??0)+v;countFilled[k]=(countFilled[k]??0)+1}}}return {sum,countFilled,active,completed,needs,all:datesAll.length}}
 // Exact monthly overall-ranking thresholds from the supplied spreadsheet formulas.
 // Monthly ratings evaluate every calendar day, including days with missing inputs.
@@ -863,8 +1362,8 @@ function renderTotals(){
  let values={
   B:sign(b),C:peso(sumVal('C')),D:peso(ratio(sumVal('F'),b)),E:dec(ratio(sumVal('C'),sumVal('F'))),F:peso(sumVal('F')),
   G:sign(sumVal('G')),H:peso(sumVal('H')),I:peso(ratio(sumVal('F'),sumVal('G'))),J:dec(ratio(sumVal('H'),sumVal('F'))),K:monthlyOverall().K,
-  L:sign(sumVal('L')),M:sign(m),N:pct(ratio(m,b)===null?null:100*ratio(m,b)),O:sign(o),P:pct(ratio(o??0,b)===null?null:100*ratio(o??0,b)),
-  Q:sign(sumVal('Q')),R:sign(r),S:sign(t),T:pct(ratio((t??0),r===null?null:r+(t??0))===null?null:100*ratio((t??0),r+(t??0))),
+  LK:sign(sumVal('LK')),L:sign(sumVal('L')),M:sign(m),LC:pct(sumVal('LK')===null||sumVal('L')===null?null:sumVal('LK')<=0?0:Math.min(100,100*sumVal('L')/sumVal('LK'))),N:pct(ratio(m,b)===null?null:100*ratio(m,b)),O:sign(o),P:pct(ratio(o??0,b)===null?null:100*ratio(o??0,b)),
+  DQ:sign(sumVal('DQ')),Q:sign(sumVal('Q')),DC:pct(sumVal('DQ')===null||sumVal('Q')===null?null:sumVal('DQ')<=0?0:Math.min(100,100*sumVal('Q')/sumVal('DQ'))),R:sign(r),S:sign(t),T:pct(ratio((t??0),r===null?null:r+(t??0))===null?null:100*ratio((t??0),r+(t??0))),
   U:monthlyOverall().U,V:sign(sumVal('V')),W:sign(sumVal('W')),X:monthlyOverall().X,
   WA:sign(sumVal('WA')),WB:sign(sumVal('WB')),WC:monthlyOverall().WC,Y:monthlyOverall().Y
  };
@@ -1010,7 +1509,7 @@ function plot(canvasId,series,yMax0){
  else draw(0);
 }
 window.gm2rReplayCharts=function(){if(!$('kpiPage').hidden){renderCharts();gm2rObserveCharts();}};
-function renderCharts(){const all=dates(),val=k=>all.map(d=>num(getR(d),k)),line=(values,color,dash=false)=>({values,color,dash});plot('ordersChart',[line(val('B'),'#287eb9'),line(val('G'),'#eda33b'),line(all.map(()=>Number(settings.goalOrders)),'#a0afc0',true)],settings.goalOrders);plot('roasChart',[line(val('E'),'#287eb9'),line(val('J'),'#eda33b')],5);plot('serviceChart',[line(val('N'),'#287eb9'),line(val('P'),'#e1a331'),line(val('T'),'#209c77')],100);plot('creativeChart',[line(val('V'),'#287eb9'),line(val('W'),'#e1a331')],30);plot('warehouseChart',[line(val('WA'),'#66717e'),line(val('WB'),'#e1a331')],0);gm2rObserveCharts()}
+function renderCharts(){const all=dates(),val=k=>all.map(d=>num(getR(d),k)),line=(values,color,dash=false)=>({values,color,dash});plot('ordersChart',[line(val('B'),'#287eb9'),line(val('G'),'#eda33b'),line(all.map(()=>Number(settings.goalOrders)),'#a0afc0',true)],settings.goalOrders);plot('roasChart',[line(val('E'),'#287eb9'),line(val('J'),'#eda33b')],5);plot('serviceChart',[line(val('N'),'#287eb9'),line(val('P'),'#e1a331'),line(val('T'),'#209c77')],100);plot('creativeChart',[line(val('V'),'#287eb9'),line(val('W'),'#e1a331')],30);plot('warehouseChart',[line(val('WA'),'#66717e'),line(val('WB'),'#e1a331')],0);plot('callRateChart',[line(val('LC'),'#287eb9'),line(val('N'),'#159478')],100);plot('deliveryCallRateChart',[line(val('T'),'#129577')],100);gm2rObserveCharts()}
 function refresh(){renderRows();renderKpis();renderOverall();renderCharts()}
 function openMonth(){month=$('month').value;gm2rResetChartAnimations();if(!/^\d{4}-\d{2}$/.test(month))return;monthData=db.months[month]??{};settings={...DEFAULT,...(db.settings[month]??{})};$('tableTitle').textContent=new Date(month+'-01T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})+' · Daily Operations';renderSettings();refresh()}
 $('month').addEventListener('change',openMonth);$('filter').addEventListener('change',renderRows);$('search').addEventListener('input',renderRows);
@@ -1133,11 +1632,11 @@ $('appDepartment').innerHTML='<option value="">Select department</option>'+DEPTS
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function notify(msg){let t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(notify.tm);notify.tm=setTimeout(()=>t.classList.remove('show'),3100)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(apps))}catch{alert('Browser saving is unavailable. Export a backup to protect your data.')}}
-function switchMain(to){if(!['home','kpi','applications','attendance','companychart'].includes(to))return;if(to==='kpi'&&!document.body.classList.contains('gm2r-editor-active'))return;for(const btn of document.querySelectorAll('[data-main-tab]'))btn.classList.toggle('active',btn.dataset.mainTab===to);$('homePage').hidden=to!=='home';$('kpiPage').hidden=to!=='kpi';$('applicationsPage').hidden=to!=='applications';if($('attendancePage'))$('attendancePage').hidden=to!=='attendance';if($('companyChartPage'))$('companyChartPage').hidden=to!=='companychart';if(to==='companychart')window.gm2rRenderCompanyChart?.();if(to==='attendance')window.gm2rRenderAttendance?.();window.gm2rSyncAdminControls?.();if(to==='applications')renderApps();if(to==='kpi')window.dispatchEvent(new Event('resize'));window.scrollTo({top:0,behavior:'instant'});}
+function switchMain(to){if(!['home','mission','kpi','csr','staff','calendar','applications','attendance','companychart'].includes(to))return;if(['kpi','applications'].includes(to)&&!document.body.classList.contains('gm2r-editor-active'))return;for(const btn of document.querySelectorAll('[data-main-tab]'))btn.classList.toggle('active',btn.dataset.mainTab===to);$('homePage').hidden=to!=='home';$('missionPage').hidden=to!=='mission';$('kpiPage').hidden=to!=='kpi';$('csrPage').hidden=to!=='csr';$('staffPage').hidden=to!=='staff';$('applicationsPage').hidden=to!=='applications';$('calendarPage').hidden=to!=='calendar';if($('attendancePage'))$('attendancePage').hidden=to!=='attendance';if($('companyChartPage'))$('companyChartPage').hidden=to!=='companychart';if(to==='home')window.gm2rRenderDashboard?.();if(to==='companychart')window.gm2rRenderCompanyChart?.();if(to==='attendance')window.gm2rRenderAttendance?.();window.gm2rSyncAdminControls?.();if(to==='applications'||to==='calendar')renderApps();if(to==='csr')window.gm2rRenderCSR?.();if(to==='staff')window.gm2rRenderStaff?.();if(to==='kpi')window.dispatchEvent(new Event('resize'));window.scrollTo({top:0,behavior:'instant'});}
 window.gm2rSwitchMain=switchMain;
-for(const btn of document.querySelectorAll('[data-main-tab]'))btn.onclick=()=>switchMain(btn.dataset.mainTab);
-function setSubtab(sub){current=sub;for(const btn of document.querySelectorAll('[data-subtab]'))btn.classList.toggle('active',btn.dataset.subtab===sub);let isForm=TITLES[sub]!==undefined;
- $('formPanel').hidden=!isForm;$('calendarPanel').hidden=sub!=='calendar';$('recordsPanel').hidden=!(sub==='records'||isForm);
+for(const btn of document.querySelectorAll('[data-main-tab]'))btn.onclick=()=>{switchMain(btn.dataset.mainTab);if(btn.dataset.openApp){const sub=document.querySelector('[data-subtab="'+btn.dataset.openApp+'"]');sub?.click();document.querySelectorAll('[data-main-tab="applications"]').forEach(el=>el.classList.toggle('active',el===btn))}};
+function setSubtab(sub){if(sub==='calendar'){switchMain('calendar');return;}if(sub==='records'&&document.body.classList.contains('gm2r-locked'))return;current=sub;for(const btn of document.querySelectorAll('[data-subtab]'))btn.classList.toggle('active',btn.dataset.subtab===sub);let isForm=TITLES[sub]!==undefined;
+ $('formPanel').hidden=!isForm;$('recordsPanel').hidden=!(sub==='records'||isForm);
  if(isForm){$('formTitle').textContent=TITLES[sub];$('formBadge').textContent=sub==='wfh'?'WFH':sub.toUpperCase();$('formInfo').textContent=sub==='leave'?'Maximum two people absent on the same day, from different departments.':sub==='wfh'?'Work From Home is permitted for Marketing and Encoding departments only.':'Available for employees from every department.';
  $('sessionField').hidden=sub!=='half';$('timeField').hidden=sub!=='undertime';$('leaveReasonField').hidden=sub!=='leave';$('otherReasonField').hidden=sub==='leave';$('formHint').textContent=sub==='leave'?'Leave names appear on absence dates in the calendar; File Date is stored in each record.':sub==='wfh'?'Only Marketing and Encoding may submit WFH requests.':'Enter the applicable date, designated approver, and request details.';
  const dep=$('appDepartment');for(let opt of dep.options)opt.disabled=sub==='wfh'&&!!opt.value&&!['Marketing Department','Encoding Department'].includes(opt.value);
@@ -1145,7 +1644,7 @@ function setSubtab(sub){current=sub;for(const btn of document.querySelectorAll('
  $('recordsTitle').textContent=TITLES[sub]+' Records';}else{$('recordsTitle').textContent='All Employee Application Records';}
  renderApps();}
 for(const btn of document.querySelectorAll('[data-subtab]'))btn.onclick=()=>{cancelEdit();setSubtab(btn.dataset.subtab)};
-function cancelEdit(){editId=null;$('requestForm').reset();$('appLeaveReason').value='';$('appFiled').value=today;$('appStart').value=today;$('appEnd').value=today;$('submitRequest').textContent='Save Application';$('cancelEdit').hidden=true;$('formError').hidden=true;}
+function cancelEdit(){editId=null;$('requestForm').reset();$('appLeaveReason').value='';$('appFiled').value=today;$('appStart').value=today;$('appEnd').value=today;$('submitRequest').textContent=document.body.classList.contains('gm2r-locked')?'Download Staff Request':'Save Application';$('cancelEdit').hidden=true;$('formError').hidden=true;}
 $('cancelEdit').onclick=cancelEdit;
 function periodDates(start,end){let days=[];let t=new Date(start+'T12:00:00'),last=new Date(end+'T12:00:00');if(!Number.isFinite(t.getTime())||!Number.isFinite(last.getTime())||t>last)return days;for(let n=0;t<=last&&n<370;n++,t.setDate(t.getDate()+1))days.push(localISO(t));return days;}
 function leaveConflicts(rec){if(rec.type!=='leave'||rec.status==='Rejected')return '';
@@ -1162,6 +1661,14 @@ $('requestForm').addEventListener('submit',e=>{e.preventDefault();$('formError')
  if(a.type==='wfh'&&!['Marketing Department','Encoding Department'].includes(a.department)){error('Work From Home is only allowed for Marketing and Encoding departments.');return;}
  if(a.type==='undertime'&&!a.time){error('Please select an undertime departure time.');return;}
  const conflict=leaveConflicts(a);if(conflict){error(conflict);return;}
+ if(document.body.classList.contains('gm2r-locked')){
+  // There is no secure anonymous Firebase submission endpoint. Never pretend
+  // browser-local storage is a request received by management.
+  a.status='Pending';a.id='public-request-'+Date.now();
+  const lines=['GM2R DIGITAL SOLUTION CORPORATION','EMPLOYEE STAFF REQUEST — FOR ADMINISTRATOR SUBMISSION','','Application: '+(TITLES[a.type]||a.type),'Employee: '+a.name,'Position: '+a.position,'Department: '+a.department,'Date filed: '+a.filed,'Start date: '+a.start,'End date: '+a.end,'Intended approver: '+a.approver,'Requested status: Pending',a.type==='half'?'Schedule: '+a.session:'',a.type==='undertime'?'Departure: '+a.time:'','Reason: '+(a.reason||'Not provided'),'','IMPORTANT: Downloading this file does NOT submit it to GM2R or Firebase.','Send this file to your authorized manager for filing and approval.'];
+  download('GM2R_STAFF_REQUEST_'+a.filed+'_'+a.type+'.txt',lines.filter(Boolean).join('\r\n'),'text/plain;charset=utf-8');
+  notify('Request file downloaded. Please send it to your GM2R administrator.');return;
+ }
  if(editId){apps=apps.map(x=>x.id===editId?a:x)}else apps.push(a);save();cancelEdit();renderApps();notify('Application saved. Calendar and records updated.');
 });
 function validateStatusChange(a,newStatus){return leaveConflicts({...a,status:newStatus})}
@@ -1173,12 +1680,14 @@ $('recordFilter').onchange=renderRecords;
 $('recordsBody').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id||!e.target.classList.contains('status-choice'))return;const a=apps.find(a=>a.id===id);if(!a)return;let conflict=validateStatusChange(a,e.target.value);if(conflict){alert(conflict);e.target.value=a.status;return;}a.status=e.target.value;save();renderApps();notify('Application status updated');});
 $('recordsBody').addEventListener('click',e=>{const btn=e.target.closest('button[data-id]');if(!btn)return;const id=btn.dataset.id,a=apps.find(a=>a.id===id);if(!a)return;
  if(btn.classList.contains('rec-delete')){if(confirm(`Delete the ${TITLES[a.type]} for ${a.name}?`)){apps=apps.filter(x=>x.id!==id);save();renderApps();notify('Application deleted')}return;}
- if(btn.classList.contains('rec-edit')){setSubtab(a.type);editId=a.id;$('appName').value=a.name;$('appPosition').value=a.position;$('appDepartment').value=a.department;$('appFiled').value=a.filed;$('appStart').value=a.start;$('appEnd').value=a.end;$('appApprover').value=a.approver;$('appStatus').value=a.status;$('appSession').value=a.session||'AM';$('appTime').value=a.time||'';$('appLeaveReason').value=a.type==='leave'?(a.reason||''):'';$('appReason').value=a.type==='leave'?'':(a.reason||'');$('submitRequest').textContent='Update Application';$('cancelEdit').hidden=false;$('formPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+ if(btn.classList.contains('rec-edit')){switchMain('applications');setSubtab(a.type);editId=a.id;$('appName').value=a.name;$('appPosition').value=a.position;$('appDepartment').value=a.department;$('appFiled').value=a.filed;$('appStart').value=a.start;$('appEnd').value=a.end;$('appApprover').value=a.approver;$('appStatus').value=a.status;$('appSession').value=a.session||'AM';$('appTime').value=a.time||'';$('appLeaveReason').value=a.type==='leave'?(a.reason||''):'';$('appReason').value=a.type==='leave'?'':(a.reason||'');$('submitRequest').textContent='Update Application';$('cancelEdit').hidden=false;$('formPanel').scrollIntoView({behavior:'smooth',block:'start'});}
 });
 function renderCalendar(){let mon=$('leaveMonth').value||currentCalMonth;if(!/^\d{4}-\d{2}$/.test(mon))return;currentCalMonth=mon;let [y,m]=mon.split('-').map(Number),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),offset=first.getDay();let html='';
  for(let i=0;i<offset;i++)html+='<div class="cal-day blank"></div>';
- for(let day=1;day<=days;day++){const iso=mon+'-'+String(day).padStart(2,'0');let leaving=apps.filter(a=>a.type==='leave'&&a.status!=='Rejected'&&a.start<=iso&&a.end>=iso).sort((a,b)=>a.department.localeCompare(b.department));let full=leaving.length>=2;
- html+=`<div class="cal-day ${iso===today?'today':''} ${full?'filled':''}"><div class="cal-number"><span>${day}</span><span class="slot-count ${full?'full':''}">${leaving.length}/2</span></div>${leaving.map(a=>`<div class="cal-person ${a.status==='Pending'?'pending':''}" title="${safe(a.name)} | ${safe(a.reason)} | Filed: ${safe(a.filed)} | ${safe(a.status)}">${safe(a.name)}<small>${safe(a.department.replace(' Department',''))} · ${safe(a.status)}</small></div>`).join('')}${!leaving.length?'<div class="cal-add">Available</div>':''}</div>`;
+ for(let day=1;day<=days;day++){const iso=mon+'-'+String(day).padStart(2,'0');let events=apps.filter(a=>a.status!=='Rejected'&&a.start<=iso&&a.end>=iso).sort((a,b)=>(a.type==='leave'?-1:1)-(b.type==='leave'?-1:1)||a.department.localeCompare(b.department));
+ let leaving=events.filter(a=>a.type==='leave'),full=leaving.length>=2;
+ const typeLabel={leave:'LEAVE',wfh:'WFH',half:'HALF DAY',undertime:'UNDERTIME'};
+ html+=`<div class="cal-day ${iso===today?'today':''} ${full?'filled':''}"><div class="cal-number"><span>${day}</span><span class="slot-count ${full?'full':''}" title="Leave slots used">${leaving.length}/2 leave</span></div>${events.map(a=>`<div class="cal-person ${a.status==='Pending'?'pending':''} dash-cal-${safe(a.type)}" title="${safe(typeLabel[a.type])} | ${safe(a.name)} | ${safe(a.department)} | Filed: ${safe(a.filed)} | ${safe(a.status)}">${safe(a.name)}<small>${safe(typeLabel[a.type])}${a.type==='half'?' · '+safe(a.session||''):''}${a.type==='undertime'&&a.time?' · '+safe(a.time):''} · ${safe(a.status)}</small></div>`).join('')}${!events.length?'<div class="cal-add">No scheduled requests</div>':''}</div>`;
  }
  let suffix=(7-(offset+days)%7)%7;for(let i=0;i<suffix;i++)html+='<div class="cal-day blank"></div>';$('leaveCalendar').innerHTML=html;
 }
@@ -1233,7 +1742,7 @@ show();
 
 <section id="attendancePage" class="site-page" hidden>
  <main class="att-wrap">
-  <header class="att-banner"><h2>🏆 GM2R EMPLOYEE LEADERBOARD</h2><p>GM2R DIGITAL SOLUTION CORPORATION · Top Attendance Performers</p></header>
+  <header class="att-banner"><h2>GM2R ATTENDANCE LEADERBOARD</h2><p>GM2R DIGITAL SOLUTION CORPORATION · Top Attendance Performers</p></header>
   <nav class="att-subnav" aria-label="Employee leaderboard sections"><button type="button" class="att-tab-btn active" data-att-tab="dashboard">🏆 LEADERBOARD DASHBOARD</button><button type="button" class="att-tab-btn att-editor-only" data-att-tab="log">✅ ATTENDANCE & ABSENCE LOG</button></nav>
   <section id="attDashboardView">
    <div class="att-panel att-dash-panel"><h3>TOP PERFORMERS OF THE MONTH</h3><p class="att-note">Automatically ranked by monthly PRESENT days · Highest attendance first · Department colors and profile photos</p>
@@ -1271,7 +1780,7 @@ show();
 
 <section id="companyChartPage" class="site-page" hidden>
  <main class="cc-wrap">
-  <div class="cc-hero"><div style="font-size:11px;letter-spacing:2px;font-weight:850">GM2R DIGITAL SOLUTION CORPORATION</div><h2>🏢 GM2R COMPANY CHART</h2><p>Company leadership and departments · organized employee directory</p></div>
+  <div class="cc-hero"><div style="font-size:11px;letter-spacing:2px;font-weight:850">GM2R DIGITAL SOLUTION CORPORATION</div><h2>GM2R ORGANIZATIONAL CHART</h2><p>Company leadership, reporting lines and departmental roster</p></div>
   <div id="ccGroups" class="cc-groups" aria-live="polite"></div>
   <section class="cc-editor" id="ccEditor"><h3>Manage Company Chart</h3><p class="cc-tip">Add employees, assign a section, upload profile pictures, or edit and remove existing entries. This section is shown only when editing is unlocked.</p>
    <form id="ccForm" class="cc-form">
@@ -1305,8 +1814,8 @@ show();
  const btn=document.getElementById('editorAccessBtn');
  const state=document.getElementById('editorStateInfo');
  let unlocked=false;
- const guarded='#tracker input[data-field],#settings input[data-setting],#requestForm input,#requestForm select,#requestForm textarea,#homeProfileForm input,#homeProfileForm textarea,#recordsBody .status-choice';
- const actions='#homeEditToggle,#homeReset,#homeImport,#csvExport,#csvImport,#backupExport,#backupImport,#clearMonth,#recoveryOpen,#restoreApps,#submitRequest,#cancelEdit,#recordsBody .rec-edit,#recordsBody .rec-delete,#gm2rRecoveryRestore,#gm2rRecoveryDownload';
+ const guarded='#tracker input[data-field],#settings input[data-setting],#homeProfileForm input,#homeProfileForm textarea,#recordsBody .status-choice';
+ const actions='#homeEditToggle,#homeReset,#homeImport,#csvExport,#csvImport,#backupExport,#backupImport,#clearMonth,#recoveryOpen,#restoreApps,#cancelEdit,#recordsBody .rec-edit,#recordsBody .rec-delete,#gm2rRecoveryRestore,#gm2rRecoveryDownload';
  function authorized(){return !!window.gm2rIsAdmin && !!window.gm2rCloudReady;}
  function syncAdminControls(){
    const editor=authorized()&&unlocked;
@@ -1320,16 +1829,16 @@ show();
    const editor=authorized()&&unlocked;
    document.body.classList.toggle('gm2r-locked',!editor);
    document.body.classList.toggle('gm2r-editor-active',editor);
-   document.querySelectorAll('[data-main-tab="kpi"]').forEach(el=>{el.hidden=!editor;});
-   if(!editor&&document.getElementById('kpiPage')&&!document.getElementById('kpiPage').hidden){window.gm2rSwitchMain?.('home');}
+   document.querySelectorAll('[data-main-tab="kpi"],.dash-restricted,.dash-editor-only').forEach(el=>{el.hidden=!editor;});
+   if(!editor&&['kpiPage','applicationsPage'].some(id=>document.getElementById(id)&&!document.getElementById(id).hidden)){window.gm2rSwitchMain?.('home');}const dashSnap=document.getElementById('dashHomeSnapshot');if(dashSnap)dashSnap.hidden=false;window.gm2rRenderDashboard?.();
    syncAdminControls();
    if(!editor){const recovery=document.getElementById('gm2rRecoveryOverlay');if(recovery)recovery.hidden=true;}
    btn.hidden=false;btn.style.display='';
    btn.textContent=editor?'🔓 LOCK EDITING':'🔒 UNLOCK EDITING';
-   state.textContent=editor?'🔓 Editor access enabled · Changes synchronize to Firebase.':authorized()?'🔒 Editing paused · Click UNLOCK EDITING.':'🔒 Viewer mode · KPI Tracker is restricted to authorized editors; calendar, attendance, and company chart remain available.';
-   document.querySelectorAll('#tracker input[data-field],#settings input[data-setting],#homeProfileForm input,#homeProfileForm textarea,#requestForm input,#requestForm textarea').forEach(el=>{if(el.type!=='hidden')el.readOnly=!editor});
-   const wanted=editor?'leave':'calendar',subtab=document.querySelector('[data-subtab="'+wanted+'"]');
-   if(subtab&&!subtab.classList.contains('active'))subtab.click();
+   state.textContent=editor?'🔓 Editor access enabled · Changes synchronize to Firebase.':authorized()?'🔒 Editing paused · Click UNLOCK EDITING.':'🔒 Viewer mode · Department performance, CSR, calendar, attendance, company chart and Mission & Vision are available. KPI editing and leave requests require editor access.';
+   document.querySelectorAll('#tracker input[data-field],#settings input[data-setting],#homeProfileForm input,#homeProfileForm textarea').forEach(el=>{if(el.type!=='hidden')el.readOnly=!editor});
+   if(editor){const subtab=document.querySelector('[data-subtab="leave"]');if(subtab&&!subtab.classList.contains('active'))subtab.click();}
+   const staffSubmit=document.getElementById('submitRequest');if(staffSubmit&&!document.getElementById('cancelEdit')?.hidden){/* keep the editor's update label */}else if(staffSubmit)staffSubmit.textContent=editor?'Save Application':'Download Staff Request';
    window.gm2rRenderAttendance?.();window.gm2rRenderCompanyChart?.();
  }
  btn.addEventListener('click',()=>{if(!authorized()){window.gm2rRequestEditorLogin?.();return}unlocked=!unlocked;render()});
@@ -1341,7 +1850,7 @@ show();
  document.addEventListener('submit',e=>{
    // The editor authentication form must always be allowed through this gate.
    // Otherwise capture-phase blocking stops Firebase login before its handler runs.
-   if(e.target?.id==='gm2rEditorForm')return;
+   if(e.target?.id==='gm2rEditorForm'||e.target?.id==='requestForm')return;
    if(!authorized()||!unlocked){e.preventDefault();e.stopImmediatePropagation()}
  },true);
  render();
@@ -1449,7 +1958,7 @@ setDefaults();renderAll();
 <script>
 /* Site-wide portable recovery for every GM2R local data module. */
 (()=>{'use strict';
- const KEYS=['gm2r-kpi-v2','gm2r-employee-applications-v1','gm2r-company-profile-v1','gm2r-attendance-v1','gm2r-company-chart-v1'];
+ const KEYS=['gm2r-kpi-v2','gm2r-employee-applications-v1','gm2r-company-profile-v1','gm2r-attendance-v1','gm2r-company-chart-v1','gm2r-performance-profiles-v1'];
  const $=id=>document.getElementById(id);
  const overlay=$('gm2rRecoveryOverlay'),file=$('gm2rRecoveryFile');
  const isLocked=()=>document.body.classList.contains('gm2r-locked');
@@ -1649,7 +2158,7 @@ const firebaseConfig={
 // Firebase signs in each editor with their own email and password.
 // Guests read the site without any sign-in dialog.
 const EDITOR_ACCOUNTS=['gmrr.editor01@gmail.com','gmrr.adm01@gmail.com'];
-const KEYS=['gm2r-kpi-v2','gm2r-employee-applications-v1','gm2r-company-profile-v1','gm2r-attendance-v1','gm2r-company-chart-v1'];
+const KEYS=['gm2r-kpi-v2','gm2r-employee-applications-v1','gm2r-company-profile-v1','gm2r-attendance-v1','gm2r-company-chart-v1','gm2r-performance-profiles-v1'];
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id),gate=$('gm2rCloudGate'),msg=$('gm2rCloudMessage');
 gate.hidden=true; // Public viewer is always the initial screen.
@@ -1862,5 +2371,164 @@ onAuthStateChanged(auth,async user=>{
  }
  await initializeAccess(user);
 });
+</script>
+<script>
+/* GM2R workforce and CSR performance; authoritative KPI values come from gm2r-kpi-v2. */
+(()=>{'use strict';
+const KEY='gm2r-performance-profiles-v1';
+const DEPTS=['Marketing','Encoding','Customer Service','Creatives','Warehouse','Operations','Logistics'];
+const AGENTS=['order-1','order-2','order-3','delivery-1'];
+const defaults=AGENTS.map((id,i)=>({id,name:i===3?'Delivery Agent 1':`Order Agent ${i+1}`,dept:'Customer Service',team:i===3?'delivery':'order',position:i===3?'Delivery Processing':'Order Processing',photo:''}));
+let data={people:[],logs:{},teamPhotos:{}};try{const a=JSON.parse(localStorage.getItem(KEY)||'null');if(a&&typeof a==='object'&&Array.isArray(a.people)&&a.logs&&typeof a.logs==='object')data={...data,...a}}catch{};data.teamPhotos??={};
+for(const a of defaults)if(!data.people.some(p=>p.id===a.id))data.people.push({...a});
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const editing=()=>document.body.classList.contains('gm2r-editor-active')&&window.gm2rIsAdmin&&window.gm2rCloudReady;
+const currentMonth=()=>new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0');
+const fmt=n=>Number(n||0).toLocaleString('en-PH',{maximumFractionDigits:0});
+const ratio=(n,d)=>d>0?Math.min(100,100*n/d):0;
+const percent=n=>Number.isFinite(n)?n.toFixed(1)+'%':'—';
+const cap=v=>Math.min(100,Math.max(0,Number(v)||0));
+function existingAttendance(){try{return JSON.parse(localStorage.getItem('gm2r-attendance-v1')||'{}')}catch{return {}}}
+function attendancePeople(){const a=existingAttendance();return Array.isArray(a.employees)?a.employees.map(e=>({id:'att-'+e.id,attendanceId:e.id,name:e.name,position:e.position||'',dept:e.dept==='CSR'?'Customer Service':e.dept==='Creative'?'Creatives':e.dept,photo:e.photo||'',team:'general'})):[]}
+const person=id=>data.people.find(p=>p.id===id)||attendancePeople().find(p=>p.id===id);
+function directoryPeople(){
+ const attendance=attendancePeople(),names=new Set(attendance.map(p=>(p.name||'').trim().toLowerCase()));
+ // Keep the three real CSR roster employees; order-1/2/3/delivery-1 are agent slots,
+ // not extra staff. New hires added through Add employee remain visible here.
+ return [...attendance,...data.people.filter(p=>!AGENTS.includes(p.id)&&!names.has((p.name||'').trim().toLowerCase()))];
+}
+
+function save(){if(!editing())return alert('Unlock editing before updating profiles or agent logs.');try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Cannot save staff records: '+e.message)}}
+function kpi(){try{return JSON.parse(localStorage.getItem('gm2r-kpi-v2')||'{}')}catch{return {}}}
+function stats(month){const rows=Object.entries(kpi().months?.[month]||{}).filter(([date])=>date.startsWith(month)).map(([date,row])=>row);
+ const sum=k=>rows.reduce((n,r)=>n+(r[k]!==''&&r[k]!=null&&Number.isFinite(Number(r[k]))?Number(r[k]):0),0);
+ const records=sum('LK'),attempts=sum('L'),confirmed=sum('M'),raw=sum('B'),delivery=sum('Q'),deliveryRecords=sum('DQ'),rts=sum('S'),packed=sum('WA'),target=sum('WB'),videos=sum('V'),pages=sum('W'),filtered=sum('G'),spend=sum('F'),gross=sum('H');
+ return {hasKpi:rows.some(r=>['B','L','M','Q'].some(k=>r[k]!==''&&r[k]!=null)),hasConfirmed:rows.some(r=>r.M!==''&&r.M!=null),hasWaybillTarget:rows.some(r=>r.WB!==''&&r.WB!=null),hasDeliveryCalls:rows.some(r=>r.Q!==''&&r.Q!=null),hasOrderCalls:rows.some(r=>r.L!==''&&r.L!=null),hasCallBase:rows.some(r=>r.LK!==''&&r.LK!=null),hasDeliveryCallBase:rows.some(r=>r.DQ!==''&&r.DQ!=null),days:rows.filter(r=>Object.values(r).some(v=>v!==''&&v!==null)).length,records,attempts,confirmed,raw,delivery,deliveryRecords,rts,delivered:confirmed-rts,rtsBase:confirmed,rtsRate:confirmed>0?100*rts/confirmed:null,packed,target,videos,pages,filtered,spend,gross,
+ callRate:rows.some(r=>r.LK!==''&&r.LK!=null)?ratio(attempts,records):null,deliveryCallRate:rows.some(r=>r.DQ!==''&&r.DQ!=null)?ratio(delivery,deliveryRecords):null,confirmationRate:raw?100*confirmed/raw:0,deliverySuccessRate:confirmed>0?ratio(confirmed-rts,confirmed):0,
+ warehouseRate:ratio(packed,target),creativeRate:rows.length?ratio(videos,30*rows.length):0,marketingRate:raw?ratio(filtered,raw):0};}
+function homeMoney(n,has){return has?'₱'+Number(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';}
+function homeChart(mon){
+ const monthRows=kpi().months?.[mon]||{};
+ const rows=Object.entries(monthRows).filter(([d])=>d.startsWith(mon)).sort((a,b)=>a[0].localeCompare(b[0]));
+ const has=rows.some(([,r])=>r.B!==null&&r.B!==undefined&&r.B!=='');
+ if(!has)return '<div class="exec-empty">No daily order records have been entered for this month.</div>';
+ const count=new Date(Number(mon.slice(0,4)),Number(mon.slice(5,7)),0).getDate();
+ const series=Array.from({length:count},(_,i)=>{const r=monthRows[mon+'-'+String(i+1).padStart(2,'0')]||{};return [r.B==null?null:Number(r.B),r.G==null?null:Number(r.G)]});
+ const mx=Math.max(1,...series.flat().filter(x=>x!==null&&Number.isFinite(x)))*1.15;
+ const w=680,h=206,left=36,top=12,ww=w-left-13,hh=158;
+ const x=i=>left+(ww*(i/(count-1||1))),y=v=>top+hh-(v/mx*hh);
+ const pts=which=>series.map((v,i)=>({i,val:v[which]})).filter(v=>v.val!==null&&Number.isFinite(v.val));
+ const path=which=>{let cmd='',last=-2;series.forEach((v,i)=>{if(v[which]==null||!Number.isFinite(v[which]))return;cmd+=(i===last+1?' L ':' M ')+x(i).toFixed(1)+' '+y(v[which]).toFixed(1);last=i});return cmd.trim()};
+ const ticks=[0,.25,.5,.75,1].map(p=>`<line x1="${left}" y1="${y(mx*p)}" x2="${w-13}" y2="${y(mx*p)}" stroke="#e9edf2"/><text x="${left-8}" y="${y(mx*p)+4}" text-anchor="end" fill="#8492a2" font-size="10">${Math.round(mx*p)}</text>`).join('');
+ const dates=[1,8,15,22,count].filter((v,i,a)=>a.indexOf(v)===i).map(d=>`<text x="${x(d-1)}" y="195" text-anchor="middle" fill="#8795a4" font-size="10">${d}</text>`).join('');
+ return `<svg class="exec-line-chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${ticks}${dates}<path d="${path(0)}" fill="none" stroke="#1b2736" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="${path(1)}" fill="none" stroke="#f17a52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function homeRecentRequests(mon){let entries=[];try{const parsed=JSON.parse(localStorage.getItem('gm2r-employee-applications-v1')||'[]');entries=Array.isArray(parsed)?parsed:Array.isArray(parsed?.applications)?parsed.applications:[]}catch{}
+ const list=entries.filter(r=>String(r.start||r.filed||'').startsWith(mon)).sort((a,b)=>String(b.filed||b.start||'').localeCompare(String(a.filed||a.start||''))).slice(0,5);
+ if(!list.length)return '<div class="exec-empty">No employee requests found for this month.</div>';
+ return list.map(r=>`<div class="exec-activity-row"><div class="exec-activity-avatar">${esc((r.name||'?').trim().split(/\s+/).slice(0,2).map(n=>n[0]).join(''))}</div><div class="exec-activity-body"><strong>${esc(r.name||'Employee')}</strong><span>${esc((r.type||'Request').replace(/^./,x=>x.toUpperCase()))} · ${esc(r.start||r.filed||'—')}</span></div><span class="exec-activity-status">${esc(r.status||'Pending')}</span></div>`).join('');
+}
+
+function renderPublicPerformance(){
+ const field=$('dashPublicMonth');if(!field)return;
+ const mon=field.value||currentMonth();
+ const result=stats(mon),raw=kpi().months?.[mon]||{},rows=Object.values(raw);
+ const hasData=k=>rows.some(r=>r[k]!==null&&r[k]!==undefined&&r[k]!=='');
+ const marks=[
+  {label:'Marketing',value:hasData('B')&&hasData('G')&&result.raw>0?result.marketingRate:null,color:'#2885be'},
+  {label:'Customer Service',value:result.hasCallBase&&result.records>0?result.callRate:null,color:'#1a927b'},
+  {label:'Creative',value:hasData('V')?result.creativeRate:null,color:'#825cbe'},
+  {label:'Warehouse',value:result.hasWaybillTarget&&result.target>0?result.warehouseRate:null,color:'#da8952'}
+ ];
+ const measured=marks.filter(x=>x.value!==null).length;
+ $('pubMeasured').textContent=measured+' / '+marks.length;
+ $('pubMiniMetrics').innerHTML=marks.map(x=>`<div class="pub-mini-item"><strong>${x.value===null?'—':percent(x.value)}</strong><small>${esc(x.label)}</small></div>`).join('');
+ $('pubCallDonut').innerHTML=donut(result.hasCallBase&&result.records>0?result.callRate:null,'#178e75');
+ $('pubCallText').textContent=result.hasCallBase&&result.records>0?'Calling Rate · '+percent(result.callRate):'Calling Rate · Not measured';
+ $('pubConfirmation').textContent=result.hasConfirmed&&result.raw>0?'Confirmation Rate · '+percent(result.confirmationRate):'Confirmation Rate · Not measured';
+ $('pubDeptGraph').innerHTML=marks.map(x=>`<div class="pub-bar-item"><b class="pub-bar-value">${x.value===null?'—':percent(x.value)}</b><div class="pub-bar-track"><span class="pub-bar-fill" style="height:${x.value===null?0:cap(x.value)}%;background:${x.color}"></span></div><span class="pub-bar-label">${esc(x.label)}</span></div>`).join('');
+ $('pubDepartmentRows').innerHTML=marks.map(x=>`<div class="pub-summary-row"><span>${esc(x.label)}</span><div class="pub-progress"><span style="width:${x.value===null?0:cap(x.value)}%;background:${x.color}"></span></div><strong>${x.value===null?'—':percent(x.value)}</strong></div>`).join('');
+}
+$('dashPublicMonth').value=currentMonth();$('dashPublicMonth').addEventListener('change',renderPublicPerformance);
+function renderDashboard(){if(!$('dashHomeSnapshot'))return;
+ const isEditor=!!editing(),publicPane=$('dashPublicOverview');
+ if(publicPane)publicPane.hidden=isEditor;
+ $('dashHomeSnapshot').classList.toggle('dash-is-public',!isEditor);
+ if(!isEditor){
+  const h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  $('dashPublicGreeting').textContent=g+', welcome to GM2R';
+  renderPublicPerformance();
+  return;
+ }
+
+ const mon=$('dashHomeMonth').value||currentMonth(),s=stats(mon),monthly=kpi().months?.[mon]||{},rows=Object.values(monthly),hasRaw=rows.some(r=>r.B!=null&&r.B!==''),hasFiltered=rows.some(r=>r.G!=null&&r.G!==''),hasSpend=rows.some(r=>r.F!=null&&r.F!==''),hasGross=rows.some(r=>r.C!=null&&r.C!==''),hasFilteredGross=rows.some(r=>r.H!=null&&r.H!=='');
+ const total=k=>rows.reduce((n,r)=>n+(r[k]!=null&&r[k]!==''&&Number.isFinite(Number(r[k]))?Number(r[k]):0),0);
+ const hour=new Date().getHours(),hello=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
+ $('dashHomeGreeting').textContent=hello+', GM2R management';
+ $('execGrossMain').textContent=homeMoney(total('C'),hasGross);
+ $('execFilteredGross').textContent=homeMoney(total('H'),hasFilteredGross);
+ $('execAdSpend').textContent=homeMoney(total('F'),hasSpend);
+ const tiles=[['Raw orders',hasRaw?fmt(s.raw):'—'],['Filtered orders',hasFiltered?fmt(s.filtered):'—'],['Confirmed orders',s.hasConfirmed?fmt(s.confirmed):'—'],['Filtered ROAS',hasFilteredGross&&hasSpend&&s.spend>0?(s.gross/s.spend).toFixed(2)+'×':'—']];
+ $('dashHomeMetrics').innerHTML=tiles.map(([label,value])=>`<div class="exec-mini-metric"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join('');
+ $('execDailyChart').innerHTML=homeChart(mon);
+ const groups=[['Marketing','Filtered orders / raw orders',hasRaw&&hasFiltered?s.marketingRate:null],['Order Processing','Calls attempted / records to call',s.hasCallBase&&s.records>0?s.callRate:null],['Creative','Videos / scheduled monthly target',rows.some(r=>r.V!=null)?s.creativeRate:null],['Warehouse','Daily packed / waybill target',s.hasWaybillTarget&&s.target>0?s.warehouseRate:null]];
+ $('dashHomeDepartments').innerHTML=groups.map(([name,detail,rate])=>`<div class="exec-dept-row"><div class="exec-dept-copy"><strong>${esc(name)}</strong><small>${esc(detail)}</small></div><div class="exec-dept-progress"><span style="width:${cap(rate)}%"></span></div><b>${rate===null?'—':percent(rate)}</b></div>`).join('');
+ $('execRecentActivity').innerHTML=homeRecentRequests(mon);
+}
+$('dashHomeMonth').value=currentMonth();$('dashHomeMonth').onchange=renderDashboard;window.gm2rRenderDashboard=renderDashboard;
+function donut(n,color='#2563eb'){return `<div class="dash-donut" style="--percent:${cap(n)};--donut-color:${color}"><strong>${n===null?'—':percent(cap(n))}</strong></div>`}
+function metric(label,value,note){return `<div class="dash-metric"><small>${esc(label)}</small><b>${esc(value)}</b><p>${esc(note)}</p></div>`}
+function avatar(p){return `<div class="dash-avatar">${p.photo?.startsWith('data:image/')?`<img src="${p.photo}" alt="">`:esc((p.name||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase())}</div>`}
+function activities(id,month){return Object.entries(data.logs).filter(([date,items])=>date.startsWith(month)&&items?.[id]).map(([date,items])=>({date,...items[id]}));}
+function totalsFor(id,month){const a=activities(id,month);const sum=k=>a.reduce((n,r)=>n+(Number(r[k])||0),0);return {records:a.length,assigned:sum('assigned'),attempts:sum('attempts'),confirmed:sum('confirmed')}}
+function agentCard(p,month){const t=totalsFor(p.id,month),rate=t.records?(p.team==='order'?ratio(t.attempts,t.assigned):ratio(t.confirmed,t.attempts)):null,secondary=t.records&&p.team==='order'?ratio(t.confirmed,t.assigned):null;
+return `<article class="dash-agent"><div class="dash-agent-top">${avatar(p)}<div><h4>${esc(p.name)}</h4><small>${esc(p.position||'Employee')}</small></div></div><div class="dash-agent-performance"><div class="dash-agent-gauge">${donut(rate,p.team==='delivery'?'#14a78a':'#2563eb')}<div><small>${rate===null?'No recorded calls':p.team==='order'?'Individual calling rate':'Successful delivery contact rate'}</small><strong>${rate===null?'—':percent(rate)}</strong></div></div><p>${t.records?(p.team==='delivery'?'Successful contacts / delivery calls attempted':'Calls attempted / records to call'):'No agent activity recorded for this month'}</p><small>${t.records?`Calls ${fmt(t.attempts)} · ${p.team==='order'?'Confirmed':'Contacted'} ${fmt(t.confirmed)}`:'Awaiting daily entries'}</small>${secondary!==null?`<p>Assigned-order confirmation: <b>${percent(secondary)}</b></p>`:''}</div><button type="button" data-edit-profile="${esc(p.id)}">Edit photo & name</button></article>`}
+function renderCSR(){const month=$('csrMonth').value||currentMonth(),s=stats(month);$('csrTeamMetrics').innerHTML=metric('Order Processing Call Rate',s.hasCallBase?percent(s.callRate):'—','MIN(Calls Attempted ÷ Records to Call, 100%)')+metric('Order Confirmation Rate',s.hasConfirmed?percent(s.confirmationRate):'—','Confirmed ÷ Raw Orders')+metric('Order Calls Attempted',fmt(s.attempts),'From main daily KPI')+metric('Delivery Processing RTS Rate',s.rtsBase>0?percent(s.rtsRate):'—','RTS ÷ (Delivered + RTS), from KPI');
+$('csrTeamCards').innerHTML=[{id:'order',title:'Order Processing',members:'3 agents',calls:s.attempts,records:s.records,rate:s.hasCallBase?s.callRate:null,secondary:s.hasConfirmed?s.confirmationRate:null,secondaryName:'Confirmation Rate',color:'#168f6d'},{id:'delivery',title:'Delivery Processing',members:'1 agent',calls:s.delivery,records:null,rate:s.rtsBase>0?s.rtsRate:null,secondary:s.hasConfirmed?s.deliverySuccessRate:null,secondaryName:'Delivered vs Confirmed',color:'#197d70'}].map(t=>{
+const photo=data.teamPhotos?.[t.id]||'',picture=photo.startsWith('data:image/')?`<img class="csr-team-photo" src="${photo}" alt="${t.title} team photo">`:`<div class="csr-team-photo-placeholder">TEAM PHOTO</div>`;
+return `<article class="dash-team-card"><div>${picture}<button type="button" class="csr-photo-edit" data-csr-team-photo="${t.id}">Edit team photo</button></div><div><h3>${t.title}</h3><p>${t.members} · KPI-linked monthly results</p></div><div class="csr-team-donut-row">${donut(t.rate,t.color)}<div><p class="csr-gauge-caption">${t.id==='delivery'?'RTS RATE':'CALLING RATE'}</p><p>${t.id==='delivery'?'RTS Count ÷ (Delivered + RTS)':'Calls Attempted ÷ Records to Call'}</p><p class="csr-performance-note">${t.rate===null?(t.id==='delivery'?'Awaiting delivery outcomes in the daily KPI':'Awaiting Records to Call in the daily KPI'):'Automatically calculated from the daily KPI, without duplicate entry'}</p></div></div><div class="csr-team-kpis"><span>${t.id==='delivery'?'Delivered Count':'Records to Call'}<b>${t.id==='delivery'?(s.hasConfirmed?fmt(s.delivered):'—'):(t.records?fmt(t.records):'—')}</b></span><span>Calls Attempted<b>${t.id==='order'?(s.hasOrderCalls?fmt(t.calls):'—'):(s.hasDeliveryCalls?fmt(t.calls):'—')}</b></span><span>${t.secondaryName}<b>${t.secondary===null?'—':percent(t.secondary)}</b></span></div></article>`}).join('');
+$('csrAgentCards').innerHTML=AGENTS.map(id=>{const p=person(id),label=p.team==='delivery'?'Delivery Processing':'Order Processing';return `<article class="dash-agent"><div class="dash-agent-top">${avatar(p)}<div><h4>${esc(p.name)}</h4><small>${esc(p.position||label)}</small></div></div><div class="dash-agent-performance"><p><b>${label}</b> · Team KPI linked automatically</p><small>${p.team==='delivery'?'Delivery Calls Attempted / Delivered Count / RTS Count / RTS %':'Records to Call / Calls Attempted / Confirmation'} · See team performance above.</small><p class="dash-privacy-note">Individual results are not inferred from team totals.</p></div><button type="button" data-edit-profile="${esc(p.id)}">Edit photo & name</button></article>`}).join('');
+$('csrActivityAgent').innerHTML=AGENTS.map(id=>`<option value="${esc(id)}">${esc(person(id).name)} · ${person(id).team==='order'?'Order Processing':'Delivery Processing'}</option>`).join('');
+renderHistory(month);setActivityLabels();}
+function setActivityLabels(){const p=person($('csrActivityAgent').value);const delivery=p?.team==='delivery';$('csrAssignedWrap').hidden=delivery;$('csrSuccessWrap').firstChild.textContent=delivery?'Successful contacts':'Confirmed orders';}
+function renderHistory(month){const all=AGENTS.flatMap(id=>activities(id,month).map(a=>({...a,id,name:person(id)?.name||id}))).sort((a,b)=>b.date.localeCompare(a.date));$('csrActivityHistory').innerHTML=all.length?'<table><thead><tr><th>Date</th><th>Agent</th><th>Assigned</th><th>Calls</th><th>Confirmed / contacted</th><th>Action</th></tr></thead><tbody>'+all.map(a=>`<tr><td>${esc(a.date)}</td><td>${esc(a.name)}</td><td>${fmt(a.assigned)}</td><td>${fmt(a.attempts)}</td><td>${fmt(a.confirmed)}</td><td><button type="button" data-remove-log="${esc(a.date)}|${esc(a.id)}">Delete</button></td></tr>`).join('')+'</tbody></table>':'<p>No daily agent activity recorded yet for this month.</p>'}
+function deptValue(dept,stat){switch(dept){case 'Marketing':return {title:'Filtered-order retention',value:stat.marketingRate,detail:`${fmt(stat.filtered)} filtered / ${fmt(stat.raw)} raw orders`};case 'Encoding':return {title:'Waybill release coverage',value:stat.confirmed>0&&stat.hasConfirmed&&stat.hasWaybillTarget?ratio(stat.target,stat.confirmed):null,detail:`${fmt(stat.target)} waybill target / ${fmt(stat.confirmed)} confirmed orders`};case 'Customer Service':return {title:'Order processing call rate',value:stat.callRate,detail:'Calls attempted / assigned records'};case 'Creatives':return {title:'Video target progress',value:stat.creativeRate,detail:'Videos / 30 per recorded date'};case 'Warehouse':return {title:'Packing target achieved',value:stat.warehouseRate,detail:`${fmt(stat.packed)} packed / ${fmt(stat.target)} target`};case 'Logistics':return {title:'Delivery completion benchmark',value:stat.deliverySuccessRate,detail:'Confirmed orders less RTS / confirmed orders'};default:return {title:'KPI benchmark unavailable',value:null,detail:'No separate department KPI is recorded for this department'};}}
+function renderStaff(){
+ const month=$('staffMonth').value||currentMonth(),filter=$('staffDept').value,stat=stats(month);
+ const people=directoryPeople().filter(p=>!filter||p.dept===filter).sort((a,b)=>{
+  const deptOrder=DEPTS.indexOf(a.dept)-DEPTS.indexOf(b.dept);if(deptOrder)return deptOrder;
+  const rank=p=>/CEO|CHIEF EXECUTIVE/i.test(p.position||'')?0:/HEAD|DIRECTOR|MANAGER|SUPERVISOR|LEAD/i.test(p.position||'')?1:/SENIOR/i.test(p.position||'')?2:3;
+  return rank(a)-rank(b)||(a.position||'').localeCompare(b.position||'')||(a.name||'').localeCompare(b.name||'');
+ });
+ $('staffCount').textContent=`${people.length} employees`;
+ const depts=filter?[filter]:DEPTS.filter(d=>people.some(p=>p.dept===d));
+ // Each departmental graph belongs next to the profiles it describes.
+ // Do not display a second, disconnected row of department pie charts.
+ $('staffDepartmentSummary').innerHTML='';
+ $('staffDepartmentSummary').hidden=true;
+ $('staffDirectory').innerHTML=depts.map(d=>{
+  const members=people.filter(p=>p.dept===d),b=deptValue(d,stat);
+  const measured=stat.hasKpi&&b.value!==null&&Number.isFinite(b.value);
+  const graphValue=measured?b.value:null;
+  const graph=`<div class="staff-dept-chart" aria-label="${esc(d)} department KPI chart"><div class="staff-graph-caption">DEPARTMENT KPI OVERVIEW</div><div class="staff-ring-container">${donut(graphValue,d==='Customer Service'?'#13927c':'#2868c9')}</div><div class="staff-measure">${esc(b.title)}</div><div class="staff-result">${graphValue===null?'Not measured':percent(b.value)}</div><p>${esc(b.detail)}</p><small>Team-wide performance, not individual employee scores.</small></div>`;
+  const profiles=members.length?members.map(p=>`<article class="dash-agent staff-person-card"><div class="dash-agent-top">${avatar(p)}<div><h4>${esc(p.name)}</h4><small>${esc(p.position||'Employee')}</small></div></div><div class="dash-agent-performance"><small>${esc(d)} · ${esc(p.position||'Employee')}</small></div><button type="button" data-edit-profile="${esc(p.id)}">Edit photo & name</button></article>`).join(''):'<div class="staff-no-people">No employees in this department yet. Use Add employee to create a profile.</div>';
+  return `<section class="dash-staff-dept staff-combined-dept"><div class="staff-dept-header"><h3>${esc(d)}</h3><span>${members.length} ${members.length===1?'employee':'employees'}</span></div><div class="staff-dept-body">${graph}<div class="staff-people-area"><h4>TEAM MEMBERS</h4><div class="dash-staff-members">${profiles}</div></div></div></section>`;
+ }).join('');
+}
+let editId='';function openEditor(id){if(!editing())return alert('Editor authentication required.');const p=person(id),fresh=!p;editId=id||'';$('dashProfileTitle').textContent=fresh?'Add employee':'Edit employee profile';$('dashProfileId').value=id||'';$('dashProfileName').value=p?.name||'';$('dashProfileDept').value=p?.dept||'Marketing';$('dashProfileDept').disabled=p?.team==='order'||p?.team==='delivery';$('dashProfilePosition').value=p?.position||'';$('dashProfilePhoto').value='';$('dashProfileModal').hidden=false;$('dashProfileName').focus()}
+function photoData(file){return new Promise((resolve,reject)=>{if(!file)return resolve('');if(file.size>5e6)return reject(Error('Please select a photo below 5MB.'));const reader=new FileReader();reader.onerror=()=>reject(Error('Unable to load photo'));reader.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),size=128;c.width=size;c.height=size;const ctx=c.getContext('2d');const span=Math.min(img.width,img.height);ctx.drawImage(img,(img.width-span)/2,(img.height-span)/2,span,span,0,0,size,size);resolve(c.toDataURL('image/jpeg',.68))};img.onerror=()=>reject(Error('Invalid image file'));img.src=reader.result};reader.readAsDataURL(file)})}
+let csrPhotoTeam='';
+$('csrTeamCards').addEventListener('click',e=>{const b=e.target.closest('[data-csr-team-photo]');if(!b)return;if(!editing())return alert('Authorized editor access is required to change team photos.');csrPhotoTeam=b.dataset.csrTeamPhoto;$('csrTeamPhotoFile').click()});
+$('csrTeamPhotoFile').addEventListener('change',async e=>{const file=e.target.files?.[0],team=csrPhotoTeam;if(!file||!['order','delivery'].includes(team))return;try{const photo=await photoData(file);if(!editing())return alert('Editor session is not unlocked.');data.teamPhotos[team]=photo;save();renderCSR()}catch(err){alert(err.message)}finally{e.target.value=''}});
+$('dashProfileCancel').onclick=()=>{$('dashProfileModal').hidden=true};$('dashProfileModal').addEventListener('click',e=>{if(e.target===$('dashProfileModal'))$('dashProfileModal').hidden=true});
+$('dashProfileForm').onsubmit=async e=>{e.preventDefault();if(!editing())return;const p=person(editId),file=$('dashProfilePhoto').files?.[0];try{const photo=await photoData(file);const values={name:$('dashProfileName').value.trim(),dept:p?.team==='order'||p?.team==='delivery'?'Customer Service':$('dashProfileDept').value,position:$('dashProfilePosition').value.trim()};if(!values.name)throw Error('Employee name is required.');if(p?.attendanceId){const a=existingAttendance(),e=a.employees?.find(x=>x.id===p.attendanceId);if(!e)throw Error('Attendance employee not found');e.name=values.name;e.position=values.position;e.dept=values.dept==='Customer Service'?'CSR':values.dept==='Creatives'?'Creative':values.dept;if(photo)e.photo=photo;localStorage.setItem('gm2r-attendance-v1',JSON.stringify(a))}else if(p){Object.assign(p,values);if(photo)p.photo=photo;save()}else{data.people.push({id:'employee-'+Date.now(),team:'general',photo,...values});save()}$('dashProfileModal').hidden=true;renderCSR();renderStaff()}catch(err){alert(err.message)}};
+$('csrActivityForm').onsubmit=e=>{e.preventDefault();if(!editing())return alert('Editor access required');const date=$('csrActivityDate').value,id=$('csrActivityAgent').value,p=person(id);if(!date||!p)return;const assigned=Number($('csrAssigned').value)||0,attempts=Number($('csrAttempts').value)||0,confirmed=Number($('csrConfirmed').value)||0;if([assigned,attempts,confirmed].some(x=>x<0||!Number.isInteger(x)))return alert('Enter nonnegative whole-number counts.');if(confirmed>attempts)return alert('Confirmed/contacted cannot exceed attempted calls.');if(p.team==='order'&&confirmed>assigned&&assigned>0)return alert('Confirmed orders cannot exceed assigned orders.');data.logs[date]??={};data.logs[date][id]={assigned:p.team==='delivery'?0:assigned,attempts,confirmed};save();renderCSR()};
+$('csrActivityAgent').onchange=setActivityLabels;
+$('csrMonth').onchange=renderCSR;$('staffMonth').onchange=renderStaff;$('staffDept').onchange=renderStaff;
+$('staffAdd').onclick=()=>openEditor('');
+document.addEventListener('click',e=>{const edit=e.target.closest('[data-edit-profile]');if(edit)openEditor(edit.dataset.editProfile);const remove=e.target.closest('[data-remove-log]');if(remove&&editing()){const [date,id]=remove.dataset.removeLog.split('|');if(confirm('Delete this daily agent activity record?')){delete data.logs[date]?.[id];save();renderCSR()}}});
+const now=currentMonth();$('csrMonth').value=now;$('staffMonth').value=now;$('csrActivityDate').value=new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0')+'-'+String(new Date().getDate()).padStart(2,'0');
+window.gm2rRenderCSR=renderCSR;window.gm2rRenderStaff=renderStaff;
+})();
 </script>
 </body></html>
