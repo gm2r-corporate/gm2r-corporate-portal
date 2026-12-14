@@ -1144,6 +1144,14 @@ body:not(.gm2r-editor-active) [data-main-tab="profile"] { display:none!important
 }
 #missionPage .home-hero .gm2r-identity-action-row > #homeEditToggle[hidden] {display:none!important}
 
+
+/* Authorized-editor-only profile edit control: stronger than the centered-button display rules. */
+body:not(.gm2r-editor-active) #missionPage .home-hero .gm2r-identity-action-row > #homeEditToggle,
+body:not(.gm2r-editor-active) #profilePage #profileEditToggle,
+#missionPage .home-hero .gm2r-identity-action-row > #homeEditToggle[hidden],
+#profilePage #profileEditToggle[hidden] { display:none!important; }
+body.gm2r-editor-active #missionPage .home-hero .gm2r-identity-action-row > #homeEditToggle:not([hidden]) { display:inline-flex!important; }
+
 </style>
 </head>
 <body class="gm2r-locked"><div id="gm2rCloudGate" hidden role="dialog" aria-modal="true" aria-label="GM2R editor authentication">
@@ -1243,7 +1251,7 @@ body:not(.gm2r-editor-active) [data-main-tab="profile"] { display:none!important
   <h2 id="gm2rMissionCompanyName">GM2R DIGITAL SOLUTION CORPORATION</h2>
   <div class="home-proposed">PROPOSED MISSION, VISION & CORE VALUES · EDITABLE</div>
   <p id="homeTagline" class="home-tagline"></p>
-  <div class="home-hero-buttons gm2r-identity-action-row"><button type="button" class="home-cta" id="homeEditToggle">✎ Edit Company Profile</button></div>
+  <div class="home-hero-buttons gm2r-identity-action-row"><button type="button" class="home-cta dash-editor-only" id="homeEditToggle" hidden>✎ Edit Company Profile</button></div>
  </div>
  
  <div class="home-section-hd"><div><h3>Our Mission & Vision</h3><p>Current proposed statements, customizable by authorized administrators.</p></div></div>
