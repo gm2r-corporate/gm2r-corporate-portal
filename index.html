@@ -1271,6 +1271,47 @@ body > .mainnav .dash-logo { background:#2869cd !important; }
  #dashPublicOverview .pub-welcome .gm2r-greeting-copy h2{font-size:22px!important}
 }
 
+
+/* Two-column executive dashboard: sales snapshot + Raw/Filtered comparison. */
+#dashPublicOverview.dash-reference .pub-top-grid{
+ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch;
+ gap:17px; width:100%;
+}
+#dashPublicOverview.dash-reference .pub-top-grid > .exec-panel{min-width:0;min-height:0}
+#dashPublicOverview.dash-reference .pub-main-card,
+#dashPublicOverview.dash-reference .pub-graph-card{display:flex;flex-direction:column;justify-content:flex-start}
+#dashPublicOverview.dash-reference .pub-main-card .pub-sales-grid{width:100%;margin-top:6px}
+#dashPublicOverview.dash-reference .pub-graph-card .pub-compare-list{width:100%;margin-top:6px}
+#dashPublicOverview.dash-reference .pub-main-card .pub-kpi-note{margin-top:14px}
+/* Subtle pastel performance banding: same raw/filtered CPP/ROAS thresholds as KPI table. */
+#dashPublicOverview .pub-stat.pastel-cyan{background:#e5f5f8!important;border-color:#c8e9f0!important}
+#dashPublicOverview .pub-stat.pastel-green{background:#e8f4ec!important;border-color:#cfebd8!important}
+#dashPublicOverview .pub-stat.pastel-yellow{background:#fff8e6!important;border-color:#f3e9c4!important}
+#dashPublicOverview .pub-stat.pastel-orange{background:#fff0e5!important;border-color:#f1dbc8!important}
+#dashPublicOverview .pub-stat.pastel-red{background:#fcebec!important;border-color:#f0d4d8!important}
+#dashPublicOverview .pub-stat.pastel-cyan b{color:#166476!important}
+#dashPublicOverview .pub-stat.pastel-green b{color:#216647!important}
+#dashPublicOverview .pub-stat.pastel-yellow b{color:#82621b!important}
+#dashPublicOverview .pub-stat.pastel-orange b{color:#995723!important}
+#dashPublicOverview .pub-stat.pastel-red b{color:#9f3543!important}
+@media(max-width:930px){
+ #dashPublicOverview.dash-reference .pub-top-grid{grid-template-columns:minmax(0,1fr)}
+ #dashPublicOverview.dash-reference .pub-top-grid > .pub-graph-card{grid-column:1!important}
+}
+
+
+/* Restore requested dashboard bottom row, below the Sales and Comparison panels. */
+#dashPublicOverview.dash-reference .gm2r-restored-bottom{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr)!important;gap:17px!important;align-items:stretch!important;margin-top:0}
+#dashPublicOverview.dash-reference .gm2r-restored-bottom>.exec-panel{display:flex!important;flex-direction:column;justify-content:flex-start;align-items:stretch;min-width:0;gap:8px;padding:20px 22px}
+#dashPublicOverview .gm2r-restored-bottom .pub-summary-rows{margin:9px 0 13px!important;display:grid;gap:12px}
+#dashPublicOverview .gm2r-restored-bottom .pub-summary-row{grid-template-columns:minmax(100px,125px) minmax(0,1fr) 52px;gap:12px;align-items:center}
+#dashPublicOverview .gm2r-restored-bottom .pub-summary-head{margin:0 auto 3px;max-width:500px;color:#8493a2;text-align:center;font-size:11px}
+#dashPublicOverview .gm2r-restored-bottom .pub-outline-btn{align-self:center;margin-top:auto}
+#dashPublicOverview .gm2r-restored-bottom .pub-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:13px}
+#dashPublicOverview .gm2r-restored-bottom .pub-links button{min-height:112px}
+@media(max-width:1080px){#dashPublicOverview.dash-reference .gm2r-restored-bottom{grid-template-columns:1fr!important}}
+@media(max-width:600px){#dashPublicOverview .gm2r-restored-bottom .pub-links{grid-template-columns:repeat(2,minmax(0,1fr))}#dashPublicOverview .gm2r-restored-bottom .pub-summary-row{grid-template-columns:100px minmax(0,1fr) 45px}}
+
 </style>
 </head>
 <body class="gm2r-locked"><div id="gm2rCloudGate" hidden role="dialog" aria-modal="true" aria-label="GM2R editor authentication">
@@ -1327,14 +1368,28 @@ body > .mainnav .dash-logo { background:#2869cd !important; }
   </header>
   <div class="pub-top-grid">
     <article class="exec-panel pub-main-card"><div class="exec-card-label">MONTHLY SALES SNAPSHOT</div><h3>Filtered Sales &amp; Advertising</h3><div id="pubSalesGrid" class="pub-sales-grid"></div><div class="pub-kpi-note">Secured Gross = Filtered Gross − Ad Spend; this is not net profit. Missing filtered data is displayed as —.</div></article>
-    <article class="exec-panel pub-csr-card"><div class="exec-card-label">CUSTOMER SERVICE</div><h3>Order Processing</h3><div id="pubCallDonut" class="pub-csr-donut"></div><div class="pub-submetric" id="pubCallText">Call rate · Not measured</div><div id="pubConfirmation" class="pub-csr-confirm">Confirmation rate —</div><button type="button" class="pub-outline-btn" data-main-tab="csr">View Team Performance</button></article>
     <article class="exec-panel pub-graph-card"><div class="exec-card-label">RAW VS FILTERED COMPARISON</div><h3>Orders, CPP &amp; ROAS</h3><div id="pubCompareList" class="pub-compare-list"></div></article>
   </div>
-  <div class="pub-bottom-grid">
-    <article class="exec-panel pub-trends-card"><div class="exec-card-label">DEPARTMENT PERFORMANCE</div><h3>Department Progress</h3><div class="pub-summary-head">One clear benchmark summary per department to avoid repeated dashboard sections.</div><div id="pubDepartmentRows" class="pub-summary-rows"></div><button type="button" class="pub-outline-btn" data-main-tab="staff">Explore All Departments</button></article>
-    <article class="exec-panel pub-links-card"><div class="exec-card-label">EMPLOYEE RESOURCES</div><h3>Workspace Shortcuts</h3><div class="pub-links"><button type="button" data-main-tab="calendar"><span>▦</span><strong>Monthly Calendar</strong><small>Staff schedules</small></button><button type="button" data-main-tab="attendance"><span>◷</span><strong>Attendance Leaderboard</strong><small>Attendance recognition</small></button><button type="button" data-main-tab="companychart"><span>◇</span><strong>Company Chart</strong><small>Teams &amp; leadership</small></button><button type="button" data-main-tab="mission"><span>◈</span><strong>Mission &amp; Vision</strong><small>Company direction</small></button></div></article>
+  <div class="pub-bottom-grid gm2r-restored-bottom">
+    <article class="exec-panel pub-trends-card">
+      <div class="exec-card-label">DEPARTMENT PERFORMANCE</div>
+      <h3>Department Progress</h3>
+      <p class="pub-summary-head">Monthly performance against each department’s KPI benchmarks.</p>
+      <div id="pubDepartmentRows" class="pub-summary-rows" aria-live="polite"></div>
+      <button type="button" class="pub-outline-btn" data-main-tab="staff">Explore All Departments</button>
+    </article>
+    <article class="exec-panel pub-links-card">
+      <div class="exec-card-label">EMPLOYEE RESOURCES</div>
+      <h3>Workspace Shortcuts</h3>
+      <div class="pub-links">
+        <button type="button" data-main-tab="calendar"><span>▦</span><strong>Monthly Calendar</strong><small>Staff schedules</small></button>
+        <button type="button" data-main-tab="attendance"><span>◷</span><strong>Attendance Leaderboard</strong><small>Attendance recognition</small></button>
+        <button type="button" data-main-tab="companychart"><span>◇</span><strong>Company Chart</strong><small>Teams &amp; leadership</small></button>
+        <button type="button" data-main-tab="mission"><span>◈</span><strong>Mission &amp; Vision</strong><small>Company direction</small></button>
+      </div>
+    </article>
   </div>
-  <p class="pub-caption">Public dashboard view only. Leave requests, KPI editing, and financial management tools remain restricted to authorized editors.</p>
+  <p class="pub-caption">Public dashboard overview. Editing KPI records and filing leave requests require an authorized editor account.</p>
 </section>
  <div class="exec-welcome"><div><div class="exec-overline">GM2R / EXECUTIVE OVERVIEW</div><h2 id="dashHomeGreeting">Good morning, management</h2><p>Business performance, department progress, and staff activity at a glance.</p></div><label>Reporting month<input type="month" id="dashHomeMonth"></label></div>
  <div class="exec-top-grid">
@@ -2475,9 +2530,60 @@ function build(mm){
  const best=least.filter(e=>e.absent===min).slice(0,3),concern=most.filter(e=>e.absent===max).slice(0,3);
  const perfect=ranked.filter(e=>e.absent===0).length,totalAbs=ranked.reduce((n,e)=>n+e.absent,0);
  const approved=countState('approved'),pending=countState('pending'),rejected=countState('rejected');
+ const types=[['Leave','leave'],['Work From Home','wfh'],['Half Day','half'],['Undertime','undertime']];
+ const requestBreakdown=types.map(([label,type])=>{
+  const matching=monthApps.filter(a=>String(a.type||'').toLowerCase()===type);
+  const byState=state=>matching.filter(a=>String(a.status||'').toLowerCase()===state).length;
+  return '<tr><th>'+escapeHTML(label)+'</th><td>'+number(matching.length)+'</td><td>'+number(byState('approved'))+'</td><td>'+number(byState('pending'))+'</td><td>'+number(byState('rejected'))+'</td></tr>';
+ }).join('');
+
  const prep=getPrepared();
- const deptChart=[['MARKETING',data.monthly?.K,'#267ba8'],['CUSTOMER SERVICE',data.monthly?.U,'#15967c'],['CREATIVES',data.monthly?.X,'#7957a8'],['WAREHOUSE',data.monthly?.WC,'#758294']];
- const barHTML=deptChart.map(([label,rating,color])=>'<div class="dept-row"><div class="dept-name" style="border-left:4px solid '+color+'">'+label+'</div><div class="dept-rating" style="color:'+color+'">'+escapeHTML(clean(rating)||'INCOMPLETE DATA')+'</div></div>').join('');
+ // Progress values match the monthly department charts. Show a dash rather than
+ // assigning a low score when records needed for a KPI are missing.
+ const rawKpi=read('gm2r-kpi-v2')||{};
+ const monthRows=Object.entries(rawKpi.months?.[mm]||{}).filter(([date])=>date.startsWith(mm));
+ const logged=k=>monthRows.some(([,r])=>r[k]!==null&&r[k]!==undefined&&r[k]!=='');
+ const total=k=>monthRows.reduce((v,[,r])=>v+(r[k]!==''&&r[k]!=null&&Number.isFinite(Number(r[k]))?Number(r[k]):0),0);
+ const cfg={...data.settings};
+ const limit=(k,defaultValue)=>Number(cfg[k])>0?Number(cfg[k]):defaultValue;
+ const cap=v=>Number.isFinite(v)?Math.max(0,Math.min(100,v)):null;
+ const scoreMore=(v,t)=>Number.isFinite(v)&&t>0&&v>=0?cap(100*v/t):null;
+ const scoreLess=(v,t)=>Number.isFinite(v)&&v>0&&t>0?cap(100*t/v):null;
+ const avg=arr=>arr.every(Number.isFinite)?arr.reduce((a,b)=>a+b,0)/arr.length:null;
+ const presentRaw=monthRows.filter(([,r])=>r.B!==null&&r.B!==undefined&&r.B!==''&&Number.isFinite(Number(r.B))).length;
+ const rawOrders=total('B'),filteredOrders=total('G'),rawGrossKpi=total('C'),filteredGrossKpi=total('H'),adSpendKpi=total('F');
+ const maxCpp=limit('maxRawCPP',99.9);
+ const rawAcquisition=logged('B')?scoreMore(rawOrders,presentRaw*limit('goalOrders',500)):null;
+ const rawCpp=logged('F')&&logged('B')?scoreLess(ratio(adSpendKpi,rawOrders),maxCpp):null;
+ const rawReturn=logged('C')&&logged('F')?scoreMore(ratio(rawGrossKpi,adSpendKpi),limit('minRawROAS',2)):null;
+ const filteredRetained=logged('G')&&logged('B')?scoreMore(filteredOrders,rawOrders):null;
+ const filteredCpp=logged('G')&&logged('F')?scoreLess(ratio(adSpendKpi,filteredOrders),maxCpp):null;
+ const filteredReturn=logged('H')&&logged('F')?scoreMore(ratio(filteredGrossKpi,adSpendKpi),limit('minFilteredROAS',2)):null;
+ const rawScore=avg([rawAcquisition,rawCpp,rawReturn]);
+ const filteredScore=avg([filteredRetained,filteredCpp,filteredReturn]);
+ const marketingProgress=Number.isFinite(rawScore)&&Number.isFinite(filteredScore)?0.6*rawScore+0.4*filteredScore:null;
+ const creativeRecorded=monthRows.filter(([date,r])=>{
+  if(r.V==null||r.V===''||r.W==null||r.W===''||!Number.isFinite(Number(r.V))||!Number.isFinite(Number(r.W)))return false;
+  return !((new Date(date+'T12:00:00').getDay()===0||date==='2026-11-02')&&Number(r.V)===0&&Number(r.W)===0);
+ });
+ const creativeVideos=creativeRecorded.reduce((v,[,r])=>v+Number(r.V),0);
+ const creativePages=creativeRecorded.reduce((v,[,r])=>v+Number(r.W),0);
+ const videoProgress=creativeRecorded.length?scoreMore(creativeVideos,creativeRecorded.length*limit('videoGoal',30)):null;
+ const ldpProgress=creativeRecorded.length?scoreMore(creativePages,creativeRecorded.length*limit('lpGoal',4)):null;
+ const creativeProgress=avg([videoProgress,ldpProgress]);
+ const warehouseProgress=logged('WA')&&logged('WB')?scoreMore(total('WA'),total('WB')):null;
+ const callProgress=Number.isFinite(callingRate)?callingRate:null;
+ const deptChart=[
+  ['MARKETING',data.monthly?.K,'#267ba8',marketingProgress],
+  ['CUSTOMER SERVICE',data.monthly?.U,'#15967c',callProgress],
+  ['CREATIVES',data.monthly?.X,'#7957a8',creativeProgress],
+  ['WAREHOUSE',data.monthly?.WC,'#d18a50',warehouseProgress]
+ ];
+ const barHTML=deptChart.map(([label,rating,color,value])=>{
+   const progress=Number.isFinite(value)?percent(value):'—';
+   const width=Number.isFinite(value)?Math.max(0,Math.min(100,value)):0;
+   return '<div class="dept-row dept-progress-row"><div class="dept-name">'+escapeHTML(label)+'</div><div class="dept-progress-track"><span style="width:'+width.toFixed(1)+'%;background:'+color+'"></span></div><b class="dept-progress-value">'+progress+'</b><div class="dept-rating">'+escapeHTML(clean(rating)||'PENDING DATA')+'</div></div>';
+ }).join('');
  const person=(e)=>'<strong>'+escapeHTML(e.name)+'</strong><span>'+escapeHTML(e.dept)+' · '+number(e.absent)+' absence'+(e.absent===1?'':'s')+'</span>';
  const group=(arr,empty)=>arr.length?arr.map(person).join('<hr>'):'<small>'+empty+'</small>';
  const moneyNotes=Number.isFinite(filtRoas)?'Filtered ROAS reached <b>'+fixed(filtRoas)+'×</b> for the month. ':'Filtered ROAS is not yet available. ';
@@ -2486,49 +2592,46 @@ function build(mm){
  const attention=(/ACTION REQUIRED|NEEDS IMPROVEMENT|MONITORING REQUIRED|INCOMPLETE DATA|PENDING DATA/.test(status))?'The operational classification indicates items requiring management attention.':'Final department ratings indicate operational performance for the reporting period.';
  const ratingsToReview=deptChart.filter(([,rating])=>/NEEDS IMPROVEMENT|AT RISK|CRITICAL|POOR|QUOTA NOT MET|UNDERPERFORMING/i.test(String(rating||''))).map(([name])=>name);
  const missingRatings=deptChart.filter(([,rating])=>/PENDING|INCOMPLETE/i.test(String(rating||''))||!rating).map(([name])=>name);
- const assessmentOne='<strong>Overall status:</strong> '+escapeHTML(status)+'. The monthly operation status is weighted from daily operational classifications, excluding pending days; monitoring days carry 75% weight, while action-required days affect the critical-rate threshold. '+number(dailyCount)+' of the month’s reporting dates contain recorded KPI inputs. '+(missingRatings.length?'Incomplete or pending department results: <strong>'+missingRatings.map(escapeHTML).join(', ')+'</strong>. ':'');
- const assessmentTwo='<strong>Marketing and sales efficiency:</strong> Recorded raw gross was <strong>'+money(gross)+'</strong> and filtered gross was <strong>'+money(filteredGross)+'</strong>, against <strong>'+money(spend)+'</strong> advertising spend. Filtered ROAS is <strong>'+fixed(filtRoas)+'×</strong> (filtered gross divided by ad spend), while filtered CPP is <strong>'+money(filtCpp)+'</strong> (ad spend per filtered order). '+(!Number.isFinite(filtRoas)||!Number.isFinite(filtCpp)?'Missing inputs prevent some efficiency metrics from being calculated. ':'');
- // Reporting policy: no hidden or assumed target, no claims of individual employee output
- // from department-wide KPI totals, and no causal claim without delivery-contact outcomes.
+ const assessmentOne='<strong>Monthly result:</strong> '+escapeHTML(status)+'. '+number(dailyCount)+' days had recorded KPI activity.'+(missingRatings.length?' Some department ratings are still pending: <strong>'+missingRatings.map(escapeHTML).join(', ')+'</strong>.':'');
+ const assessmentTwo='<strong>Sales and advertising:</strong> Raw gross reached <strong>'+money(gross)+'</strong>, filtered gross was <strong>'+money(filteredGross)+'</strong>, and advertising spend was <strong>'+money(spend)+'</strong>. Filtered ROAS was <strong>'+fixed(filtRoas)+'×</strong>; filtered CPP was <strong>'+money(filtCpp)+'</strong>.';
  const orderCallNarrative=orderCallDataAvailable
-  ?'On <strong>'+number(monthlyOrderCallDates)+'</strong> day(s) where both assigned Records to Call and Calls Attempted are recorded, '+number(pairedOrderCalls)+' attempted calls were logged against '+number(pairedOrderRecords)+' records, giving a capped calling rate of <strong>'+percent(callingRate)+'</strong>. '+(callingRate>=90?'The recorded calling coverage is high relative to the assigned records. ':callingRate>=75?'The calling coverage is below 90% of the assigned records; review the remaining records and shift coverage. ':'The recorded calling coverage is under 75%; review whether all assigned records were called and whether inputs are complete. ')
-   +'A formal GOOD / BELOW TARGET judgment requires an approved calling-rate target; no such threshold is assumed here.'
-  :'Order Processing calling rate is <strong>not measured</strong>: Records to Call and Calls Attempted must both be saved for the same dates. No calling-grade conclusion can be drawn.';
- const orderOutcomeNarrative=Number.isFinite(confirmed)&&Number.isFinite(raw)&&raw>0
-  ?'Across available order records, <strong>'+number(confirmed)+'</strong> confirmations were recorded from <strong>'+number(raw)+'</strong> raw orders, giving a confirmation rate of <strong>'+percent(ocr)+'</strong>. This is a department-level outcome, not an individual agent score.'
-  :'Confirmation rate is not measurable because the necessary raw-order or confirmed-order entries are missing.';
+  ?'The team made <strong>'+number(pairedOrderCalls)+'</strong> attempted calls from <strong>'+number(pairedOrderRecords)+'</strong> records, with a calling rate of <strong>'+percent(callingRate)+'</strong>.'
+  :'Order Processing calling rate was <strong>not available</strong> for this month.';
+ const orderOutcomeNarrative=Number.isFinite(ocr)
+  ?'The team confirmed <strong>'+number(confirmed)+'</strong> orders, with a confirmation rate of <strong>'+percent(ocr)+'</strong>.'
+  :'Confirmation rate was <strong>not available</strong> for this month.';
  const deliveryNarrative=Number.isFinite(deliveryCalls)
-  ?'Delivery Processing logged <strong>'+number(deliveryCalls)+'</strong> attempted delivery calls across <strong>'+number(monthlyDeliveryCallDates)+'</strong> recorded day(s). '
-  :'Delivery Calls Attempted are <strong>not recorded</strong> for the month. ';
+  ?'Delivery Processing logged <strong>'+number(deliveryCalls)+'</strong> attempted calls. '
+  :'Delivery call records were not available. ';
  const rtsNarrative=Number.isFinite(rts)
-  ?'The reported RTS rate is <strong>'+percent(rts)+'</strong> ('+number(returned)+' RTS from '+number(confirmed)+' confirmed orders; '+number(rtsObservedDays)+' day(s) have the required RTS and confirmed counts). '
-  :'The RTS rate is not measurable without recorded RTS and confirmed-order counts. ';
+  ?'The RTS rate was <strong>'+percent(rts)+'</strong> ('+number(returned)+' returned orders). '
+  :'The RTS rate was not available. ';
  const sameDayNarrative=Number.isFinite(pairedRtsRate)
-  ?'On '+number(deliveryPairs.length)+' day(s) with Delivery Calls, RTS and Confirmed Orders recorded together, calls totaled '+number(pairedDeliveryCalls)+' and the combined RTS rate was '+percent(pairedRtsRate)+'. This is an observational comparison only.'
-  :'There are not enough same-date delivery-call and RTS inputs for a matched monthly comparison.';
- const csrManagementNote='Higher delivery calling activity may support customer coordination, but the current KPI records do not show whether each customer was contacted before delivery, whether the call was answered, or whether that contact prevented RTS. Therefore the report <strong>cannot conclude that higher calling caused lower RTS</strong>. Review delivery-call logs, timestamps and outcomes before drawing a causal conclusion.';
- const hrNote='These KPIs measure department outcomes and the completeness of reported activity. They are <strong>not a verified individual employee performance assessment</strong>. Personnel decisions should also consider assigned workloads, data accuracy, role expectations, attendance context, documented coaching and a fair opportunity to respond.';
- const assessmentThree='<strong>Order processing and priorities:</strong> Customer Service confirmed <strong>'+number(confirmed)+'</strong> orders from <strong>'+number(raw)+'</strong> raw orders (OCR <strong>'+percent(ocr)+'</strong>). <strong>'+number(returned)+'</strong> confirmed orders were recorded RTS (rate <strong>'+percent(rts)+'</strong>), leaving <strong>'+number(delivered)+'</strong> calculated delivered orders. '+(ratingsToReview.length?'Management follow-up is required for <strong>'+ratingsToReview.map(escapeHTML).join(', ')+'</strong> based on their monthly department ratings.':'Review daily automatic remarks for cancellation, RTS, order volume, quotas, and other operational risks; these may require attention even when monthly department ratings are satisfactory.');
+  ?'Across '+number(deliveryPairs.length)+' days with both types of records, the RTS rate was <strong>'+percent(pairedRtsRate)+'</strong>.'
+  :'There is no complete same-day comparison of delivery calls and RTS.';
+ const csrManagementNote='The report shows calling activity and RTS results, but does not establish that more delivery calls caused fewer returns.';
+ const hrNote='These are department-wide results, not individual employee ratings. Any employee review should use verified individual assignments, attendance context and documented performance.';
+ const assessmentThree='<strong>Order results:</strong> '+number(confirmed)+' orders were confirmed; '+number(returned)+' were marked RTS; and '+number(delivered)+' were calculated as delivered.'+(ratingsToReview.length?' Departments requiring follow-up: <strong>'+ratingsToReview.map(escapeHTML).join(', ')+'</strong>.':'');
  const statusColor=status.includes('ACTION')?'#ba3a3a':status.includes('NEEDS IMPROVEMENT')?'#b65d20':status.includes('MONITORING')?'#a56917':status.includes('STABLE OPERATIONS')?'#2d69a8':/PENDING|INCOMPLETE/.test(status)?'#64748b':'#18734d';
  const page='<main class="page" id="reportPage1" aria-label="Executive KPI summary">'
  +'<header class="report-header"><div class="identity"><div class="brand-name">GM2R <span>•</span> DIGITAL SOLUTION CORPORATION</div><h1>MONTHLY MANAGEMENT REPORT</h1><p>Executive performance and workforce overview</p></div><div class="period"><small>REPORTING MONTH</small><b>'+escapeHTML(period)+'</b><span>Operations & Marketing Management</span></div></header>'
  +'<section class="overview"><div class="section-label"><span>01</span><h2>Executive KPI Overview</h2></div><div class="status-line"><span>Overall operation status</span><strong style="color:'+statusColor+'">'+escapeHTML(status)+'</strong><em>'+number(dailyCount)+' reporting date(s) with recorded data</em></div>'
  +'<div class="metrics"><div><small>RAW GROSS</small><b>'+money(gross)+'</b></div><div><small>FILTERED GROSS</small><b>'+money(filteredGross)+'</b></div><div><small>AD SPEND</small><b>'+money(spend)+'</b></div><div><small>FILTERED ROAS</small><b>'+fixed(filtRoas)+'×</b></div></div>'
- +'<div class="kpi-body"><div class="executive-text"><h3>1 · Management Assessment</h3><p>'+assessmentOne+'</p><p>'+assessmentTwo+'</p><p>'+assessmentThree+'</p><p class="assessment-note"><strong>Note:</strong> ROAS and CPP measure advertising efficiency, not net profitability. Product costs, delivery expenses, returns, and other operating expenses are not deducted.</p><div class="fine-metrics"><span>Filtered CPP <b>'+money(filtCpp)+'</b></span><span>Filtered ROAS <b>'+fixed(filtRoas)+'×</b></span><span>OCR <b>'+percent(ocr)+'</b></span><span>RTS <b>'+percent(rts)+'</b></span></div></div><div class="chart"><h3>2 · Department Performance Flow</h3><p class="dept-intro">Monthly final ratings for Marketing, Customer Service, Creatives, and Warehouse. The colored labels identify each department, and ratings use the official KPI Tracker classifications.</p>'+barHTML+'<p class="dept-help">Rating guide: GOOD / OPERATIONAL indicates satisfactory results; NEEDS IMPROVEMENT / AT RISK requires monitoring; POOR / CRITICAL / QUOTA NOT MET requires corrective action; INCOMPLETE means required data is missing.</p></div></div></section>'
+ +'<div class="kpi-body"><div class="executive-text"><h3>1 · Management Assessment</h3><p>'+assessmentOne+'</p><p>'+assessmentTwo+'</p><p>'+assessmentThree+'</p><p class="assessment-note"><strong>Note:</strong> These sales results are not net profit.</p><div class="fine-metrics"><span>Filtered CPP <b>'+money(filtCpp)+'</b></span><span>Filtered ROAS <b>'+fixed(filtRoas)+'×</b></span><span>OCR <b>'+percent(ocr)+'</b></span><span>RTS <b>'+percent(rts)+'</b></span></div></div><div class="chart"><h3>2 · Department Progress &amp; Ratings</h3>'+barHTML+'</div></div></section>'
  +'<section class="csr-evaluation"><div class="section-label"><span>02</span><h2>Customer Service · Calling and Delivery Performance</h2></div>'
  +'<div class="csr-indicators"><div><small>RECORDS TO CALL</small><b>'+number(recordsToCall)+'</b></div><div><small>ORDER CALLS ATTEMPTED</small><b>'+number(orderCalls)+'</b></div><div><small>ORDER CALLING RATE</small><b>'+percent(callingRate)+'</b></div><div><small>CONFIRMATION RATE</small><b>'+percent(ocr)+'</b></div><div><small>DELIVERY CALLS ATTEMPTED</small><b>'+number(deliveryCalls)+'</b></div><div><small>RTS RATE</small><b>'+percent(rts)+'</b></div></div>'
  +'<div class="csr-eval-grid"><article><h3>Order Processing · Calling &amp; Confirmation</h3><p>'+orderCallNarrative+'</p><p>'+orderOutcomeNarrative+'</p></article><article><h3>Delivery Processing · Calling &amp; RTS</h3><p>'+deliveryNarrative+rtsNarrative+'</p><p>'+sameDayNarrative+'</p></article></div>'
- +'<p class="csr-causality"><strong>Interpretation note:</strong> '+csrManagementNote+'</p></section>'
- +'<section class="executive-conclusion"><h3>Management Reporting Basis</h3><p>All results above come from saved KPI records for the selected month, including order and delivery calling entries. Department flow displays official final ratings, while the monthly operation status follows the weighted daily status formula. Automatic remarks are separate advisory indicators. Unrecorded dates and missing inputs are not estimated. The Operations and Marketing Heads use these results to identify follow-up actions and track execution throughout the month.</p></section>'
+ +'<p class="csr-causality"><strong>Management finding:</strong> '+csrManagementNote+'</p></section>'
+ +'<section class="executive-conclusion"><h3>Monthly Management Summary</h3><p>'+assessmentOne+' '+(ratingsToReview.length?'Action is needed in '+ratingsToReview.map(escapeHTML).join(', ')+'.':'Management should continue regular monitoring.')+'</p></section>'
  +'<div class="page-end">GM2R DIGITAL SOLUTION CORPORATION · MONTHLY EXECUTIVE REPORT <span>PAGE 1 OF 2 · LONG BOND</span></div></main>'
  +'<main class="page" id="reportPage2" aria-label="Monthly workforce and attendance summary">'
  +'<header class="report-header"><div class="identity"><div class="brand-name">GM2R <span>•</span> DIGITAL SOLUTION CORPORATION</div><h1>WORKFORCE & ATTENDANCE SUMMARY</h1><p>Employee applications, recorded attendance, and management review</p></div><div class="period"><small>REPORTING MONTH</small><b>'+escapeHTML(period)+'</b><span>Operations & Marketing Management</span></div></header>'
- +'<section class="leave-section"><div class="section-label"><span>02</span><h2>Employee Leave Application Summary</h2></div><div class="leave-metrics"><div><b>'+number(monthApps.length)+'</b><span>Total Requests</span></div><div><b>'+number(approved)+'</b><span>Approved</span></div><div><b>'+number(pending)+'</b><span>Pending</span></div><div><b>'+number(rejected)+'</b><span>Rejected</span></div></div><p class="explanation">Requests covering the reporting month are summarized by recorded approval status. Pending applications remain subject to review; leave requests are tracked separately from attendance marks.</p></section>'
+ +'<section class="leave-section"><div class="section-label"><span>02</span><h2>Employee Leave &amp; Staff Requests</h2></div><div class="leave-metrics"><div><b>'+number(monthApps.length)+'</b><span>Total Requests</span></div><div><b>'+number(approved)+'</b><span>Approved</span></div><div><b>'+number(pending)+'</b><span>Pending</span></div><div><b>'+number(rejected)+'</b><span>Rejected</span></div></div><table class="request-table"><thead><tr><th>REQUEST TYPE</th><th>TOTAL</th><th>APPROVED</th><th>PENDING</th><th>REJECTED</th></tr></thead><tbody>'+requestBreakdown+'</tbody></table></section>'
  +'<section class="attendance"><div class="section-label"><span>03</span><h2>Attendance Leadership Board</h2></div><p class="attendance-intro">'+number(employees.length)+' registered staff · '+number(ranked.length)+' with recorded attendance · '+number(perfect)+' with zero recorded absences · '+number(totalAbs)+' total recorded absences</p>'
  +'<div class="rank-columns"><div class="rank-block best"><h3>LEAST ABSENCES</h3><div class="rank-people">'+group(best,'No attendance records for this month.')+'</div></div><div class="rank-block concern"><h3>HIGHEST ABSENCES</h3><div class="rank-people">'+group(concern,'No attendance records for this month.')+'</div></div></div>'
- +'<p class="explanation">Ranking is based on recorded absence counts for this month. Tied employees share the same result. Unmarked dates are excluded; low absence totals should be interpreted alongside attendance coverage.</p></section>'
- +'<section class="review-standard"><h3>Management Review Standard</h3><p>'+hrNote+'</p><p>Check the daily KPI records, recorded targets and any missing entries before rating results. The report flags areas for management review and does not automatically recommend disciplinary action.</p></section>'
- +'<footer class="report-footer"><div class="prepared"><small>PREPARED BY · OPERATIONS & MARKETING HEADS</small><div class="preparers"><div><b id="reportPreparedName1">'+escapeHTML(prep[0].name||'Name not specified')+'</b><span id="reportPreparedPosition1">'+escapeHTML(prep[0].position||'Operations Manager')+'</span></div><div><b id="reportPreparedName2">'+escapeHTML(prep[1].name||'Name not specified')+'</b><span id="reportPreparedPosition2">'+escapeHTML(prep[1].position||'Operations Manager')+'</span></div></div></div><div class="ack"><small>FOR MANAGEMENT REVIEW</small><b>Office of the Chief Executive Officers</b></div><p class="source">Source: GM2R Corporate Portal · Generated '+escapeHTML(new Date().toLocaleDateString('en-PH',{year:'numeric',month:'short',day:'numeric'}))+' · Internal management use only</p><div class="page-no">PAGE 2 OF 2</div></footer>'
+ +'</section>'
+ +'<section class="review-standard"><h3>Workforce Summary</h3><p>'+hrNote+'</p></section>'
+ +'<footer class="report-footer"><div class="prepared"><small>PREPARED BY · OPERATIONS & MARKETING HEADS</small><div class="preparers"><div><b id="reportPreparedName1">'+escapeHTML(prep[0].name||'Name not specified')+'</b><span id="reportPreparedPosition1">'+escapeHTML(prep[0].position||'Operations Manager')+'</span></div><div><b id="reportPreparedName2">'+escapeHTML(prep[1].name||'Name not specified')+'</b><span id="reportPreparedPosition2">'+escapeHTML(prep[1].position||'Operations Manager')+'</span></div></div></div><div class="ack"><small>FOR MANAGEMENT REVIEW</small><b>Office of the Chief Executive Officers</b></div><p class="source">CONFIDENTIAL · INTERNAL MANAGEMENT REPORT</p><div class="page-no">PAGE 2 OF 2</div></footer>'
  +'</main>';
  return {page,period,mm};
 }
@@ -2578,6 +2681,13 @@ const style=`
 #reportPage1 .executive-text p{font-size:10px;line-height:1.4;margin-bottom:7px}
 #reportPage1 .chart{padding:12px 15px}
 #reportPage1 .chart .dept-row{min-height:23px;margin:4px 0}
+#reportPage1 .dept-progress-row{display:grid;grid-template-columns:126px minmax(0,1fr) 48px 130px;align-items:center;gap:8px;min-height:33px;margin:4px 0;background:#fff;border:0;border-bottom:1px solid #e9eef3;border-radius:0;padding:2px 0}
+#reportPage1 .dept-progress-row .dept-name{font-size:9px;padding:0;color:#24445e;letter-spacing:0;white-space:nowrap}
+#reportPage1 .dept-progress-track{height:9px;border-radius:5px;background:#edf1f5;overflow:hidden}
+#reportPage1 .dept-progress-track>span{display:block;height:100%;border-radius:5px}
+#reportPage1 .dept-progress-value{font-size:10px;text-align:right;color:#193b55}
+#reportPage1 .dept-progress-row .dept-rating{padding:0;color:#506b7f!important;font-size:9px;text-align:right;line-height:1.22}
+
 #reportPage1 .dept-intro,#reportPage1 .dept-help{font-size:9px;line-height:1.35}
 #reportPage1 .csr-evaluation{margin-top:15px;border:1px solid #dce8ef;border-radius:7px;padding:13px 15px}
 #reportPage1 .csr-evaluation .section-label{margin-bottom:8px}
@@ -2598,6 +2708,23 @@ const style=`
 #reportPage2 .review-standard h3{color:#17415e;font-size:13px;margin:0 0 8px}
 #reportPage2 .review-standard p{font-size:11px;line-height:1.55;color:#51697d;margin:0 0 8px}
 #reportPage2 .report-footer{bottom:45px!important;left:72px!important;right:54px!important}
+
+/* Simplified executive report: restrained typography, simple rules, fewer shapes. */
+#reportPage1 .metrics>div,#reportPage2 .leave-metrics{border-radius:2px;background:#fff;box-shadow:none}
+#reportPage1 .executive-text,#reportPage1 .chart,#reportPage1 .csr-evaluation{border-radius:2px;background:#fff}
+#reportPage1 .csr-indicators>div{border:0;border-bottom:1px solid #dce8ef;border-radius:0;background:#fff}
+#reportPage1 .csr-eval-grid article{border:0;border-top:1px solid #dde7ee;border-radius:0;background:#fff;padding:9px 2px}
+#reportPage1 .csr-causality{border-left:0;border-top:1px solid #dae5eb;background:#fff;padding:7px 0}
+#reportPage1 .executive-conclusion{background:#fff;border:0;border-top:1px solid #d7e3eb;border-radius:0;padding:8px 0}
+#reportPage2 .rank-block{border-radius:2px;background:#fff}
+#reportPage2 .review-standard{border:0;border-top:1px solid #d5e0ea;border-radius:0;background:#fff;padding:11px 0;margin-top:17px}
+#reportPage2 .request-table{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:11px;color:#36556c}
+#reportPage2 .request-table th,#reportPage2 .request-table td{border-bottom:1px solid #e4ebf1;padding:9px 7px;text-align:center}
+#reportPage2 .request-table thead th{font-size:9px;color:#57758b;font-weight:800;background:#f6f9fb}
+#reportPage2 .request-table tbody th{text-align:left;font-size:10px;font-weight:700;color:#24435b}
+#reportPage2 .leave-section{margin-top:18px}
+#reportPage2 .attendance{margin-top:21px}
+#reportPage2 .report-footer{bottom:39px!important}
 `;
 // Each page is exported separately as an 8.5 x 13-inch long-bond JPEG.
 function preview(mm){const {page,period}=build(mm);const safeStyle=style;
@@ -2976,6 +3103,13 @@ function renderPublicPerformance(){
  const hasData=k=>rows.some(r=>r[k]!==null&&r[k]!==undefined&&r[k]!=='');
  const money=v=>Number.isFinite(v)?'₱'+Number(v).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
  const fixed2=v=>Number.isFinite(v)?Number(v).toFixed(2):'—';
+ // Exact existing KPI CPP and ROAS conditional formatting bands; presentation-only pastel palette.
+ const pastelBand=(kind,value)=>{
+  if(!Number.isFinite(value))return '';
+  if(kind==='cpp')return value<100?'pastel-cyan':value<120?'pastel-green':value<130?'pastel-yellow':value<150?'pastel-orange':'pastel-red';
+  if(kind==='roas')return value>=3.3?'pastel-cyan':value>=3?'pastel-green':value>=2.8?'pastel-yellow':value>=2.4?'pastel-orange':'pastel-red';
+  return '';
+ };
  const compareItem=(title,leftLabel,leftValue,rightLabel,rightValue,leftColor,rightColor,format='number')=>{
   const toText=v=>format==='money'?money(v):format==='times'?(Number.isFinite(v)?fixed2(v)+'×':'—'):format==='percent'?(Number.isFinite(v)?percent(v):'—'):(Number.isFinite(v)?fmt(v):'—');
   const max=Math.max(Number.isFinite(leftValue)?leftValue:0,Number.isFinite(rightValue)?rightValue:0,1);
@@ -2993,20 +3127,23 @@ function renderPublicPerformance(){
  $('pubSalesGrid').innerHTML=[
   {label:'Filtered Orders',value:hasData('G')?fmt(result.filtered):'—',note:'Recorded filtered orders'},
   {label:'Filtered Gross',value:hasData('H')?money(result.filteredGross):'—',note:'Recorded filtered sales'},
-  {label:'Filtered CPP',value:hasData('G')&&hasData('F')&&result.filtered>0&&result.filteredCpp!==null?money(result.filteredCpp):'—',note:'Ad Spend ÷ Filtered Orders'},
-  {label:'Filtered ROAS',value:hasData('H')&&hasData('F')&&result.spend>0&&result.filteredRoas!==null?fixed2(result.filteredRoas)+'×':'—',note:'Filtered Gross ÷ Ad Spend'},
+  {label:'Filtered CPP',value:hasData('G')&&hasData('F')&&result.filtered>0&&result.filteredCpp!==null?money(result.filteredCpp):'—',note:'Ad Spend ÷ Filtered Orders',band:hasData('G')&&hasData('F')&&result.filtered>0?pastelBand('cpp',result.filteredCpp):''},
+  {label:'Filtered ROAS',value:hasData('H')&&hasData('F')&&result.spend>0&&result.filteredRoas!==null?fixed2(result.filteredRoas)+'×':'—',note:'Filtered Gross ÷ Ad Spend',band:hasData('H')&&hasData('F')&&result.spend>0?pastelBand('roas',result.filteredRoas):''},
   {label:'Ad Spend',value:hasData('F')?money(result.spend):'—',note:'Monthly advertising cost'},
   {label:'Secured Gross',value:hasData('H')&&hasData('F')?money(result.securedGross):'—',note:'Filtered Gross less Ad Spend'}
- ].map(x=>`<div class="pub-stat"><span>${esc(x.label)}</span><b>${x.value}</b><small>${esc(x.note)}</small></div>`).join('');
- $('pubCallDonut').innerHTML=donut(result.hasCallBase&&result.records>0?result.callRate:null,'#178e75');
- $('pubCallText').textContent=result.hasCallBase&&result.records>0?'Calling Rate · '+percent(result.callRate):'Calling Rate · Not measured';
- $('pubConfirmation').textContent=result.hasConfirmed&&result.raw>0?'Confirmation Rate · '+percent(result.confirmationRate):'Confirmation Rate · Not measured';
+ ].map(x=>`<div class="pub-stat ${x.band||''}"><span>${esc(x.label)}</span><b>${x.value}</b><small>${esc(x.note)}</small></div>`).join('');
+ const departmentMetrics=[
+  {label:'Marketing',value:result.marketingRate,color:'#2b85b6'},
+  {label:'Customer Service',value:result.hasCallBase&&result.records>0?result.callRate:null,color:'#15977e'},
+  {label:'Creative',value:result.creativeRate,color:'#825ab4'},
+  {label:'Warehouse',value:result.hasWaybillTarget&&result.target>0?result.warehouseRate:null,color:'#d48b53'}
+ ];
+ $('pubDepartmentRows').innerHTML=departmentMetrics.map(d=>`<div class="pub-summary-row"><span>${esc(d.label)}</span><div class="pub-progress" aria-hidden="true"><span style="width:${d.value===null?0:cap(d.value)}%;background:${d.color}"></span></div><strong>${d.value===null?'—':percent(d.value)}</strong></div>`).join('');
  $('pubCompareList').innerHTML=[
   compareItem('Order Volume','Raw Orders',hasData('B')?result.raw:null,'Filtered Orders',hasData('G')?result.filtered:null,'#2f76c5','#169a7c','number'),
   compareItem('Cost Per Purchase','Raw CPP',hasData('F')&&hasData('B')?result.rawCpp:null,'Filtered CPP',hasData('F')&&hasData('G')?result.filteredCpp:null,'#d58b3c','#8a61c2','money'),
   compareItem('Return On Ad Spend','Raw ROAS',hasData('C')&&hasData('F')?result.rawRoas:null,'Filtered ROAS',hasData('H')&&hasData('F')?result.filteredRoas:null,'#2b7cc0','#e07b52','times')
  ].join('');
- $('pubDepartmentRows').innerHTML=marks.map(x=>`<div class="pub-summary-row"><span>${esc(x.label)}</span><div class="pub-progress"><span style="width:${x.value===null?0:cap(x.value)}%;background:${x.color}"></span></div><strong>${x.value===null?'—':percent(x.value)}</strong></div>`).join('');
 }
 $('dashPublicMonth').value=currentMonth();$('dashPublicMonth').addEventListener('change',renderPublicPerformance);
 function renderDashboard(){if(!$('dashHomeSnapshot'))return;
