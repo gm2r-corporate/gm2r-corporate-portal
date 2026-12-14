@@ -1228,6 +1228,34 @@ body > .mainnav .dash-side-footer .mainnav-btn {
 body > .mainnav .dash-side-footer .mainnav-btn:hover { background:#30557b !important; }
 body > .mainnav .dash-side-footer small { color:#91acc6 !important; }
 body > .mainnav .dash-logo { background:#2869cd !important; }
+
+/* Dashboard header alignment: greeting on the left, reporting month on the right. */
+#dashPublicOverview .pub-welcome{
+  display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:space-between!important;
+  text-align:left!important;gap:28px!important;
+  padding:16px 10px 12px!important;
+}
+#dashPublicOverview .pub-welcome > div{
+  display:block!important;flex:1 1 auto;min-width:0;
+  text-align:left!important;
+}
+#dashPublicOverview .pub-welcome .exec-overline,
+#dashPublicOverview .pub-welcome h2,
+#dashPublicOverview .pub-welcome p{
+  text-align:left!important;margin-left:0!important;margin-right:0!important;
+}
+#dashPublicOverview .pub-welcome p{max-width:700px!important}
+#dashPublicOverview .pub-welcome .pub-month-label{
+  flex:0 0 auto;display:grid!important;justify-items:start!important;
+  text-align:left!important;align-self:center;margin-left:auto;
+}
+#dashPublicOverview .pub-welcome .pub-month-label input{width:180px;max-width:100%}
+@media(max-width:700px){
+  #dashPublicOverview .pub-welcome{flex-direction:column!important;align-items:stretch!important;gap:15px!important}
+  #dashPublicOverview .pub-welcome .pub-month-label{margin-left:0;align-self:flex-start}
+}
+
 </style>
 </head>
 <body class="gm2r-locked"><div id="gm2rCloudGate" hidden role="dialog" aria-modal="true" aria-label="GM2R editor authentication">
