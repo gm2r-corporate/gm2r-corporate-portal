@@ -1159,10 +1159,6 @@ body.gm2r-editor-active #missionPage .home-hero .gm2r-identity-action-row > #hom
   min-width:128px; vertical-align:middle!important; text-align:center!important;
   padding:7px 10px!important; font-variant-numeric:tabular-nums;
 }
-#tracker tfoot td.calling-rate-overall .calling-total-label{
-  display:block; font-size:9px; font-weight:750; letter-spacing:.3px;
-  margin-bottom:3px; opacity:.86; text-transform:uppercase; line-height:1.2;
-}
 #tracker tfoot td.calling-rate-overall .calling-total-percent{
   display:block; font-size:15px; font-weight:900; white-space:nowrap; line-height:1.2;
 }
@@ -1277,7 +1273,7 @@ body.gm2r-editor-active #missionPage .home-hero .gm2r-identity-action-row > #hom
  </main></section>
 
 <section id="kpiPage" class="site-page" hidden><main class="wrap"><div class="toolbar"><div><h2>Daily Performance Overview</h2><div class="sub">Automatically opens the current month. Select another month to review past records. Call Rate (MIN(Calls Attempted / Records to Call, 100%)), Confirmation % (Confirmed / Raw Orders), Cancellation %, RTS %, CPP, ROAS and rankings calculate automatically.</div></div><div class="barcontrols"><label for="month">Report month</label><input id="month" type="month" value="2026-11"/><select id="filter"><option value="all">All days</option><option value="complete">Complete data</option><option value="pending">Pending data</option><option value="alerts">Needs attention</option><option value="off">Scheduled off</option></select><input class="search" id="search" placeholder="Find date…"/></div></div>
-<p class="dash-kpi-helper"><strong>Customer Service KPI · Excel structure:</strong> Order Processing (Records to Call, Calls Attempted, Calling Rate, Confirmed Orders, Confirmation Rate, Cancelled Orders, Cancellation Rate) and Delivery Processing (Records to Call, Calls Attempted, Call Rate, Delivered Count, RTS Count, RTS %). Both call rates automatically calculate from the saved counts. The new delivery denominator needs to be entered once per day; previously entered order and delivery calls are reused.</p>
+<p class="dash-kpi-helper"><strong>Automatic CSR counts:</strong> Cancelled Orders = Raw Orders − Confirmed Orders; Delivered Count = Confirmed Orders − RTS Count. These are read-only, update immediately with their source inputs, and are included in monthly totals. <strong>Customer Service KPI · Excel structure:</strong> Order Processing (Records to Call, Calls Attempted, Calling Rate, Confirmed Orders, Confirmation Rate, Cancelled Orders, Cancellation Rate) and Delivery Processing (Records to Call, Calls Attempted, Call Rate, Delivered Count, RTS Count, RTS %). Both call rates automatically calculate from the saved counts. The new delivery denominator needs to be entered once per day; previously entered order and delivery calls are reused.</p>
 <div class="sectiontitle">Monthly decision thresholds <span style="font-weight:500;text-transform:none;letter-spacing:0"> · editable</span></div>
 <section class="settings" id="settings"></section>
 <div class="sectiontitle">Monthly performance</div>
@@ -1386,7 +1382,7 @@ const num=(row,k)=>{
  if(k==='J'){let h=raw('H'),f=raw('F');return h===null||f===null||h<0||f<=0?null:h/f}
  // Spreadsheet formulas: confirmation M/B, cancellation O/B, RTS S/(S+R).
  // Return percentage points (0–100) for display and existing CSR ranking thresholds.
- // Delivered Count is computed per date from confirmed orders less RTS count.
+ // Automatic, read-only daily fields: O = Raw Orders (B) - Confirmed Orders (M); R = Confirmed Orders (M) - RTS Count (S). Both recalculate from the same day's input values and are summed in the monthly totals.
  if(k==='O'){let b=raw('B'),m=raw('M');return b===null||m===null?null:b-m}
  if(k==='R'){let m=raw('M'),t=raw('S');return m===null||t===null?null:m-t}
  if(k==='LC'){let records=raw('LK'),attempts=raw('L');return records===null||attempts===null?null:records<=0?0:100*Math.min(attempts/records,1)}
@@ -1635,7 +1631,7 @@ function renderTotals(){
  };
  $('totals').innerHTML=`<tr><td>MONTHLY TOTAL</td>${COLUMN.map(([k])=>{const v=k==='D'?ratio(sumVal('F'),b):k==='E'?ratio(sumVal('C'),sumVal('F')):k==='I'?ratio(sumVal('F'),sumVal('G')):k==='J'?ratio(sumVal('H'),sumVal('F')):k==='LC'?overallCallingRate:k==='N'?ratio(m,b)===null?null:100*ratio(m,b):k==='P'?ratio(o,b)===null?null:100*ratio(o,b):k==='T'?ratio(t,r===null?null:r+(t??0))===null?null:100*ratio(t,r+(t??0)):null;if(k==='LC'){
   const help=callRecords===null||callAttempts===null?'No monthly Calling Rate: Records to Call or Calls Attempted is missing.':`Monthly Calling Rate = MIN(${callAttempts.toLocaleString('en-PH')} calls attempted / ${callRecords.toLocaleString('en-PH')} records to call, 100%). Based on monthly totals, not the average daily percent.`;
-  return `<td class="calling-rate-overall ${metricBand(k,overallCallingRate)}" title="${help}"><span class="calling-total-label">Overall Calling Rate</span><strong class="calling-total-percent">${values.LC}</strong></td>`;
+  return `<td class="calling-rate-overall ${metricBand(k,overallCallingRate)}" title="${help}"><strong class="calling-total-percent">${values.LC}</strong></td>`;
  }
  return `<td class="${metricBand(k,v)}">${k==='Y'?overallOperationPill(values[k]):(values[k]??'—')}</td>`}).join('')}<td>${completed} COMPLETE · ${needs} ALERT DAYS · ${all-completed} PENDING</td></tr>`;
 }
@@ -1796,11 +1792,11 @@ $('body').addEventListener('input',e=>{
  }
  if(!Object.keys(r).length)delete monthData[d];else monthData[d]=r;
  save();let o=getDerived(d),tr=inp.closest('tr');
- for(let col of ['D','E','I','J','O','R','N','P','T','K','U','X','WC','Y','Z']){
+ for(let col of ['D','E','I','J','LC','O','R','N','P','T','K','U','X','WC','Y','Z']){
   let el=tr.querySelector(`[data-output="${col}"]`);if(!el)continue;
-  if(['D','E','I','J','O','R','N','P','T'].includes(col)){
-   let v=num(r,col);el.textContent=v===null?'—':['O','R'].includes(col)?sign(v):['N','P','T'].includes(col)?pct(v):['D','I'].includes(col)?peso(v):dec(v);
-   if(['D','E','I','J','LC','N','T'].includes(col)){
+  if(['D','E','I','J','LC','O','R','N','P','T'].includes(col)){
+   let v=num(r,col);el.textContent=v===null?'—':['O','R'].includes(col)?sign(v):['LC','N','P','T'].includes(col)?pct(v):['D','I'].includes(col)?peso(v):dec(v);
+   if(['D','E','I','J','LC','N','P','T'].includes(col)){
     el.classList.remove('metric-cyan','metric-green','metric-yellow','metric-orange','metric-red');
     const band=metricBand(col,v);if(band)el.classList.add(band);
    }
