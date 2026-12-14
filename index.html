@@ -566,11 +566,16 @@ body>.top{margin:0!important;max-width:none!important;min-height:76px;padding:18
 #dashPublicOverview .pub-compare-list{display:grid;gap:14px;margin-top:15px}
 #dashPublicOverview .pub-compare{padding:11px 12px;border:1px solid #e7edf4;border-radius:11px;background:#fbfcfe;text-align:left}
 #dashPublicOverview .pub-compare-title{font-size:10px;font-weight:800;letter-spacing:.8px;color:#6f8092;text-transform:uppercase;margin-bottom:8px;text-align:center}
-#dashPublicOverview .pub-compare-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+#dashPublicOverview .pub-compare-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+#dashPublicOverview .pub-compare-metric{text-align:center}
 #dashPublicOverview .pub-compare-metric strong{display:block;font-size:19px;color:#173652;line-height:1.1}
 #dashPublicOverview .pub-compare-metric small{display:block;font-size:10px;color:#708496;margin-top:4px}
 #dashPublicOverview .pub-compare-divider{font-size:11px;color:#8a99a7;font-weight:700;align-self:center}
-#dashPublicOverview .pub-compare-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+#dashPublicOverview .pub-compare-donut{width:86px;height:86px;display:grid;place-items:center;position:relative;margin:0 auto}
+#dashPublicOverview .pub-compare-donut::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--left-color) 0 var(--left-size),var(--right-color) var(--left-size) 100%)}
+#dashPublicOverview .pub-compare-donut::after{content:'';position:absolute;inset:13px;border-radius:50%;background:#fff;border:1px solid #eef2f6}
+#dashPublicOverview .pub-compare-donut span{position:relative;z-index:1;font-size:10px;font-weight:800;color:#607488;line-height:1.25;text-align:center}
+#dashPublicOverview .pub-compare-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 #dashPublicOverview .pub-compare-bar{display:grid;gap:4px}
 #dashPublicOverview .pub-compare-bar span{font-size:9px;color:#7b8d9f;text-align:center}
 #dashPublicOverview .pub-compare-track{height:9px;background:#edf1f6;border-radius:999px;overflow:hidden}
@@ -581,7 +586,7 @@ body>.top{margin:0!important;max-width:none!important;min-height:76px;padding:18
 #calendarPage .dash-page-heading>div:first-child{max-width:820px;margin:0 auto;text-align:center!important}
 #calendarPage .dash-page-heading h2,#calendarPage .dash-page-heading p,#calendarPage .dash-page-heading .dash-eyebrow{text-align:center!important;margin-left:auto;margin-right:auto}
 @media(max-width:1050px){#dashPublicOverview .pub-top-grid{grid-template-columns:1fr}#dashPublicOverview .pub-bottom-grid{grid-template-columns:1fr}}
-@media(max-width:680px){#dashPublicOverview .pub-sales-grid{grid-template-columns:1fr}#dashPublicOverview .pub-compare-grid{grid-template-columns:1fr;justify-items:center;text-align:center}#dashPublicOverview .pub-compare-bars{grid-template-columns:1fr}}
+@media(max-width:680px){#dashPublicOverview .pub-sales-grid{grid-template-columns:1fr}#dashPublicOverview .pub-compare-grid{grid-template-columns:1fr;justify-items:center;text-align:center}#dashPublicOverview .pub-compare-bars{grid-template-columns:1fr}#dashPublicOverview .pub-compare-donut{margin:4px auto 2px}}
 
 
 /* Monthly Decision Thresholds: centered, balanced rows on all screen widths. */
@@ -3112,10 +3117,15 @@ function renderPublicPerformance(){
  };
  const compareItem=(title,leftLabel,leftValue,rightLabel,rightValue,leftColor,rightColor,format='number')=>{
   const toText=v=>format==='money'?money(v):format==='times'?(Number.isFinite(v)?fixed2(v)+'×':'—'):format==='percent'?(Number.isFinite(v)?percent(v):'—'):(Number.isFinite(v)?fmt(v):'—');
-  const max=Math.max(Number.isFinite(leftValue)?leftValue:0,Number.isFinite(rightValue)?rightValue:0,1);
-  const lp=Number.isFinite(leftValue)?Math.max(6,(leftValue/max)*100):0;
-  const rp=Number.isFinite(rightValue)?Math.max(6,(rightValue/max)*100):0;
-  return `<div class="pub-compare"><div class="pub-compare-title">${esc(title)}</div><div class="pub-compare-grid"><div class="pub-compare-metric"><strong>${toText(leftValue)}</strong><small>${esc(leftLabel)}</small></div><div class="pub-compare-divider">vs</div><div class="pub-compare-metric"><strong>${toText(rightValue)}</strong><small>${esc(rightLabel)}</small></div></div><div class="pub-compare-bars"><div class="pub-compare-bar"><span>${esc(leftLabel)}</span><div class="pub-compare-track"><i style="width:${lp}%;background:${leftColor}"></i></div></div><div class="pub-compare-bar"><span>${esc(rightLabel)}</span><div class="pub-compare-track"><i style="width:${rp}%;background:${rightColor}"></i></div></div></div></div>`;
+  const leftNum=Number.isFinite(leftValue)?Math.max(0,Number(leftValue)):0;
+  const rightNum=Number.isFinite(rightValue)?Math.max(0,Number(rightValue)):0;
+  const max=Math.max(leftNum,rightNum,1);
+  const lp=Number.isFinite(leftValue)?Math.max(6,(leftNum/max)*100):0;
+  const rp=Number.isFinite(rightValue)?Math.max(6,(rightNum/max)*100):0;
+  const total=Math.max(leftNum+rightNum,1);
+  const leftShare=((leftNum/total)*100).toFixed(2)+'%';
+  const donutLabel=(Number.isFinite(leftValue)||Number.isFinite(rightValue))?`${Math.round((leftNum/total)*100)}%\n${esc(leftLabel)}`:'No\ndata';
+  return `<div class="pub-compare"><div class="pub-compare-title">${esc(title)}</div><div class="pub-compare-grid"><div class="pub-compare-metric"><strong>${toText(leftValue)}</strong><small>${esc(leftLabel)}</small></div><div class="pub-compare-donut" style="--left-size:${leftShare};--left-color:${leftColor};--right-color:${rightColor}" aria-hidden="true"><span>${donutLabel}</span></div><div class="pub-compare-metric"><strong>${toText(rightValue)}</strong><small>${esc(rightLabel)}</small></div></div><div class="pub-compare-bars"><div class="pub-compare-bar"><span>${esc(leftLabel)}</span><div class="pub-compare-track"><i style="width:${lp}%;background:${leftColor}"></i></div></div><div class="pub-compare-bar"><span>${esc(rightLabel)}</span><div class="pub-compare-track"><i style="width:${rp}%;background:${rightColor}"></i></div></div></div></div>`;
  };
  const marks=[
   {label:'Marketing',value:result.marketingRate,color:'#2885be'},
@@ -3147,29 +3157,12 @@ function renderPublicPerformance(){
 }
 $('dashPublicMonth').value=currentMonth();$('dashPublicMonth').addEventListener('change',renderPublicPerformance);
 function renderDashboard(){if(!$('dashHomeSnapshot'))return;
- const isEditor=!!editing(),publicPane=$('dashPublicOverview');
- if(publicPane)publicPane.hidden=isEditor;
- $('dashHomeSnapshot').classList.toggle('dash-is-public',!isEditor);
- if(!isEditor){
-  const h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
-  $('dashPublicGreeting').textContent=g+', welcome to GM2R';
-  renderPublicPerformance();
-  return;
- }
-
- const mon=$('dashHomeMonth').value||currentMonth(),s=stats(mon),monthly=kpi().months?.[mon]||{},rows=Object.values(monthly),hasRaw=rows.some(r=>r.B!=null&&r.B!==''),hasFiltered=rows.some(r=>r.G!=null&&r.G!==''),hasSpend=rows.some(r=>r.F!=null&&r.F!==''),hasGross=rows.some(r=>r.C!=null&&r.C!==''),hasFilteredGross=rows.some(r=>r.H!=null&&r.H!=='');
- const total=k=>rows.reduce((n,r)=>n+(r[k]!=null&&r[k]!==''&&Number.isFinite(Number(r[k]))?Number(r[k]):0),0);
- const hour=new Date().getHours(),hello=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
- $('dashHomeGreeting').textContent=hello+', GM2R management';
- $('execGrossMain').textContent=homeMoney(total('C'),hasGross);
- $('execFilteredGross').textContent=homeMoney(total('H'),hasFilteredGross);
- $('execAdSpend').textContent=homeMoney(total('F'),hasSpend);
- const tiles=[['Raw orders',hasRaw?fmt(s.raw):'—'],['Filtered orders',hasFiltered?fmt(s.filtered):'—'],['Confirmed orders',s.hasConfirmed?fmt(s.confirmed):'—'],['Filtered ROAS',hasFilteredGross&&hasSpend&&s.spend>0?(total('H')/s.spend).toFixed(2)+'×':'—']];
- $('dashHomeMetrics').innerHTML=tiles.map(([label,value])=>`<div class="exec-mini-metric"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join('');
- $('execDailyChart').innerHTML=homeChart(mon);
- const groups=[['Marketing','60% Raw + 40% Filtered (3 KPIs each)',s.marketingRate],['Order Processing','Calls attempted / records to call',s.hasCallBase&&s.records>0?s.callRate:null],['Creative','Video and landing-page quotas (equal weight)',s.creativeRate],['Warehouse','Daily packed / waybill target',s.hasWaybillTarget&&s.target>0?s.warehouseRate:null]];
- $('dashHomeDepartments').innerHTML=groups.map(([name,detail,rate])=>`<div class="exec-dept-row"><div class="exec-dept-copy"><strong>${esc(name)}</strong><small>${esc(detail)}</small></div><div class="exec-dept-progress"><span style="width:${cap(rate)}%"></span></div><b>${rate===null?'—':percent(rate)}</b></div>`).join('');
- $('execRecentActivity').innerHTML=homeRecentRequests(mon);
+ const publicPane=$('dashPublicOverview');
+ if(publicPane)publicPane.hidden=false;
+ $('dashHomeSnapshot').classList.add('dash-is-public');
+ const h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+ $('dashPublicGreeting').textContent=g+', welcome to GM2R';
+ renderPublicPerformance();
 }
 $('dashHomeMonth').value=currentMonth();$('dashHomeMonth').onchange=renderDashboard;window.gm2rRenderDashboard=renderDashboard;
 function donut(n,color='#2563eb'){return `<div class="dash-donut" style="--percent:${cap(n)};--donut-color:${color}"><strong>${n===null?'—':percent(cap(n))}</strong></div>`}
