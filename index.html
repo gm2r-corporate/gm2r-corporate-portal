@@ -1539,6 +1539,38 @@ body > .top{padding-left:77px!important;min-height:70px!important}
 }
 @media(prefers-reduced-motion:reduce){body > #gm2rMobileSidebar.mainnav,#gm2rMobileNavBackdrop{transition:none!important}}
 
+
+/* Clear, readable department overview: compact width, balanced charts and employee directory. */
+#staffPage .wrap,#staffPage .home-wrap{max-width:1480px!important;margin:0 auto!important}
+#staffPage .dash-page-heading>div:first-child{padding-left:0!important}
+#staffPage .dash-staff-dept{max-width:1340px;margin:0 auto 22px!important}
+#staffPage .staff-dept-body{grid-template-columns:minmax(315px,37%) minmax(0,1fr)!important;min-height:0!important}
+#staffPage .staff-dept-chart{justify-content:flex-start!important;padding:22px 25px!important;gap:8px!important}
+#staffPage .staff-ring-container .dash-donut{width:104px!important;height:104px!important}
+#staffPage .staff-dept-chart p{max-width:400px!important;font-size:11px!important}
+#staffPage .staff-people-area{padding:20px 22px!important;min-width:0}
+#staffPage .dash-staff-members{display:flex!important;flex-wrap:wrap!important;align-content:flex-start;justify-content:center;gap:14px!important}
+#staffPage .staff-person-card{flex:0 1 230px;width:230px;min-height:185px!important;max-width:100%;border:1px solid #e4ebf2!important;border-radius:12px!important;padding:17px 12px!important;justify-content:flex-start!important}
+#staffPage .staff-person-card .dash-avatar{width:70px!important;height:70px!important}
+#staffPage .staff-person-card h4{font-size:12px!important;overflow-wrap:anywhere}
+#staffPage .staff-profile-data{display:block;color:#73869b;font-size:10px;line-height:1.35;margin-top:4px}
+#staffPage .creative-breakdown{max-width:410px!important;gap:12px!important;margin:13px 0!important}
+#staffPage .creative-breakdown-item{padding:11px 10px!important}
+#staffPage .staff-csr-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:7px;margin:9px 0 4px}
+#staffPage .staff-csr-metrics>div{display:grid;align-content:start;gap:5px;padding:10px 5px;background:#f4f8fc;border:1px solid #e3ecf3;border-radius:8px;min-width:0}
+#staffPage .staff-csr-metrics span{color:#61798d;font-size:9px;font-weight:650;line-height:1.25}
+#staffPage .staff-csr-metrics strong{font-size:17px;color:#153a55;font-weight:800;white-space:nowrap}
+#staffPage .staff-csr-metrics small{font-size:9px;color:#7d8ea0;line-height:1.25;overflow-wrap:anywhere}
+#staffPage .staff-coverage{font-size:10px!important;max-width:410px!important;color:#596e80!important;line-height:1.55!important}
+#staffPage .staff-coverage b{color:#9b601c}
+@media(max-width:950px){#staffPage .staff-dept-body{grid-template-columns:1fr!important}#staffPage .staff-dept-chart{border-right:0!important;border-bottom:1px solid #e4eaf1!important}#staffPage .staff-people-area{padding:18px!important}}
+@media(max-width:510px){#staffPage .staff-person-card{flex:1 1 100%;width:100%!important}#staffPage .staff-csr-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}#staffPage .staff-csr-metrics strong{font-size:14px}#staffPage .staff-dept-header{justify-content:center!important}#staffPage .staff-dept-header span{position:static!important;margin-left:auto}}
+
+
+/* Public-facing pages display the content, not viewer-mode/access instructions. */
+body:not(.gm2r-editor-active) #editorStateInfo,
+body:not(.gm2r-editor-active) #homePage .pub-caption,
+body:not(.gm2r-editor-active) .apps-disclaimer {display:none!important}
 </style>
 </head>
 <body class="gm2r-locked"><div id="gm2rCloudGate" hidden role="dialog" aria-modal="true" aria-label="GM2R editor authentication">
@@ -1585,7 +1617,7 @@ body > .top{padding-left:77px!important;min-height:70px!important}
  <button type="button" class="mainnav-btn" id="recoveryOpen" hidden><span class="dash-nav-icon">▣</span> Backup & Recovery</button>
  <div class="dash-side-footer"><button type="button" class="mainnav-btn editor-access" id="editorAccessBtn" aria-label="Unlock editing with password">Unlock editing</button><small>GM2R Digital Solution Corporation</small></div>
 </nav>
-<div id="editorStateInfo" class="gm2r-edit-note" role="status">🔒 Viewer mode · Department performance, CSR, Monthly Calendar, Attendance, Company Chart, and Mission & Vision are public. Leave requests and KPI editing require editor access.</div>
+<div id="editorStateInfo" class="gm2r-edit-note" role="status" hidden></div>
 
 <section id="homePage" class="site-page"><main class="home-wrap">
 <section id="dashHomeSnapshot" class="dash-home-snapshot gm2r-exec-home">
@@ -1618,7 +1650,7 @@ body > .top{padding-left:77px!important;min-height:70px!important}
       </div>
     </article>
   </div>
-  <p class="pub-caption">Public dashboard overview. Editing KPI records and filing leave requests require an authorized editor account.</p>
+  
 </section>
  <div class="exec-welcome"><div><div class="exec-overline">GM2R / EXECUTIVE OVERVIEW</div><h2 id="dashHomeGreeting">Good morning, management</h2><p>Business performance, department progress, and staff activity at a glance.</p></div><label>Reporting month<input type="month" id="dashHomeMonth"></label></div>
  <div class="exec-top-grid">
@@ -1699,7 +1731,7 @@ body > .top{padding-left:77px!important;min-height:70px!important}
  <div class="dash-activity-history" id="csrActivityHistory"></div></div>
 </section>
 <section id="staffPage" class="site-page dash-new-page" hidden>
- <div class="dash-page-heading"><div><span class="dash-eyebrow">PEOPLE / DEPARTMENT DIRECTORY</span><h2>All Employees</h2><p>Employee profiles grouped by department and position, with each team’s KPI chart beside its members.</p></div><div class="dash-page-heading-actions"><label>Reporting month<input id="staffMonth" type="month"></label><button type="button" class="dash-primary" id="staffAdd">Add employee</button></div></div>
+ <div class="dash-page-heading"><div><span class="dash-eyebrow">PEOPLE / DEPARTMENT DIRECTORY</span><h2>All Employees</h2><p>Department KPI results and employee directory. Department figures are not individual performance ratings.</p></div><div class="dash-page-heading-actions"><label>Reporting month<input id="staffMonth" type="month"></label><button type="button" class="dash-primary" id="staffAdd">Add employee</button></div></div>
  <div class="dash-directory-controls"><label for="staffDept">Department</label><select id="staffDept"><option value="">All departments</option><option>Marketing</option><option>Encoding</option><option>Customer Service</option><option>Creatives</option><option>Warehouse</option><option>Operations</option><option>Logistics</option></select><span id="staffCount"></span></div>
  <div id="staffDepartmentSummary" class="dash-team-grid"></div>
  <div id="staffDirectory" class="dash-directory"></div>
@@ -2009,6 +2041,13 @@ function renderTotals(){
  let {sum,countFilled,completed,needs,all}=summary(),sumVal=k=>countFilled[k]?sum[k]:null;
  const ratio=(a,b)=>a===null||b===null||b===0?null:a/b;
  const b=sumVal('B'),m=sumVal('M'),o=sumVal('O'),r=sumVal('R'),t=sumVal('S');
+ // Report confirmation rate only for dates where BOTH raw and confirmed orders are entered.
+ // Overall raw/confirmed counts remain unchanged, and incomplete days remain pending.
+ const pairedConfirmDates=dates().filter(date=>{const row=getR(date);return num(row,'B')!==null&&num(row,'M')!==null;});
+ const pairedRaw=pairedConfirmDates.reduce((n,date)=>n+num(getR(date),'B'),0);
+ const pairedConfirmed=pairedConfirmDates.reduce((n,date)=>n+num(getR(date),'M'),0);
+ const matchedConfirmationRate=pairedConfirmDates.length&&pairedRaw>0?100*pairedConfirmed/pairedRaw:null;
+ const missingConfirmDates=dates().filter(date=>{const row=getR(date);return num(row,'B')!==null&&num(row,'M')===null;}).length;
  const callRecords=sumVal('LK'),callAttempts=sumVal('L');
  // Identical to Excel IFERROR(MIN(SUM(Calls Attempted)/SUM(Records to Call),1),0).
  // Pending when either input column has no recorded values.
@@ -2016,12 +2055,16 @@ function renderTotals(){
  let values={
   B:sign(b),C:peso(sumVal('C')),D:peso(ratio(sumVal('F'),b)),E:dec(ratio(sumVal('C'),sumVal('F'))),F:peso(sumVal('F')),
   G:sign(sumVal('G')),H:peso(sumVal('H')),I:peso(ratio(sumVal('F'),sumVal('G'))),J:dec(ratio(sumVal('H'),sumVal('F'))),K:monthlyOverall().K,
-  LK:sign(sumVal('LK')),L:sign(sumVal('L')),M:sign(m),LC:pct(overallCallingRate),N:pct(ratio(m,b)===null?null:100*ratio(m,b)),O:sign(o),P:pct(ratio(o??0,b)===null?null:100*ratio(o??0,b)),
+  LK:sign(sumVal('LK')),L:sign(sumVal('L')),M:sign(m),LC:pct(overallCallingRate),N:pct(matchedConfirmationRate),O:sign(o),P:pct(ratio(o??0,b)===null?null:100*ratio(o??0,b)),
   DQ:sign(sumVal('DQ')),Q:sign(sumVal('Q')),DC:pct(sumVal('DQ')===null||sumVal('Q')===null?null:sumVal('DQ')<=0?0:Math.min(100,100*sumVal('Q')/sumVal('DQ'))),R:sign(r),S:sign(t),T:pct(ratio((t??0),r===null?null:r+(t??0))===null?null:100*ratio((t??0),r+(t??0))),
   U:monthlyOverall().U,V:sign(sumVal('V')),W:sign(sumVal('W')),X:monthlyOverall().X,
   WA:sign(sumVal('WA')),WB:sign(sumVal('WB')),WC:monthlyOverall().WC,Y:monthlyOverall().Y
  };
- $('totals').innerHTML=`<tr><td>MONTHLY TOTAL</td>${COLUMN.map(([k])=>{const v=k==='D'?ratio(sumVal('F'),b):k==='E'?ratio(sumVal('C'),sumVal('F')):k==='I'?ratio(sumVal('F'),sumVal('G')):k==='J'?ratio(sumVal('H'),sumVal('F')):k==='LC'?overallCallingRate:k==='N'?ratio(m,b)===null?null:100*ratio(m,b):k==='P'?ratio(o,b)===null?null:100*ratio(o,b):k==='T'?ratio(t,r===null?null:r+(t??0))===null?null:100*ratio(t,r+(t??0)):null;if(k==='LC'){
+ $('totals').innerHTML=`<tr><td>MONTHLY TOTAL</td>${COLUMN.map(([k])=>{const v=k==='D'?ratio(sumVal('F'),b):k==='E'?ratio(sumVal('C'),sumVal('F')):k==='I'?ratio(sumVal('F'),sumVal('G')):k==='J'?ratio(sumVal('H'),sumVal('F')):k==='LC'?overallCallingRate:k==='N'?matchedConfirmationRate:k==='P'?ratio(o,b)===null?null:100*ratio(o,b):k==='T'?ratio(t,r===null?null:r+(t??0))===null?null:100*ratio(t,r+(t??0)):null;if(k==='N'){
+  const note=matchedConfirmationRate===null?'No paired raw and confirmed records':`${pairedConfirmDates.length} complete dates; ${missingConfirmDates} raw-order dates awaiting confirmation values. Confirmed ${pairedConfirmed.toLocaleString('en-PH')} / Raw ${pairedRaw.toLocaleString('en-PH')}`;
+  return `<td class="${metricBand('N',matchedConfirmationRate)}" title="${note}">${values.N}${missingConfirmDates?' <small aria-label="Incomplete confirmation records">*</small>':''}</td>`;
+ }
+ if(k==='LC'){
   const help=callRecords===null||callAttempts===null?'No monthly Calling Rate: Records to Call or Calls Attempted is missing.':`Monthly Calling Rate = MIN(${callAttempts.toLocaleString('en-PH')} calls attempted / ${callRecords.toLocaleString('en-PH')} records to call, 100%). Based on monthly totals, not the average daily percent.`;
   return `<td class="calling-rate-overall ${metricBand(k,overallCallingRate)}" title="${help}"><strong class="calling-total-percent">${values.LC}</strong></td>`;
  }
@@ -2538,7 +2581,8 @@ show();
    if(!editor){const recovery=document.getElementById('gm2rRecoveryOverlay');if(recovery)recovery.hidden=true;}
    btn.hidden=false;btn.style.display='';
    btn.textContent=editor?'🔓 LOCK EDITING':'🔒 UNLOCK EDITING';
-   state.textContent=editor?'🔓 Editor access enabled · Changes synchronize to Firebase.':authorized()?'🔒 Editing paused · Click UNLOCK EDITING.':'🔒 Viewer mode · Department performance, CSR, calendar, attendance, company chart and Mission & Vision are available. KPI editing and leave requests require editor access.';
+   state.hidden=!editor;
+   state.textContent=editor?'🔓 Editor access enabled · Changes synchronize to Firebase.':'';
    document.querySelectorAll('#tracker input[data-field],#settings input[data-setting],#homeProfileForm input,#homeProfileForm textarea').forEach(el=>{if(el.type!=='hidden')el.readOnly=!editor});
    if(editor){const subtab=document.querySelector('[data-subtab="leave"]');if(subtab&&!subtab.classList.contains('active'))subtab.click();}
    const staffSubmit=document.getElementById('submitRequest');if(staffSubmit&&!document.getElementById('cancelEdit')?.hidden){/* keep the editor's update label */}else if(staffSubmit)staffSubmit.textContent=editor?'Save Application':'Download Staff Request';
@@ -2548,7 +2592,7 @@ show();
  document.addEventListener('gm2r-cloud-access',()=>{unlocked=authorized();render()});
  function blocked(target){return !authorized()||!unlocked ? target instanceof Element && !!target.closest(guarded+','+actions) : false}
  for(const event of ['pointerdown','click','keydown','beforeinput','input','change','paste','drop']){
-   document.addEventListener(event,e=>{if(blocked(e.target)){e.preventDefault();e.stopImmediatePropagation();if(event==='click'&&authorized())state.textContent='🔒 Click UNLOCK EDITING in the navigation to make changes.'}},true);
+   document.addEventListener(event,e=>{if(blocked(e.target)){e.preventDefault();e.stopImmediatePropagation();if(event==='click'&&authorized()&&unlocked)state.textContent='🔓 Editor access enabled.'}},true);
  }
  document.addEventListener('submit',e=>{
    // The editor authentication form must always be allowed through this gate.
@@ -2743,7 +2787,10 @@ function build(mm){
  const rtsObservedDays=rowCountWith('S','M');
  const orderCallDataAvailable=Number.isFinite(callingRate);
  const delivered=Number.isFinite(confirmed)&&Number.isFinite(returned)?confirmed-returned:null;
- const ocr=ratio(confirmed,raw,100),rts=ratio(returned,confirmed,100);
+ const confirmationPairs=rows.filter(r=>Number.isFinite(r.values.B)&&Number.isFinite(r.values.M));
+ const pairedRawTotal=confirmationPairs.reduce((n,r)=>n+r.values.B,0);
+ const pairedConfirmedTotal=confirmationPairs.reduce((n,r)=>n+r.values.M,0);
+ const ocr=confirmationPairs.length?ratio(pairedConfirmedTotal,pairedRawTotal,100):null,rts=ratio(returned,confirmed,100);
  const filtRoas=ratio(filteredGross,spend),rawRoas=ratio(gross,spend),filtCpp=ratio(spend,filtered);
  const dailyCount=rows.filter(r=>r.hasData).length;
  const status=clean(data.monthly?.Y)||'INCOMPLETE DATA';
@@ -2858,7 +2905,7 @@ function build(mm){
   ?'The team made <strong>'+number(pairedOrderCalls)+'</strong> attempted calls from <strong>'+number(pairedOrderRecords)+'</strong> records, with a calling rate of <strong>'+percent(callingRate)+'</strong>.'
   :'Order Processing calling rate was <strong>not available</strong> for this month.';
  const orderOutcomeNarrative=Number.isFinite(ocr)
-  ?'The team confirmed <strong>'+number(confirmed)+'</strong> orders, with a confirmation rate of <strong>'+percent(ocr)+'</strong>.'
+  ?'The team recorded <strong>'+number(confirmed)+'</strong> confirmed orders overall. On <strong>'+number(confirmationPairs.length)+'</strong> days with both raw and confirmed entries, the confirmation rate was <strong>'+percent(ocr)+'</strong>.'
   :'Confirmation rate was <strong>not available</strong> for this month.';
  const deliveryNarrative=Number.isFinite(deliveryCalls)
   ?'Delivery Processing logged <strong>'+number(deliveryCalls)+'</strong> attempted calls. '
@@ -3267,7 +3314,7 @@ async function initializeAccess(user){
   $('gm2rCloudSignOut').hidden=!admin;
   $('gm2rCloudRestoreAnywhere').hidden=!admin;
   $('gm2rCloudMigration').hidden=!admin||remoteExists;
-  toast(remoteExists?(admin?'☁ LIVE · Editor unlocked':'☁ LIVE · Public view (no login)'):'☁ Connected · Awaiting first cloud data upload');
+  toast(remoteExists?(admin?'☁ LIVE · Editor unlocked':'☁ LIVE · Synced'):'☁ Connected · Awaiting first cloud data upload');
   document.dispatchEvent(new Event('gm2r-cloud-access'));
   watchRemote();
  }catch(err){
@@ -3354,6 +3401,13 @@ function stats(month){const dailyRows=Object.entries(kpi().months?.[month]||{}).
  const marketingRawGoal=rawDays*goal('goalOrders',500);
  const marketingAcquisitionRate=marketingRawGoal>0?Math.min(100,100*sum('B')/marketingRawGoal):null;
  const records=sum('LK'),attempts=sum('L'),confirmed=sum('M'),raw=sum('B'),delivery=sum('Q'),deliveryRecords=sum('DQ'),rts=sum('S'),packed=sum('WA'),target=sum('WB'),videos=sum('V'),pages=sum('W'),filtered=sum('G'),spend=sum('F'),rawGross=sum('C'),filteredGross=sum('H');
+ const hasNumber=(r,k)=>r[k]!==null&&r[k]!==undefined&&r[k]!==''&&Number.isFinite(Number(r[k]));
+ const completeOrderDays=rows.filter(r=>hasNumber(r,'B')&&hasNumber(r,'M'));
+ const missingConfirmationDays=rows.filter(r=>hasNumber(r,'B')&&!hasNumber(r,'M')).length;
+ const pairedRawOrders=completeOrderDays.reduce((v,r)=>v+Number(r.B),0);
+ const pairedConfirmedOrders=completeOrderDays.reduce((v,r)=>v+Number(r.M),0);
+ const pairedConfirmationRate=completeOrderDays.length&&pairedRawOrders>0?100*pairedConfirmedOrders/pairedRawOrders:null;
+ const confirmationCoverage=rows.filter(r=>hasNumber(r,'B')).length;
  // Marketing evaluation model approved for department chart: 60% Raw / 40% Filtered.
  // Within each group, Orders/CPP/ROAS are equally weighted after normalization to 0..100.
  // Filtered-order benchmark is retention against Raw Orders (shared with Customer Service).
@@ -3374,7 +3428,7 @@ function stats(month){const dailyRows=Object.entries(kpi().months?.[month]||{}).
  const marketingFilteredScore=meanComplete([filteredOrderScore,filteredCppScore,filteredRoasScore]);
  const marketingOverallScore=marketingRawScore!==null&&marketingFilteredScore!==null?.6*marketingRawScore+.4*marketingFilteredScore:null;
  return {hasKpi:rows.some(r=>['B','L','M','Q'].some(k=>r[k]!==''&&r[k]!=null)),hasConfirmed:rows.some(r=>r.M!==''&&r.M!=null),hasWaybillTarget:rows.some(r=>r.WB!==''&&r.WB!=null),hasDeliveryCalls:rows.some(r=>r.Q!==''&&r.Q!=null),hasOrderCalls:rows.some(r=>r.L!==''&&r.L!=null),hasCallBase:rows.some(r=>r.LK!==''&&r.LK!=null),hasDeliveryCallBase:rows.some(r=>r.DQ!==''&&r.DQ!=null),days:rows.filter(r=>Object.values(r).some(v=>v!==''&&v!==null)).length,records,attempts,confirmed,raw,delivery,deliveryRecords,rts,delivered:confirmed-rts,rtsBase:confirmed,rtsRate:confirmed>0?100*rts/confirmed:null,packed,target,videos,pages,filtered,spend,rawGross,filteredGross,gross:rawGross,
- callRate:rows.some(r=>r.LK!==''&&r.LK!=null)?ratio(attempts,records):null,deliveryCallRate:rows.some(r=>r.DQ!==''&&r.DQ!=null)?ratio(delivery,deliveryRecords):null,confirmationRate:raw?100*confirmed/raw:0,deliverySuccessRate:confirmed>0?ratio(confirmed-rts,confirmed):0,
+ callRate:rows.some(r=>r.LK!==''&&r.LK!=null)?ratio(attempts,records):null,deliveryCallRate:rows.some(r=>r.DQ!==''&&r.DQ!=null)?ratio(delivery,deliveryRecords):null,confirmationRate:pairedConfirmationRate,confirmationDays:completeOrderDays.length,missingConfirmationDays,confirmationCoverage,pairedRawOrders,pairedConfirmedOrders,deliverySuccessRate:confirmed>0?ratio(confirmed-rts,confirmed):0,
  warehouseRate:ratio(packed,target),creativeRate:creativeCombinedRate,creativeCombinedRate,creativeVideoRate,creativePageRate,
  creativeDays,creativeVideos,creativePages,videoTarget,pageTarget,
  marketingRate:marketingOverallScore,marketingRawScore,marketingFilteredScore,
@@ -3488,8 +3542,8 @@ function activities(id,month){return Object.entries(data.logs).filter(([date,ite
 function totalsFor(id,month){const a=activities(id,month);const sum=k=>a.reduce((n,r)=>n+(Number(r[k])||0),0);return {records:a.length,assigned:sum('assigned'),attempts:sum('attempts'),confirmed:sum('confirmed')}}
 function agentCard(p,month){const t=totalsFor(p.id,month),rate=t.records?(p.team==='order'?ratio(t.attempts,t.assigned):ratio(t.confirmed,t.attempts)):null,secondary=t.records&&p.team==='order'?ratio(t.confirmed,t.assigned):null;
 return `<article class="dash-agent"><div class="dash-agent-top">${avatar(p)}<div><h4>${esc(p.name)}</h4><small>${esc(p.position||'Employee')}</small></div></div><div class="dash-agent-performance"><div class="dash-agent-gauge">${donut(rate,p.team==='delivery'?'#14a78a':'#2563eb')}<div><small>${rate===null?'No recorded calls':p.team==='order'?'Individual calling rate':'Successful delivery contact rate'}</small><strong>${rate===null?'—':percent(rate)}</strong></div></div><p>${t.records?(p.team==='delivery'?'Successful contacts / delivery calls attempted':'Calls attempted / records to call'):'No agent activity recorded for this month'}</p><small>${t.records?`Calls ${fmt(t.attempts)} · ${p.team==='order'?'Confirmed':'Contacted'} ${fmt(t.confirmed)}`:'Awaiting daily entries'}</small>${secondary!==null?`<p>Assigned-order confirmation: <b>${percent(secondary)}</b></p>`:''}</div><button type="button" data-edit-profile="${esc(p.id)}">Edit photo & name</button></article>`}
-function renderCSR(){const month=$('csrMonth').value||currentMonth(),s=stats(month);$('csrTeamMetrics').innerHTML=metric('Order Processing Call Rate',s.hasCallBase?percent(s.callRate):'—','MIN(Calls Attempted ÷ Records to Call, 100%)')+metric('Order Confirmation Rate',s.hasConfirmed?percent(s.confirmationRate):'—','Confirmed ÷ Raw Orders')+metric('Order Calls Attempted',fmt(s.attempts),'From main daily KPI')+metric('Delivery Processing RTS Rate',s.rtsBase>0?percent(s.rtsRate):'—','RTS ÷ (Delivered + RTS), from KPI');
-$('csrTeamCards').innerHTML=[{id:'order',title:'Order Processing',members:'3 agents',calls:s.attempts,records:s.records,rate:s.hasCallBase?s.callRate:null,secondary:s.hasConfirmed?s.confirmationRate:null,secondaryName:'Confirmation Rate',color:'#168f6d'},{id:'delivery',title:'Delivery Processing',members:'1 agent',calls:s.delivery,records:null,rate:s.rtsBase>0?s.rtsRate:null,secondary:s.hasConfirmed?s.deliverySuccessRate:null,secondaryName:'Delivered vs Confirmed',color:'#197d70'}].map(t=>{
+function renderCSR(){const month=$('csrMonth').value||currentMonth(),s=stats(month);$('csrTeamMetrics').innerHTML=metric('Order Processing Call Rate',s.hasCallBase?percent(s.callRate):'—','MIN(Calls Attempted ÷ Records to Call, 100%)')+metric('Order Confirmation Rate',s.confirmationRate!==null?percent(s.confirmationRate):'—','Confirmed ÷ Raw Orders')+metric('Order Calls Attempted',fmt(s.attempts),'From main daily KPI')+metric('Delivery Processing RTS Rate',s.rtsBase>0?percent(s.rtsRate):'—','RTS ÷ (Delivered + RTS), from KPI');
+$('csrTeamCards').innerHTML=[{id:'order',title:'Order Processing',members:'3 agents',calls:s.attempts,records:s.records,rate:s.hasCallBase?s.callRate:null,secondary:s.confirmationRate,secondaryName:'Confirmation Rate',color:'#168f6d'},{id:'delivery',title:'Delivery Processing',members:'1 agent',calls:s.delivery,records:null,rate:s.rtsBase>0?s.rtsRate:null,secondary:s.hasConfirmed?s.deliverySuccessRate:null,secondaryName:'Delivered vs Confirmed',color:'#197d70'}].map(t=>{
 const photo=data.teamPhotos?.[t.id]||'',picture=photo.startsWith('data:image/')?`<img class="csr-team-photo" src="${photo}" alt="${t.title} team photo">`:`<div class="csr-team-photo-placeholder">TEAM PHOTO</div>`;
 return `<article class="dash-team-card"><div>${picture}<button type="button" class="csr-photo-edit" data-csr-team-photo="${t.id}">Edit team photo</button></div><div><h3>${t.title}</h3><p>${t.members} · KPI-linked monthly results</p></div><div class="csr-team-donut-row">${donut(t.rate,t.color)}<div><p class="csr-gauge-caption">${t.id==='delivery'?'RTS RATE':'CALLING RATE'}</p><p>${t.id==='delivery'?'RTS Count ÷ (Delivered + RTS)':'Calls Attempted ÷ Records to Call'}</p><p class="csr-performance-note">${t.rate===null?(t.id==='delivery'?'Awaiting delivery outcomes in the daily KPI':'Awaiting Records to Call in the daily KPI'):'Automatically calculated from the daily KPI, without duplicate entry'}</p></div></div><div class="csr-team-kpis"><span>${t.id==='delivery'?'Delivered Count':'Records to Call'}<b>${t.id==='delivery'?(s.hasConfirmed?fmt(s.delivered):'—'):(t.records?fmt(t.records):'—')}</b></span><span>Calls Attempted<b>${t.id==='order'?(s.hasOrderCalls?fmt(t.calls):'—'):(s.hasDeliveryCalls?fmt(t.calls):'—')}</b></span><span>${t.secondaryName}<b>${t.secondary===null?'—':percent(t.secondary)}</b></span></div></article>`}).join('');
 $('csrAgentCards').innerHTML=AGENTS.map(id=>{const p=person(id),label=p.team==='delivery'?'Delivery Processing':'Order Processing';return `<article class="dash-agent"><div class="dash-agent-top">${avatar(p)}<div><h4>${esc(p.name)}</h4><small>${esc(p.position||label)}</small></div></div><div class="dash-agent-performance"><p><b>${label}</b> · Team KPI linked automatically</p><small>${p.team==='delivery'?'Delivery Calls Attempted / Delivered Count / RTS Count / RTS %':'Records to Call / Calls Attempted / Confirmation'} · See team performance above.</small><p class="dash-privacy-note">Individual results are not inferred from team totals.</p></div><button type="button" data-edit-profile="${esc(p.id)}">Edit photo & name</button></article>`}).join('');
@@ -3497,7 +3551,7 @@ $('csrActivityAgent').innerHTML=AGENTS.map(id=>`<option value="${esc(id)}">${esc
 renderHistory(month);setActivityLabels();}
 function setActivityLabels(){const p=person($('csrActivityAgent').value);const delivery=p?.team==='delivery';$('csrAssignedWrap').hidden=delivery;$('csrSuccessWrap').firstChild.textContent=delivery?'Successful contacts':'Confirmed orders';}
 function renderHistory(month){const all=AGENTS.flatMap(id=>activities(id,month).map(a=>({...a,id,name:person(id)?.name||id}))).sort((a,b)=>b.date.localeCompare(a.date));$('csrActivityHistory').innerHTML=all.length?'<table><thead><tr><th>Date</th><th>Agent</th><th>Assigned</th><th>Calls</th><th>Confirmed / contacted</th><th>Action</th></tr></thead><tbody>'+all.map(a=>`<tr><td>${esc(a.date)}</td><td>${esc(a.name)}</td><td>${fmt(a.assigned)}</td><td>${fmt(a.attempts)}</td><td>${fmt(a.confirmed)}</td><td><button type="button" data-remove-log="${esc(a.date)}|${esc(a.id)}">Delete</button></td></tr>`).join('')+'</tbody></table>':'<p>No daily agent activity recorded yet for this month.</p>'}
-function deptValue(dept,stat){switch(dept){case 'Marketing':return {title:'Overall Marketing performance · 60% Raw + 40% Filtered',value:stat.marketingRate,detail:'Raw: Orders, CPP, ROAS (equal weight). Filtered: Retention, CPP, ROAS (equal weight). Scores require all six inputs.'};case 'Encoding':return {title:'Waybill release coverage',value:stat.confirmed>0&&stat.hasConfirmed&&stat.hasWaybillTarget?ratio(stat.target,stat.confirmed):null,detail:`${fmt(stat.target)} waybill target / ${fmt(stat.confirmed)} confirmed orders`};case 'Customer Service':return {title:'Order processing call rate',value:stat.callRate,detail:'Calls attempted / assigned records'};case 'Creatives':return {title:'Combined Creative quota attainment',value:stat.creativeCombinedRate,detail:`Equal-weight Videos + Landing Pages across ${stat.creativeDays} completed Creative days`};case 'Warehouse':return {title:'Packing target achieved',value:stat.warehouseRate,detail:`${fmt(stat.packed)} packed / ${fmt(stat.target)} target`};case 'Logistics':return {title:'Delivery completion benchmark',value:stat.deliverySuccessRate,detail:'Confirmed orders less RTS / confirmed orders'};default:return {title:'KPI benchmark unavailable',value:null,detail:'No separate department KPI is recorded for this department'};}}
+function deptValue(dept,stat){switch(dept){case 'Marketing':return {title:'Overall Marketing performance · 60% Raw + 40% Filtered',value:stat.marketingRate,detail:'Raw: Orders, CPP, ROAS (equal weight). Filtered: Retention, CPP, ROAS (equal weight). Scores require all six inputs.'};case 'Encoding':return {title:'Waybill target vs confirmed orders',value:stat.confirmed>0&&stat.hasConfirmed&&stat.hasWaybillTarget?ratio(stat.target,stat.confirmed):null,detail:`${fmt(stat.target)} planned waybills / ${fmt(stat.confirmed)} confirmed orders. Shared workflow benchmark, not individual Encoding output.`};case 'Customer Service':return {title:'Order Processing calling coverage',value:stat.hasCallBase?stat.callRate:null,detail:`${fmt(stat.attempts)} calls / ${fmt(stat.records)} assigned records. Calling coverage is not an overall CSR score.`};case 'Creatives':return {title:'Combined Creative quota attainment',value:stat.creativeCombinedRate,detail:`Equal-weight Videos + Landing Pages across ${stat.creativeDays} completed Creative days`};case 'Warehouse':return {title:'Packing target achieved',value:stat.warehouseRate,detail:`${fmt(stat.packed)} packed / ${fmt(stat.target)} target`};case 'Logistics':return {title:'Delivery completion benchmark',value:stat.deliverySuccessRate,detail:'Confirmed orders less RTS / confirmed orders'};default:return {title:'KPI benchmark unavailable',value:null,detail:'No separate department KPI is recorded for this department'};}}
 function renderStaff(){
  const month=$('staffMonth').value||currentMonth(),filter=$('staffDept').value,stat=stats(month);
  const people=directoryPeople().filter(p=>!filter||p.dept===filter).sort((a,b)=>{
@@ -3519,13 +3573,18 @@ function renderStaff(){
    <div class="creative-breakdown-item"><div class="creative-mini-ring">${donut(stat.marketingRawScore,'#287bc1')}</div><strong>Raw Performance</strong><b>${stat.marketingRawScore===null?'—':percent(stat.marketingRawScore)}</b><small>60% of overall score</small><small>Orders: ${stat.orderAcquisitionScore===null?'—':percent(stat.orderAcquisitionScore)} · CPP: ${stat.rawCppScore===null?'—':percent(stat.rawCppScore)} · ROAS: ${stat.rawRoasScore===null?'—':percent(stat.rawRoasScore)}</small></div>
    <div class="creative-breakdown-item"><div class="creative-mini-ring">${donut(stat.marketingFilteredScore,'#15977e')}</div><strong>Filtered Performance</strong><b>${stat.marketingFilteredScore===null?'—':percent(stat.marketingFilteredScore)}</b><small>40% of overall score</small><small>Retention: ${stat.filteredOrderScore===null?'—':percent(stat.filteredOrderScore)} · CPP: ${stat.filteredCppScore===null?'—':percent(stat.filteredCppScore)} · ROAS: ${stat.filteredRoasScore===null?'—':percent(stat.filteredRoasScore)}</small></div>
   </div>`:'';
+  const csrBreakdown=d==='Customer Service'?`<div class="staff-csr-metrics" aria-label="Customer Service month KPI measures">
+   <div><span>Order Calling Rate</span><strong>${stat.hasCallBase?percent(stat.callRate):'—'}</strong><small>${fmt(stat.attempts)} / ${fmt(stat.records)} records</small></div>
+   <div><span>Order Confirmation Rate</span><strong>${stat.confirmationRate===null?'—':percent(stat.confirmationRate)}</strong><small>${fmt(stat.pairedConfirmedOrders)} / ${fmt(stat.pairedRawOrders)} paired orders</small></div>
+   <div><span>Delivery RTS Rate</span><strong>${stat.rtsRate===null?'—':percent(stat.rtsRate)}</strong><small>${fmt(stat.rts)} RTS / ${fmt(stat.confirmed)} confirmed</small></div>
+  </div><p class="staff-coverage">Confirmation: ${stat.confirmationDays} of ${stat.confirmationCoverage} raw-order dates have both records. ${stat.missingConfirmationDays?`<b>${stat.missingConfirmationDays} date(s) still awaiting confirmed-order input.</b>`:'All recorded raw-order dates have confirmation inputs.'}</p>`:'';
   const creativeBreakdown=d==='Creatives'?`<div class="creative-breakdown" aria-label="Video and landing page quota charts">
    <div class="creative-breakdown-item"><div class="creative-mini-ring">${donut(stat.creativeVideoRate,'#8457c4')}</div><strong>Videos</strong><b>${stat.creativeVideoRate===null?'—':percent(stat.creativeVideoRate)}</b><small>${fmt(stat.creativeVideos)} / ${fmt(stat.videoTarget)} target</small></div>
    <div class="creative-breakdown-item"><div class="creative-mini-ring">${donut(stat.creativePageRate,'#db9342')}</div><strong>Landing Pages (LDP)</strong><b>${stat.creativePageRate===null?'—':percent(stat.creativePageRate)}</b><small>${fmt(stat.creativePages)} / ${fmt(stat.pageTarget)} target</small></div>
   </div>`:'';
   const marketingNote=d==='Marketing'?'<p class="staff-attribution-note">Proposed department score: Raw 60%, Filtered 40%, with equal weights within each group. Filtered Orders are measured as retention against Raw Orders. Filtered CPP uses the current Max Raw CPP limit provisionally; ROAS uses its corresponding Raw/Filtered target. Filtered outcomes are shared with CSR and should not be used alone to grade individual advertisers.</p>':'';
-  const graph=`<div class="staff-dept-chart" aria-label="${esc(d)} department KPI chart"><div class="staff-graph-caption">DEPARTMENT KPI OVERVIEW</div><div class="staff-ring-container">${donut(graphValue,d==='Customer Service'?'#13927c':'#2868c9')}</div><div class="staff-measure">${esc(b.title)}</div><div class="staff-result">${graphValue===null?'Not measured':percent(b.value)}</div><p>${esc(b.detail)}</p>${creativeBreakdown}${marketingBreakdown}${marketingNote}<small>Team-wide performance, not individual employee scores.</small></div>`;
-  const profiles=members.length?members.map(p=>`<article class="dash-agent staff-person-card"><div class="dash-agent-top">${avatar(p)}<div><h4>${esc(p.name)}</h4><small>${esc(p.position||'Employee')}</small></div></div><div class="dash-agent-performance"><small>${esc(d)} · ${esc(p.position||'Employee')}</small></div><button type="button" data-edit-profile="${esc(p.id)}">Edit photo & name</button></article>`).join(''):'<div class="staff-no-people">No employees in this department yet. Use Add employee to create a profile.</div>';
+  const graph=`<div class="staff-dept-chart" aria-label="${esc(d)} department KPI chart"><div class="staff-graph-caption">DEPARTMENT KPI OVERVIEW</div><div class="staff-ring-container">${donut(graphValue,d==='Customer Service'?'#13927c':'#2868c9')}</div><div class="staff-measure">${esc(b.title)}</div><div class="staff-result">${graphValue===null?'Not measured':percent(b.value)}</div><p>${esc(b.detail)}</p>${csrBreakdown}${creativeBreakdown}${marketingBreakdown}${marketingNote}<small>These percentages measure the department, not the individual employees pictured.</small></div>`;
+  const profiles=members.length?members.map(p=>`<article class="dash-agent staff-person-card"><div class="dash-agent-top">${avatar(p)}<div><h4>${esc(p.name)}</h4><small>${esc(p.position||'Employee')}</small></div></div><div class="dash-agent-performance"><small>Department: ${esc(d)}</small><span class="staff-profile-data">Individual KPI: not separately recorded</span></div><button type="button" data-edit-profile="${esc(p.id)}">Edit photo &amp; name</button></article>`).join(''):'<div class="staff-no-people">No employees in this department yet. Use Add employee to create a profile.</div>';
   return `<section class="dash-staff-dept staff-combined-dept"><div class="staff-dept-header"><h3>${esc(d)}</h3><span>${members.length} ${members.length===1?'employee':'employees'}</span></div><div class="staff-dept-body">${graph}<div class="staff-people-area"><h4>TEAM MEMBERS</h4><div class="dash-staff-members">${profiles}</div></div></div></section>`;
  }).join('');
 }
