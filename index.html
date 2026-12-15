@@ -1571,6 +1571,34 @@ body > .top{padding-left:77px!important;min-height:70px!important}
 body:not(.gm2r-editor-active) #editorStateInfo,
 body:not(.gm2r-editor-active) #homePage .pub-caption,
 body:not(.gm2r-editor-active) .apps-disclaimer {display:none!important}
+
+/* Calendar staff names: department color identifies ownership, not request status. */
+#calendarPage .cal-department-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 17px;padding:11px 15px;background:#f8fafc;border-top:1px solid #e8eef4;border-bottom:1px solid #e8eef4;font-size:10px;color:#52677c}
+#calendarPage .cal-department-legend>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#calendarPage .cal-department-legend .cal-dept-legend-title{color:#50657b;font-size:9px;font-weight:850;letter-spacing:.65px}
+#calendarPage .cal-department-legend i{width:9px;height:9px;display:inline-block;border-radius:3px;background:var(--dept-color);flex:none}
+/* Department colors identify calendar requests through the highlighted card.
+   Employee names remain black; request types and approval states stay visible. */
+#calendarPage .cal-person,
+#calendarPage .cal-person.pending,
+#calendarPage .cal-person.dash-cal-leave,
+#calendarPage .cal-person.dash-cal-wfh,
+#calendarPage .cal-person.dash-cal-half,
+#calendarPage .cal-person.dash-cal-undertime{
+ background:var(--dept-highlight,#f2f5f8)!important;
+ border-left:4px solid var(--dept-color,#596978)!important;
+ color:#172b3f!important;
+}
+#calendarPage .cal-person .cal-dept-name{
+ color:#172b3f!important;font-size:inherit;display:block;font-weight:850;
+ letter-spacing:.08px;line-height:1.3;overflow-wrap:anywhere;
+}
+#calendarPage .cal-person .cal-dept-caption{color:#344b60!important;font-weight:800}
+#calendarPage .cal-person small{color:#344b60!important}
+#calendarPage .cal-person .cal-dept-caption{font-weight:800}
+#calendarPage .cal-person small{line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:680px){#calendarPage .cal-department-legend{gap:7px 11px;padding:9px 8px;font-size:9px}#calendarPage .cal-department-legend .cal-dept-legend-title{flex-basis:100%;justify-content:center}}
+
 </style>
 </head>
 <body class="gm2r-locked"><div id="gm2rCloudGate" hidden role="dialog" aria-modal="true" aria-label="GM2R editor authentication">
@@ -1743,6 +1771,15 @@ body:not(.gm2r-editor-active) .apps-disclaimer {display:none!important}
  <div class="calendar-panel" id="calendarPanel">
   <div class="calendar-top"><div><h3>Staff Requests Calendar</h3><p>Scheduled entries are shown on their actual dates. Pending requests are marked. Filing dates remain separate.</p></div><div class="calendar-controls"><button type="button" class="btn" id="prevLeaveMonth" aria-label="Previous month">‹</button><input type="month" id="leaveMonth" aria-label="Leave calendar month"><button type="button" class="btn" id="nextLeaveMonth" aria-label="Next month">›</button></div></div>
   <div class="calendar-legend"><span><i class="legend-dot leave-dot"></i>Approved</span><span><i class="legend-dot pending-dot"></i>Pending</span><span><i class="legend-dot full-dot"></i>Leave slots full</span><span>Leave · WFH · Half Day · Undertime</span></div>
+  <div class="cal-department-legend" aria-label="Employee name colors by department">
+   <span class="cal-dept-legend-title">NAME COLORS BY DEPARTMENT</span>
+   <span><i style="--dept-color:#1d69ad"></i>Marketing</span>
+   <span><i style="--dept-color:#11775d"></i>Customer Service</span>
+   <span><i style="--dept-color:#7552ae"></i>Creatives</span>
+   <span><i style="--dept-color:#44566d"></i>Warehouse</span>
+   <span><i style="--dept-color:#b93257"></i>Encoding</span>
+   <span><i style="--dept-color:#596978"></i>Other</span>
+  </div>
   <div class="calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
   <div class="calendar-grid" id="leaveCalendar"></div>
  </div>
@@ -2383,12 +2420,33 @@ $('recordsBody').addEventListener('click',e=>{const btn=e.target.closest('button
  if(btn.classList.contains('rec-delete')){if(confirm(`Delete the ${TITLES[a.type]} for ${a.name}?`)){apps=apps.filter(x=>x.id!==id);save();renderApps();notify('Application deleted')}return;}
  if(btn.classList.contains('rec-edit')){switchMain('applications');setSubtab(a.type);editId=a.id;$('appName').value=a.name;$('appPosition').value=a.position;$('appDepartment').value=a.department;$('appFiled').value=a.filed;$('appStart').value=a.start;$('appEnd').value=a.end;$('appApprover').value=a.approver;$('appStatus').value=a.status;$('appSession').value=a.session||'AM';$('appTime').value=a.time||'';$('appLeaveReason').value=a.type==='leave'?(a.reason||''):'';$('appReason').value=a.type==='leave'?'':(a.reason||'');$('submitRequest').textContent='Update Application';$('cancelEdit').hidden=false;$('formPanel').scrollIntoView({behavior:'smooth',block:'start'});}
 });
+// Name color is based only on the staff member's department. Leave / WFH / Half Day /
+// Undertime card colors and the approval state remain visually separate.
+const CALENDAR_DEPT_COLORS={
+ 'Marketing Department':'#1d69ad',
+ 'Customer Service Department':'#11775d',
+ 'Creative Department':'#7552ae',
+ 'Warehouse Department':'#44566d',
+ 'Encoding Department':'#b93257',
+ 'Operations Department':'#985e15',
+ 'Human Resources Department':'#087e88',
+ 'Finance Department':'#4d5799',
+ 'Other Department':'#596978'
+};
+const CALENDAR_DEPT_HIGHLIGHTS={
+ 'Marketing Department':'#e5f1fc',
+ 'Customer Service Department':'#e2f5ea',
+ 'Creative Department':'#eee8fa',
+ 'Warehouse Department':'#e8edf2',
+ 'Encoding Department':'#fdeaf0'
+};
+function calendarDeptLabel(department){return String(department||'Other').replace(/ Department$/i,'').replace(/^Creative$/,'Creatives');}
 function renderCalendar(){let mon=$('leaveMonth').value||currentCalMonth;if(!/^\d{4}-\d{2}$/.test(mon))return;currentCalMonth=mon;let [y,m]=mon.split('-').map(Number),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),offset=first.getDay();let html='';
  for(let i=0;i<offset;i++)html+='<div class="cal-day blank"></div>';
  for(let day=1;day<=days;day++){const iso=mon+'-'+String(day).padStart(2,'0');let events=apps.filter(a=>a.status!=='Rejected'&&a.start<=iso&&a.end>=iso).sort((a,b)=>(a.type==='leave'?-1:1)-(b.type==='leave'?-1:1)||a.department.localeCompare(b.department));
  let leaving=events.filter(a=>a.type==='leave'),full=leaving.length>=2;
  const typeLabel={leave:'LEAVE',wfh:'WFH',half:'HALF DAY',undertime:'UNDERTIME'};
- html+=`<div class="cal-day ${iso===today?'today':''} ${full?'filled':''}"><div class="cal-number"><span>${day}</span><span class="slot-count ${full?'full':''}" title="Leave slots used">${leaving.length}/2 leave</span></div>${events.map(a=>`<div class="cal-person ${a.status==='Pending'?'pending':''} dash-cal-${safe(a.type)}" title="${safe(typeLabel[a.type])} | ${safe(a.name)} | ${safe(a.department)} | Filed: ${safe(a.filed)} | ${safe(a.status)}">${safe(a.name)}<small>${safe(typeLabel[a.type])}${a.type==='half'?' · '+safe(a.session||''):''}${a.type==='undertime'&&a.time?' · '+safe(a.time):''} · ${safe(a.status)}</small></div>`).join('')}${!events.length?'<div class="cal-add">No scheduled requests</div>':''}</div>`;
+ html+=`<div class="cal-day ${iso===today?'today':''} ${full?'filled':''}"><div class="cal-number"><span>${day}</span><span class="slot-count ${full?'full':''}" title="Leave slots used">${leaving.length}/2 leave</span></div>${events.map(a=>`<div class="cal-person ${a.status==='Pending'?'pending':''} dash-cal-${safe(a.type)}" style="--dept-color:${CALENDAR_DEPT_COLORS[a.department]||'#596978'};--dept-highlight:${CALENDAR_DEPT_HIGHLIGHTS[a.department]||'#f0f2f5'}" title="${safe(typeLabel[a.type])} | ${safe(a.name)} | ${safe(a.department)} | Filed: ${safe(a.filed)} | ${safe(a.status)}"><strong class="cal-dept-name">${safe(a.name)}</strong><small><span class="cal-dept-caption">${safe(calendarDeptLabel(a.department))}</span> · ${safe(typeLabel[a.type])}${a.type==='half'?' · '+safe(a.session||''):''}${a.type==='undertime'&&a.time?' · '+safe(a.time):''} · ${safe(a.status)}</small></div>`).join('')}${!events.length?'<div class="cal-add">No scheduled requests</div>':''}</div>`;
  }
  let suffix=(7-(offset+days)%7)%7;for(let i=0;i<suffix;i++)html+='<div class="cal-day blank"></div>';$('leaveCalendar').innerHTML=html;
 }
