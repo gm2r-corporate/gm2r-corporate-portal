@@ -2895,7 +2895,7 @@ function build(mm){
   const main=Number.isFinite(value)?percent(value):'—';
   return '<article class="csr-donut-card"><div class="csr-donut" style="background:'+fill+'"><div class="csr-donut-hole"><strong>'+main+'</strong><span>'+escapeHTML(title)+'</span></div></div><p>'+escapeHTML(caption)+'</p></article>';
  };
- const csrChartsHTML=donutCard('Calling Rate',callingRate,'#1b8d8e','Order calls attempted compared with records to call.')+donutCard('Confirmation Rate',ocr,'#2d73b9','Confirmed orders compared with raw orders.')+donutCard('RTS Rate',rts,'#d38b52','Returned-to-sender orders compared with confirmed orders.');
+ const csrChartsHTML=donutCard('Calling Rate',callingRate,'#1b8d8e','Order Processing')+donutCard('Confirmation Rate',ocr,'#2d73b9','Order Processing')+donutCard('RTS Rate',rts,'#d38b52','Delivery Processing');
  const requestBreakdown=types.map(([label,type])=>{
   const matching=monthApps.filter(a=>String(a.type||'').toLowerCase()===type);
   const byState=state=>matching.filter(a=>String(a.status||'').toLowerCase()===state).length;
@@ -2957,6 +2957,47 @@ function build(mm){
  const attention=(/ACTION REQUIRED|NEEDS IMPROVEMENT|MONITORING REQUIRED|INCOMPLETE DATA|PENDING DATA/.test(status))?'The operational classification indicates items requiring management attention.':'Final department ratings indicate operational performance for the reporting period.';
  const ratingsToReview=deptChart.filter(([,rating])=>/NEEDS IMPROVEMENT|AT RISK|CRITICAL|POOR|QUOTA NOT MET|UNDERPERFORMING/i.test(String(rating||''))).map(([name])=>name);
  const missingRatings=deptChart.filter(([,rating])=>/PENDING|INCOMPLETE/i.test(String(rating||''))||!rating).map(([name])=>name);
+ // Shared business outcomes must not be attributed to one department without evidence.
+ // Confirmations/cancellations use dates where both raw and confirmed counts exist.
+ const sourceRawDays=rows.filter(r=>Number.isFinite(r.values.B)).length;
+ const confirmationComplete=sourceRawDays>0&&confirmationPairs.length===sourceRawDays;
+ const cancelRate=Number.isFinite(ocr)?Math.max(0,100-ocr):null;
+ const maxCancelAllowed=Number(data.settings?.maxCancel)>0?Number(data.settings.maxCancel):15;
+ const minConfirmAllowed=Number(data.settings?.minConfirmation)>0?Number(data.settings.minConfirmation):60;
+ const minFilteredRoas=Number(data.settings?.minFilteredROAS)>0?Number(data.settings.minFilteredROAS):2;
+ const maxRawCpp=Number(data.settings?.maxRawCPP)>0?Number(data.settings.maxRawCPP):99.9;
+ const retention=Number.isFinite(raw)&&raw>0&&Number.isFinite(filtered)?100*filtered/raw:null;
+ const csrLowCall=Number.isFinite(callingRate)&&callingRate<85;
+ const csrHighCancel=Number.isFinite(cancelRate)&&cancelRate>maxCancelAllowed;
+ const csrLowConfirm=Number.isFinite(ocr)&&ocr<minConfirmAllowed;
+ const marketLowFilteredReturn=Number.isFinite(filtRoas)&&filtRoas<minFilteredRoas;
+ const marketHighFilteredCost=Number.isFinite(filtCpp)&&filtCpp>maxRawCpp;
+ const fmtMaybe=x=>Number.isFinite(x)?percent(x):'—';
+ const crossDepartmentSummary=()=>{
+   const salesLine=Number.isFinite(raw)&&Number.isFinite(filtered)&&raw>0
+     ?'Marketing recorded <strong>'+number(raw)+'</strong> raw orders, with <strong>'+number(filtered)+'</strong> filtered orders (<strong>'+fmtMaybe(retention)+'</strong> retained).'+(retention<50?' <span class="finding-flag">Low retention — fewer than half of orders.</span>':retention<80?' <span class="finding-flag">Order retention needs review.</span>':'')
+     :'Raw and filtered order totals are incomplete for this period.';
+   const callLine=Number.isFinite(callingRate)
+     ?'<strong>'+fmtMaybe(callingRate)+'</strong> calling rate'+(callingRate<85?' <span class="finding-flag">Below the 85% good-performance level.</span>':callingRate<95?' <span class="finding-positive">Within the good-performance range.</span>':' <span class="finding-positive">High calling coverage.</span>')
+     :'Calling rate is unavailable.';
+   const cancelLine=Number.isFinite(cancelRate)
+     ?'<strong>'+fmtMaybe(cancelRate)+'</strong> cancellation rate'+(cancelRate>=16?' <span class="finding-flag">High — red KPI category.</span>':cancelRate>=13?' <span class="finding-flag">Elevated — orange KPI category.</span>':cancelRate>=9?' <span class="finding-neutral">Monitoring range.</span>':' <span class="finding-positive">Within a favorable KPI range.</span>')
+     :'Cancellation rate is unavailable.';
+   const bothDepartments=Number.isFinite(retention)&&(Number.isFinite(callingRate)||Number.isFinite(cancelRate));
+   const evidence=(Number.isFinite(retention)&&retention<80&&((Number.isFinite(callingRate)&&callingRate<85)||(Number.isFinite(cancelRate)&&cancelRate>=13)))
+     ?'The figures show reduced order retention alongside calling or cancellation concerns. These may affect filtered CPP and ROAS, but do not confirm the exact causes of lost orders.'
+     :bothDepartments
+       ?'These results should be considered together when reviewing filtered CPP and ROAS. The figures alone do not explain why individual orders were lost.'
+       :'More complete Marketing and Customer Service records are needed to assess the connection between these results.';
+   const missingNote=!confirmationComplete&&Number.isFinite(cancelRate)
+     ?' <span class="finding-data-note">Cancellation rate uses days with matching raw and confirmation records.</span>':'';
+   return '<div class="summary-facts">'+
+     '<div class="summary-fact"><b>Marketing · Order Retention</b><p>'+salesLine+'</p></div>'+
+     '<div class="summary-fact"><b>Customer Service · Order Outcomes</b><p>'+callLine+' '+cancelLine+missingNote+'</p></div>'+
+     '</div>'+
+     '<div class="summary-interpretation"><b>Management Assessment</b><p>'+evidence+'</p></div>'+
+     '<div class="summary-recommendation"><b>Recommended Review</b><p>Review Marketing order quality and Customer Service calling, confirmation, and cancellation records together to identify the reasons for lost orders and the improvements needed in each department.</p></div>';
+ };
  const assessmentOne='<strong>Monthly result:</strong> '+escapeHTML(status)+'. '+number(dailyCount)+' days had recorded KPI activity.'+(missingRatings.length?' Some department ratings are still pending: <strong>'+missingRatings.map(escapeHTML).join(', ')+'</strong>.':'');
  const assessmentTwo='<strong>Sales and advertising:</strong> Raw gross reached <strong>'+money(gross)+'</strong>, filtered gross was <strong>'+money(filteredGross)+'</strong>, and advertising spend was <strong>'+money(spend)+'</strong>. Filtered ROAS was <strong>'+fixed(filtRoas)+'×</strong>; filtered CPP was <strong>'+money(filtCpp)+'</strong>.';
  const orderCallNarrative=orderCallDataAvailable
@@ -2972,32 +3013,31 @@ function build(mm){
   ?'The RTS rate was <strong>'+percent(rts)+'</strong> ('+number(returned)+' returned orders). '
   :'The RTS rate was not available. ';
  const sameDayNarrative=Number.isFinite(pairedRtsRate)
-  ?'Across '+number(deliveryPairs.length)+' days with both types of records, the RTS rate was <strong>'+percent(pairedRtsRate)+'</strong>.'
-  :'There is no complete same-day comparison of delivery calls and RTS.';
+  ?'On '+number(deliveryPairs.length)+' matched recording days, RTS was <strong>'+percent(pairedRtsRate)+'</strong>.'
+  :'';
  const csrManagementNote='The report shows calling activity and RTS results, but does not establish that more delivery calls caused fewer returns.';
  const hrNote='These are department-wide results, not individual employee ratings. Any employee review should use verified individual assignments, attendance context and documented performance.';
- const assessmentThree='<strong>Order results:</strong> '+number(confirmed)+' orders were confirmed; '+number(returned)+' were marked RTS; and '+number(delivered)+' were calculated as delivered.'+(ratingsToReview.length?' Departments requiring follow-up: <strong>'+ratingsToReview.map(escapeHTML).join(', ')+'</strong>.':'');
+ const assessmentThree='<strong>Order results:</strong> '+number(confirmed)+' confirmed, '+number(returned)+' RTS, and '+number(delivered)+' calculated delivered orders. Final department ratings are shown separately; no single department is assigned responsibility from these totals alone.';
  const statusColor=status.includes('ACTION')?'#ba3a3a':status.includes('NEEDS IMPROVEMENT')?'#b65d20':status.includes('MONITORING')?'#a56917':status.includes('STABLE OPERATIONS')?'#2d69a8':/PENDING|INCOMPLETE/.test(status)?'#64748b':'#18734d';
  const page='<main class="page" id="reportPage1" aria-label="Executive KPI summary">'
  +'<header class="report-header"><div class="identity"><div class="brand-name">GM2R <span>•</span> DIGITAL SOLUTION CORPORATION</div><h1>MONTHLY MANAGEMENT REPORT</h1><p>Executive performance and workforce overview</p></div><div class="period"><small>REPORTING MONTH</small><b>'+escapeHTML(period)+'</b><span>Operations & Marketing Management</span></div></header>'
  +'<section class="overview"><div class="section-label"><span>01</span><h2>Executive KPI Overview</h2></div><div class="status-line"><span>Overall operation status</span><strong style="color:'+statusColor+'">'+escapeHTML(status)+'</strong><em>'+number(dailyCount)+' reporting date(s) with recorded data</em></div>'
  +'<div class="metrics"><div><small>RAW GROSS</small><b>'+money(gross)+'</b></div><div><small>FILTERED GROSS</small><b>'+money(filteredGross)+'</b></div><div><small>AD SPEND</small><b>'+money(spend)+'</b></div><div><small>FILTERED ROAS</small><b>'+fixed(filtRoas)+'×</b></div></div>'
- +'<div class="kpi-body"><div class="executive-text"><h3>1 · Management Assessment</h3><p>'+assessmentOne+'</p><p>'+assessmentTwo+'</p><p>'+assessmentThree+'</p><p class="assessment-note"><strong>Note:</strong> These sales results are not net profit.</p><div class="fine-metrics"><span>Filtered CPP <b>'+money(filtCpp)+'</b></span><span>Filtered ROAS <b>'+fixed(filtRoas)+'×</b></span><span>OCR <b>'+percent(ocr)+'</b></span><span>RTS <b>'+percent(rts)+'</b></span></div></div><div class="chart"><h3>2 · Department Progress &amp; Ratings</h3>'+barHTML+'</div></div></section>'
+ +'<div class="kpi-body"><div class="executive-text"><h3>1 · Management Assessment</h3><p>'+assessmentOne+'</p><p>'+assessmentTwo+'</p><p>'+assessmentThree+'</p><div class="fine-metrics"><span>Filtered CPP <b>'+money(filtCpp)+'</b></span><span>Order Confirmation <b>'+percent(ocr)+'</b></span><span>RTS <b>'+percent(rts)+'</b></span></div></div><div class="chart"><h3>2 · Department Progress &amp; Ratings</h3>'+barHTML+'</div></div></section>'
  +'<section class="csr-evaluation"><div class="section-label"><span>02</span><h2>Customer Service · Calling and Delivery Performance</h2></div>'
  +'<div class="csr-indicators"><div><small>RECORDS TO CALL</small><b>'+number(recordsToCall)+'</b></div><div><small>ORDER CALLS ATTEMPTED</small><b>'+number(orderCalls)+'</b></div><div><small>ORDER CALLING RATE</small><b>'+percent(callingRate)+'</b></div><div><small>CONFIRMATION RATE</small><b>'+percent(ocr)+'</b></div><div><small>DELIVERY CALLS ATTEMPTED</small><b>'+number(deliveryCalls)+'</b></div><div><small>RTS RATE</small><b>'+percent(rts)+'</b></div></div>'
  +'<div class="csr-visuals"><h3>Customer Service KPI Pie Charts</h3><div class="csr-donut-grid">'+csrChartsHTML+'</div></div>'
- +'<div class="csr-eval-grid"><article><h3>Order Processing · Calling &amp; Confirmation</h3><p>'+orderCallNarrative+'</p><p>'+orderOutcomeNarrative+'</p></article><article><h3>Delivery Processing · Calling &amp; RTS</h3><p>'+deliveryNarrative+rtsNarrative+'</p><p>'+sameDayNarrative+'</p></article></div>'
- +'<p class="csr-causality"><strong>Management finding:</strong> '+csrManagementNote+'</p></section>'
- +'<section class="executive-conclusion"><h3>Monthly Management Summary</h3><p>'+assessmentOne+' '+(ratingsToReview.length?'Action is needed in '+ratingsToReview.map(escapeHTML).join(', ')+'.':'Management should continue regular monitoring.')+'</p></section>'
+ +'</section>'
+ +'<section class="executive-conclusion"><h3>Cross-Department Management Summary</h3><div class="summary-findings">'+crossDepartmentSummary()+'</div></section>'
  +'<div class="page-end">GM2R DIGITAL SOLUTION CORPORATION · MONTHLY EXECUTIVE REPORT <span>PAGE 1 OF 2 · LONG BOND</span></div></main>'
  +'<main class="page" id="reportPage2" aria-label="Monthly workforce and attendance summary">'
  +'<header class="report-header"><div class="identity"><div class="brand-name">GM2R <span>•</span> DIGITAL SOLUTION CORPORATION</div><h1>WORKFORCE & ATTENDANCE SUMMARY</h1><p>Employee applications, recorded attendance, and management review</p></div><div class="period"><small>REPORTING MONTH</small><b>'+escapeHTML(period)+'</b><span>Operations & Marketing Management</span></div></header>'
  +'<section class="leave-section"><div class="section-label"><span>02</span><h2>Employee Leave &amp; Staff Requests</h2></div><div class="leave-metrics"><div><b>'+number(monthApps.length)+'</b><span>Total Requests</span></div><div><b>'+number(approved)+'</b><span>Approved</span></div><div><b>'+number(pending)+'</b><span>Pending</span></div><div><b>'+number(rejected)+'</b><span>Rejected</span></div></div><table class="request-table"><thead><tr><th>REQUEST TYPE</th><th>TOTAL</th><th>APPROVED</th><th>PENDING</th><th>REJECTED</th></tr></thead><tbody>'+requestBreakdown+'</tbody></table></section>'
  +'<section class="attendance"><div class="section-label"><span>03</span><h2>Attendance Leadership Board</h2></div><p class="attendance-intro">'+number(employees.length)+' registered staff · '+number(ranked.length)+' with recorded attendance · '+number(perfect)+' with zero recorded absences · '+number(totalAbs)+' total recorded absences</p>'
  +'<div class="rank-columns"><div class="rank-block best"><h3>LEAST ABSENCES</h3><div class="rank-people">'+group(best,'No attendance records for this month.')+'</div></div><div class="rank-block concern"><h3>HIGHEST ABSENCES</h3><div class="rank-people">'+group(concern,'No attendance records for this month.')+'</div></div></div>'
- +'<div class="request-rankings"><h3 class="request-rankings-title">MOST FREQUENT STAFF REQUESTS</h3><p class="request-rankings-subtitle">Employees most frequently requesting work-from-home, half-day, and undertime arrangements this month. Each name shows the total number of requests plus the approval breakdown.</p><div class="request-leader-grid">'+requestLeadersHTML+'</div></div>'
+ +'<div class="request-rankings"><h3 class="request-rankings-title">MOST FREQUENT STAFF REQUESTS</h3><div class="request-leader-grid">'+requestLeadersHTML+'</div></div>'
  +'</section>'
- +'<section class="review-standard"><h3>Workforce Summary</h3><p>'+hrNote+'</p><p>The request leaderboard helps management identify employees with the highest frequency of work-from-home, half-day, and undertime requests for the selected month.</p></section>'
+
  +'<footer class="report-footer"><div class="prepared"><small>PREPARED BY · OPERATIONS & MARKETING HEADS</small><div class="preparers"><div><b id="reportPreparedName1">'+escapeHTML(prep[0].name||'Name not specified')+'</b><span id="reportPreparedPosition1">'+escapeHTML(prep[0].position||'Operations Manager')+'</span></div><div><b id="reportPreparedName2">'+escapeHTML(prep[1].name||'Name not specified')+'</b><span id="reportPreparedPosition2">'+escapeHTML(prep[1].position||'Operations Manager')+'</span></div></div></div><div class="ack"><small>FOR MANAGEMENT REVIEW</small><b>Office of the Chief Executive Officers</b></div><p class="source">CONFIDENTIAL · INTERNAL MANAGEMENT REPORT</p><div class="page-no">PAGE 2 OF 2</div></footer>'
  +'</main>';
  return {page,period,mm};
@@ -3108,6 +3148,25 @@ const style=`
 #reportPage1 .csr-evaluation{margin-top:28px;min-height:318px}
 #reportPage1 .executive-conclusion{margin-top:auto;padding-top:17px;padding-bottom:17px}
 #reportPage1 .executive-conclusion p{font-size:11.5px;line-height:1.6}
+#reportPage1 .executive-conclusion{margin-top:auto;padding:16px 0 12px}
+#reportPage1 .executive-conclusion p{font-size:10.5px;line-height:1.5}
+/* Executive management assessment: compact supporting figures, then decision-focused interpretation. */
+#reportPage1 .executive-conclusion{margin-top:16px!important;padding:11px 0 9px!important;flex-shrink:0;break-inside:avoid}
+#reportPage1 .executive-conclusion h3{font-size:13px;line-height:1.3;margin:0 0 9px;color:#163d57}
+#reportPage1 .summary-findings{display:block;min-width:0}
+#reportPage1 .summary-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;margin-bottom:9px}
+#reportPage1 .summary-fact{min-width:0;border-top:2px solid #cfdee8;background:#f7fafc;padding:9px 11px 10px}
+#reportPage1 .summary-fact>b{display:block;color:#1a445d;font-size:10px;font-weight:800;line-height:1.3;margin-bottom:5px}
+#reportPage1 .summary-fact>p{font-size:10px!important;line-height:1.47!important;color:#385266!important;margin:0!important}
+#reportPage1 .finding-flag{color:#9b4b19;font-weight:700}
+#reportPage1 .finding-positive{color:#167455;font-weight:700}
+#reportPage1 .finding-neutral{color:#886c24;font-weight:700}
+#reportPage1 .finding-data-note{font-size:8.5px;color:#6c8090}
+#reportPage1 .summary-interpretation,#reportPage1 .summary-recommendation{display:grid;grid-template-columns:126px minmax(0,1fr);gap:13px;padding:8px 0;align-items:start;border-bottom:1px solid #e5edf2}
+#reportPage1 .summary-recommendation{border-bottom:0;padding-bottom:0}
+#reportPage1 .summary-interpretation>b,#reportPage1 .summary-recommendation>b{font-size:10px;color:#173f58;line-height:1.47;font-weight:800}
+#reportPage1 .summary-interpretation>p,#reportPage1 .summary-recommendation>p{font-size:10px!important;line-height:1.45!important;color:#385266!important;margin:0!important}
+
 #reportPage2{padding-bottom:238px!important}
 #reportPage2 .leave-section{margin-top:18px}
 #reportPage2 .attendance{margin-top:16px}
@@ -3135,7 +3194,54 @@ const style=`
 #reportPage2 .review-standard{margin-top:auto;margin-bottom:8px;padding:10px 0 3px}
 #reportPage2 .review-standard h3{font-size:13px}
 #reportPage2 .review-standard p{font-size:11px;line-height:1.55}
-`;
+/* The CEO report uses Google Sans Flex uniformly, even inside the print preview. */
+html,body,.page,.page *, .report-toolbar, .report-toolbar * {
+ font-family:"Google Sans Flex","Google Sans",Arial,Helvetica,sans-serif!important;
+}
+#reportPage1 .executive-text p{font-size:11px;line-height:1.53;color:#304b60}
+#reportPage1 .chart h3,#reportPage1 .executive-text h3{font-size:12px}
+#reportPage1 .csr-donut-card{padding:4px 0}
+#reportPage1 .csr-eval-grid article{padding:12px 4px}
+#reportPage1 .csr-visuals{padding:12px 0 9px}
+#reportPage1 .csr-donut{width:88px;height:88px}
+#reportPage1 .csr-donut-hole{width:62px;height:62px}
+#reportPage1 .csr-donut-card p{margin-top:2px;font-size:9px}
+#reportPage2 .request-rankings-subtitle{display:none}
+#reportPage2 .request-leader-grid{margin-top:12px}
+#reportPage2 .request-leader-entry{padding:8px 0}
+#reportPage2 .report-footer{bottom:42px!important}
+/* CEO report page 1: prevent Customer Service and assessment sections from overlapping. */
+#reportPage1{gap:0!important;}
+#reportPage1 .overview{flex:0 0 auto!important;margin-top:17px!important;}
+#reportPage1 .kpi-body{gap:8px!important;}
+#reportPage1 .csr-evaluation{
+  flex:0 0 auto!important;min-height:0!important;
+  margin-top:16px!important;padding:12px 15px 9px!important;
+  overflow:visible!important;
+}
+#reportPage1 .csr-indicators{margin-bottom:7px!important;row-gap:4px!important;}
+#reportPage1 .csr-indicators>div{padding:6px 8px!important;}
+#reportPage1 .csr-visuals{margin:7px 0 0!important;padding:8px 0 7px!important;border-bottom:0!important;}
+#reportPage1 .csr-visuals h3{margin:0 0 7px!important;}
+#reportPage1 .csr-donut{width:77px!important;height:77px!important;margin-bottom:5px!important;}
+#reportPage1 .csr-donut-hole{width:54px!important;height:54px!important;}
+#reportPage1 .csr-donut-card{padding:0!important;}
+#reportPage1 .csr-donut-card p{font-size:8px!important;line-height:1.3!important;}
+#reportPage1 .executive-conclusion{
+  flex:0 0 auto!important;min-height:0!important;
+  margin:22px 0 0!important;padding:12px 0 8px!important;
+  clear:both!important;position:relative!important;
+  border-top:1px solid #cadde8!important;break-inside:avoid!important;
+}
+#reportPage1 .executive-conclusion h3{margin:0 0 10px!important;line-height:1.3!important;}
+#reportPage1 .summary-facts{gap:12px!important;margin-bottom:8px!important;}
+#reportPage1 .summary-fact{padding:8px 10px!important;}
+#reportPage1 .summary-fact>p{line-height:1.42!important;}
+#reportPage1 .summary-interpretation,#reportPage1 .summary-recommendation{
+  padding:7px 0!important;gap:10px!important;
+}
+#reportPage1 .page-end{bottom:18px!important;}
+` ;
 
 // Each page is exported separately as an 8.5 x 13-inch long-bond JPEG.
 function preview(mm){const {page,period}=build(mm);const safeStyle=style;
@@ -3150,7 +3256,7 @@ document.getElementById('downloadJpeg').addEventListener('click',downloadBoth);
 document.getElementById('refreshReportMonth').addEventListener('click',()=>{const selected=document.getElementById('reportMonthSelector').value;if(!/^[0-9]{4}-(0[1-9]|1[0-2])$/.test(selected)){alert('Select a valid reporting month.');return}if(!window.opener||window.opener.closed||typeof window.opener.gm2rRenderCeoPreview!=='function'){alert('Please open the Monthly CEO Report again from the portal.');return}window.opener.gm2rRenderCeoPreview(selected,window)});
 
 })();`;
-const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GM2R Monthly Report '+escapeHTML(period)+'</title><style id="printCss">'+safeStyle+'</style></head><body>'+
+const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,100..900&amp;display=swap" rel="stylesheet"><title>GM2R Monthly Report '+escapeHTML(period)+'</title><style id="printCss">'+safeStyle+'</style></head><body>'+
 '<div class="report-toolbar">'+
   '<div class="report-toolbar-head"><div><h2>GM2R · Monthly CEO Report</h2><p>Executive management summary · Two long-bond pages (8.5 × 13 in) · JPEG</p></div><div class="report-toolbar-tag">REPORT SETTINGS</div></div>'+
   '<div class="report-toolbar-grid">'+
